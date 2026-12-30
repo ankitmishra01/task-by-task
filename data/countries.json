@@ -8,7 +8,7 @@
 "exposure_2026": 0.557,
 "exposure_2030": 0.693,
 "exposure_2030_slower": 0.62,
-"exposure_2030_faster": 0.704,
+"exposure_2030_faster": 0.705,
 "share_majority_2030": 0.787
 },
 {
@@ -44,7 +44,7 @@
 "exposure_2026": 0.51,
 "exposure_2030": 0.644,
 "exposure_2030_slower": 0.571,
-"exposure_2030_faster": 0.656,
+"exposure_2030_faster": 0.657,
 "share_majority_2030": 0.696
 },
 {
@@ -55,7 +55,7 @@
 "coverage": 0.995,
 "exposure_2026": 0.51,
 "exposure_2030": 0.642,
-"exposure_2030_slower": 0.569,
+"exposure_2030_slower": 0.57,
 "exposure_2030_faster": 0.654,
 "share_majority_2030": 0.687
 },
@@ -90,8 +90,8 @@
 "groups": 39,
 "coverage": 0.987,
 "exposure_2026": 0.501,
-"exposure_2030": 0.628,
-"exposure_2030_slower": 0.558,
+"exposure_2030": 0.629,
+"exposure_2030_slower": 0.559,
 "exposure_2030_faster": 0.64,
 "share_majority_2030": 0.676
 },
@@ -102,8 +102,8 @@
 "groups": 38,
 "coverage": 0.991,
 "exposure_2026": 0.5,
-"exposure_2030": 0.624,
-"exposure_2030_slower": 0.556,
+"exposure_2030": 0.625,
+"exposure_2030_slower": 0.557,
 "exposure_2030_faster": 0.636,
 "share_majority_2030": 0.666
 },
@@ -126,7 +126,7 @@
 "groups": 40,
 "coverage": 1.0,
 "exposure_2026": 0.491,
-"exposure_2030": 0.619,
+"exposure_2030": 0.62,
 "exposure_2030_slower": 0.549,
 "exposure_2030_faster": 0.631,
 "share_majority_2030": 0.671
@@ -140,7 +140,7 @@
 "exposure_2026": 0.488,
 "exposure_2030": 0.615,
 "exposure_2030_slower": 0.546,
-"exposure_2030_faster": 0.626,
+"exposure_2030_faster": 0.627,
 "share_majority_2030": 0.65
 },
 {
@@ -185,7 +185,7 @@
 "employed_thousands": 28877.2,
 "groups": 38,
 "coverage": 0.983,
-"exposure_2026": 0.484,
+"exposure_2026": 0.485,
 "exposure_2030": 0.609,
 "exposure_2030_slower": 0.541,
 "exposure_2030_faster": 0.62,
@@ -236,7 +236,7 @@
 "exposure_2026": 0.475,
 "exposure_2030": 0.592,
 "exposure_2030_slower": 0.528,
-"exposure_2030_faster": 0.602,
+"exposure_2030_faster": 0.603,
 "share_majority_2030": 0.611
 },
 {
@@ -246,7 +246,7 @@
 "groups": 39,
 "coverage": 0.986,
 "exposure_2026": 0.469,
-"exposure_2030": 0.589,
+"exposure_2030": 0.59,
 "exposure_2030_slower": 0.524,
 "exposure_2030_faster": 0.601,
 "share_majority_2030": 0.6
@@ -258,7 +258,7 @@
 "groups": 37,
 "coverage": 0.986,
 "exposure_2026": 0.477,
-"exposure_2030": 0.589,
+"exposure_2030": 0.59,
 "exposure_2030_slower": 0.528,
 "exposure_2030_faster": 0.6,
 "share_majority_2030": 0.603
@@ -271,8 +271,8 @@
 "coverage": 0.994,
 "exposure_2026": 0.471,
 "exposure_2030": 0.589,
-"exposure_2030_slower": 0.524,
-"exposure_2030_faster": 0.599,
+"exposure_2030_slower": 0.525,
+"exposure_2030_faster": 0.6,
 "share_majority_2030": 0.608
 },
 {
@@ -281,10 +281,10 @@
 "employed_thousands": 701.5,
 "groups": 38,
 "coverage": 0.997,
-"exposure_2026": 0.467,
+"exposure_2026": 0.468,
 "exposure_2030": 0.584,
-"exposure_2030_slower": 0.52,
-"exposure_2030_faster": 0.594,
+"exposure_2030_slower": 0.521,
+"exposure_2030_faster": 0.595,
 "share_majority_2030": 0.593
 },
 {
@@ -294,7 +294,7 @@
 "groups": 39,
 "coverage": 0.992,
 "exposure_2026": 0.467,
-"exposure_2030": 0.581,
+"exposure_2030": 0.582,
 "exposure_2030_slower": 0.519,
 "exposure_2030_faster": 0.592,
 "share_majority_2030": 0.585
@@ -306,7 +306,7 @@
 "groups": 39,
 "coverage": 0.985,
 "exposure_2026": 0.467,
-"exposure_2030": 0.58,
+"exposure_2030": 0.581,
 "exposure_2030_slower": 0.519,
 "exposure_2030_faster": 0.591,
 "share_majority_2030": 0.579
@@ -332,7 +332,7 @@
 "exposure_2026": 0.456,
 "exposure_2030": 0.58,
 "exposure_2030_slower": 0.512,
-"exposure_2030_faster": 0.591,
+"exposure_2030_faster": 0.592,
 "share_majority_2030": 0.589
 },
 {
@@ -353,7 +353,7 @@
 "employed_thousands": 2.9,
 "groups": 39,
 "coverage": 0.998,
-"exposure_2026": 0.461,
+"exposure_2026": 0.462,
 "exposure_2030": 0.579,
 "exposure_2030_slower": 0.515,
 "exposure_2030_faster": 0.589,
@@ -367,7 +367,7 @@
 "coverage": 0.996,
 "exposure_2026": 0.463,
 "exposure_2030": 0.578,
-"exposure_2030_slower": 0.515,
+"exposure_2030_slower": 0.516,
 "exposure_2030_faster": 0.588,
 "share_majority_2030": 0.59
 },
@@ -379,8 +379,8 @@
 "coverage": 0.99,
 "exposure_2026": 0.464,
 "exposure_2030": 0.577,
-"exposure_2030_slower": 0.515,
-"exposure_2030_faster": 0.587,
+"exposure_2030_slower": 0.516,
+"exposure_2030_faster": 0.588,
 "share_majority_2030": 0.581
 },
 {
@@ -390,7 +390,7 @@
 "groups": 39,
 "coverage": 0.995,
 "exposure_2026": 0.459,
-"exposure_2030": 0.572,
+"exposure_2030": 0.573,
 "exposure_2030_slower": 0.511,
 "exposure_2030_faster": 0.583,
 "share_majority_2030": 0.58
@@ -403,7 +403,7 @@
 "coverage": 0.987,
 "exposure_2026": 0.457,
 "exposure_2030": 0.572,
-"exposure_2030_slower": 0.509,
+"exposure_2030_slower": 0.51,
 "exposure_2030_faster": 0.582,
 "share_majority_2030": 0.571
 },
@@ -416,8 +416,20 @@
 "exposure_2026": 0.455,
 "exposure_2030": 0.57,
 "exposure_2030_slower": 0.507,
-"exposure_2030_faster": 0.58,
+"exposure_2030_faster": 0.581,
 "share_majority_2030": 0.572
+},
+{
+"country": "Czechia",
+"year": 2024,
+"employed_thousands": 5187.7,
+"groups": 39,
+"coverage": 0.999,
+"exposure_2026": 0.453,
+"exposure_2030": 0.568,
+"exposure_2030_slower": 0.505,
+"exposure_2030_faster": 0.578,
+"share_majority_2030": 0.564
 },
 {
 "country": "Brunei Darussalam",
@@ -432,24 +444,12 @@
 "share_majority_2030": 0.57
 },
 {
-"country": "Czechia",
-"year": 2024,
-"employed_thousands": 5187.7,
-"groups": 39,
-"coverage": 0.999,
-"exposure_2026": 0.452,
-"exposure_2030": 0.567,
-"exposure_2030_slower": 0.504,
-"exposure_2030_faster": 0.578,
-"share_majority_2030": 0.564
-},
-{
 "country": "Spain",
 "year": 2024,
 "employed_thousands": 21558.1,
 "groups": 39,
 "coverage": 0.996,
-"exposure_2026": 0.449,
+"exposure_2026": 0.45,
 "exposure_2030": 0.562,
 "exposure_2030_slower": 0.5,
 "exposure_2030_faster": 0.572,
@@ -498,7 +498,7 @@
 "groups": 40,
 "coverage": 1.0,
 "exposure_2026": 0.433,
-"exposure_2030": 0.544,
+"exposure_2030": 0.545,
 "exposure_2030_slower": 0.483,
 "exposure_2030_faster": 0.555,
 "share_majority_2030": 0.548
@@ -512,7 +512,7 @@
 "exposure_2026": 0.429,
 "exposure_2030": 0.543,
 "exposure_2030_slower": 0.48,
-"exposure_2030_faster": 0.553,
+"exposure_2030_faster": 0.554,
 "share_majority_2030": 0.524
 },
 {
@@ -521,7 +521,7 @@
 "employed_thousands": 9.5,
 "groups": 39,
 "coverage": 0.999,
-"exposure_2026": 0.436,
+"exposure_2026": 0.437,
 "exposure_2030": 0.543,
 "exposure_2030_slower": 0.485,
 "exposure_2030_faster": 0.552,
@@ -540,28 +540,28 @@
 "share_majority_2030": 0.492
 },
 {
-"country": "Montserrat",
-"year": 2020,
-"employed_thousands": 2.5,
-"groups": 32,
-"coverage": 0.985,
-"exposure_2026": 0.432,
-"exposure_2030": 0.541,
-"exposure_2030_slower": 0.482,
-"exposure_2030_faster": 0.551,
-"share_majority_2030": 0.52
-},
-{
 "country": "Bulgaria",
 "year": 2024,
 "employed_thousands": 2909.6,
 "groups": 39,
 "coverage": 0.992,
 "exposure_2026": 0.434,
-"exposure_2030": 0.54,
+"exposure_2030": 0.541,
 "exposure_2030_slower": 0.482,
 "exposure_2030_faster": 0.55,
 "share_majority_2030": 0.517
+},
+{
+"country": "Montserrat",
+"year": 2020,
+"employed_thousands": 2.5,
+"groups": 32,
+"coverage": 0.985,
+"exposure_2026": 0.433,
+"exposure_2030": 0.541,
+"exposure_2030_slower": 0.482,
+"exposure_2030_faster": 0.551,
+"share_majority_2030": 0.52
 },
 {
 "country": "North Macedonia",
@@ -617,10 +617,10 @@
 "employed_thousands": 9093.2,
 "groups": 40,
 "coverage": 0.989,
-"exposure_2026": 0.415,
+"exposure_2026": 0.416,
 "exposure_2030": 0.521,
 "exposure_2030_slower": 0.463,
-"exposure_2030_faster": 0.53,
+"exposure_2030_faster": 0.531,
 "share_majority_2030": 0.5
 },
 {
@@ -666,7 +666,7 @@
 "groups": 40,
 "coverage": 0.99,
 "exposure_2026": 0.402,
-"exposure_2030": 0.506,
+"exposure_2030": 0.507,
 "exposure_2030_slower": 0.449,
 "exposure_2030_faster": 0.516,
 "share_majority_2030": 0.459
@@ -689,23 +689,11 @@
 "employed_thousands": 10349.0,
 "groups": 39,
 "coverage": 0.992,
-"exposure_2026": 0.407,
+"exposure_2026": 0.408,
 "exposure_2030": 0.503,
 "exposure_2030_slower": 0.451,
 "exposure_2030_faster": 0.512,
 "share_majority_2030": 0.47
-},
-{
-"country": "Romania",
-"year": 2024,
-"employed_thousands": 7807.8,
-"groups": 39,
-"coverage": 0.994,
-"exposure_2026": 0.398,
-"exposure_2030": 0.495,
-"exposure_2030_slower": 0.442,
-"exposure_2030_faster": 0.504,
-"share_majority_2030": 0.444
 },
 {
 "country": "Bosnia and Herzegovina",
@@ -714,10 +702,22 @@
 "groups": 39,
 "coverage": 0.994,
 "exposure_2026": 0.394,
-"exposure_2030": 0.494,
+"exposure_2030": 0.495,
 "exposure_2030_slower": 0.439,
 "exposure_2030_faster": 0.504,
 "share_majority_2030": 0.441
+},
+{
+"country": "Romania",
+"year": 2024,
+"employed_thousands": 7807.8,
+"groups": 39,
+"coverage": 0.994,
+"exposure_2026": 0.399,
+"exposure_2030": 0.495,
+"exposure_2030_slower": 0.442,
+"exposure_2030_faster": 0.504,
+"share_majority_2030": 0.444
 },
 {
 "country": "Costa Rica",
@@ -726,8 +726,8 @@
 "groups": 39,
 "coverage": 0.98,
 "exposure_2026": 0.398,
-"exposure_2030": 0.491,
-"exposure_2030_slower": 0.44,
+"exposure_2030": 0.492,
+"exposure_2030_slower": 0.441,
 "exposure_2030_faster": 0.5,
 "share_majority_2030": 0.446
 },
@@ -752,7 +752,7 @@
 "exposure_2026": 0.394,
 "exposure_2030": 0.491,
 "exposure_2030_slower": 0.438,
-"exposure_2030_faster": 0.499,
+"exposure_2030_faster": 0.5,
 "share_majority_2030": 0.426
 },
 {
@@ -821,7 +821,7 @@
 "employed_thousands": 5098.3,
 "groups": 39,
 "coverage": 0.992,
-"exposure_2026": 0.383,
+"exposure_2026": 0.384,
 "exposure_2030": 0.474,
 "exposure_2030_slower": 0.425,
 "exposure_2030_faster": 0.483,
@@ -859,7 +859,7 @@
 "coverage": 0.916,
 "exposure_2026": 0.375,
 "exposure_2030": 0.469,
-"exposure_2030_slower": 0.417,
+"exposure_2030_slower": 0.418,
 "exposure_2030_faster": 0.477,
 "share_majority_2030": 0.387
 },
@@ -872,7 +872,7 @@
 "exposure_2026": 0.372,
 "exposure_2030": 0.466,
 "exposure_2030_slower": 0.414,
-"exposure_2030_faster": 0.474,
+"exposure_2030_faster": 0.475,
 "share_majority_2030": 0.317
 },
 {
@@ -893,9 +893,9 @@
 "employed_thousands": 366.7,
 "groups": 40,
 "coverage": 0.984,
-"exposure_2026": 0.371,
-"exposure_2030": 0.462,
-"exposure_2030_slower": 0.412,
+"exposure_2026": 0.372,
+"exposure_2030": 0.463,
+"exposure_2030_slower": 0.413,
 "exposure_2030_faster": 0.471,
 "share_majority_2030": 0.393
 },
@@ -905,10 +905,10 @@
 "employed_thousands": 24075.6,
 "groups": 40,
 "coverage": 0.98,
-"exposure_2026": 0.368,
-"exposure_2030": 0.456,
-"exposure_2030_slower": 0.408,
-"exposure_2030_faster": 0.464,
+"exposure_2026": 0.369,
+"exposure_2030": 0.457,
+"exposure_2030_slower": 0.409,
+"exposure_2030_faster": 0.465,
 "share_majority_2030": 0.374
 },
 {
@@ -919,8 +919,8 @@
 "coverage": 0.93,
 "exposure_2026": 0.362,
 "exposure_2030": 0.454,
-"exposure_2030_slower": 0.403,
-"exposure_2030_faster": 0.462,
+"exposure_2030_slower": 0.404,
+"exposure_2030_faster": 0.463,
 "share_majority_2030": 0.386
 },
 {
@@ -942,10 +942,22 @@
 "groups": 40,
 "coverage": 0.996,
 "exposure_2026": 0.36,
-"exposure_2030": 0.449,
+"exposure_2030": 0.45,
 "exposure_2030_slower": 0.4,
 "exposure_2030_faster": 0.458,
 "share_majority_2030": 0.408
+},
+{
+"country": "Thailand",
+"year": 2025,
+"employed_thousands": 39463.7,
+"groups": 40,
+"coverage": 0.996,
+"exposure_2026": 0.364,
+"exposure_2030": 0.449,
+"exposure_2030_slower": 0.402,
+"exposure_2030_faster": 0.456,
+"share_majority_2030": 0.346
 },
 {
 "country": "El Salvador",
@@ -972,27 +984,15 @@
 "share_majority_2030": 0.377
 },
 {
-"country": "Thailand",
-"year": 2025,
-"employed_thousands": 39463.7,
-"groups": 40,
-"coverage": 0.996,
-"exposure_2026": 0.364,
-"exposure_2030": 0.448,
-"exposure_2030_slower": 0.402,
-"exposure_2030_faster": 0.456,
-"share_majority_2030": 0.346
-},
-{
 "country": "Nigeria",
 "year": 2025,
 "employed_thousands": 92649.8,
 "groups": 40,
 "coverage": 0.971,
 "exposure_2026": 0.359,
-"exposure_2030": 0.447,
+"exposure_2030": 0.448,
 "exposure_2030_slower": 0.399,
-"exposure_2030_faster": 0.455,
+"exposure_2030_faster": 0.456,
 "share_majority_2030": 0.371
 },
 {
@@ -1016,7 +1016,7 @@
 "exposure_2026": 0.353,
 "exposure_2030": 0.442,
 "exposure_2030_slower": 0.393,
-"exposure_2030_faster": 0.45,
+"exposure_2030_faster": 0.451,
 "share_majority_2030": 0.335
 },
 {
@@ -1026,7 +1026,7 @@
 "groups": 40,
 "coverage": 0.995,
 "exposure_2026": 0.355,
-"exposure_2030": 0.441,
+"exposure_2030": 0.442,
 "exposure_2030_slower": 0.394,
 "exposure_2030_faster": 0.449,
 "share_majority_2030": 0.41
@@ -1052,7 +1052,7 @@
 "exposure_2026": 0.351,
 "exposure_2030": 0.44,
 "exposure_2030_slower": 0.391,
-"exposure_2030_faster": 0.448,
+"exposure_2030_faster": 0.449,
 "share_majority_2030": 0.362
 },
 {
@@ -1097,10 +1097,10 @@
 "employed_thousands": 17717.4,
 "groups": 39,
 "coverage": 0.993,
-"exposure_2026": 0.351,
+"exposure_2026": 0.352,
 "exposure_2030": 0.435,
 "exposure_2030_slower": 0.389,
-"exposure_2030_faster": 0.442,
+"exposure_2030_faster": 0.443,
 "share_majority_2030": 0.344
 },
 {
@@ -1134,7 +1134,7 @@
 "groups": 40,
 "coverage": 0.999,
 "exposure_2026": 0.345,
-"exposure_2030": 0.427,
+"exposure_2030": 0.428,
 "exposure_2030_slower": 0.382,
 "exposure_2030_faster": 0.435,
 "share_majority_2030": 0.303
@@ -1148,7 +1148,7 @@
 "exposure_2026": 0.338,
 "exposure_2030": 0.425,
 "exposure_2030_slower": 0.377,
-"exposure_2030_faster": 0.433,
+"exposure_2030_faster": 0.434,
 "share_majority_2030": 0.311
 },
 {
@@ -1171,7 +1171,7 @@
 "coverage": 0.996,
 "exposure_2026": 0.339,
 "exposure_2030": 0.424,
-"exposure_2030_slower": 0.377,
+"exposure_2030_slower": 0.378,
 "exposure_2030_faster": 0.432,
 "share_majority_2030": 0.324
 },
@@ -1181,7 +1181,7 @@
 "employed_thousands": 5440.7,
 "groups": 39,
 "coverage": 1.0,
-"exposure_2026": 0.34,
+"exposure_2026": 0.341,
 "exposure_2030": 0.422,
 "exposure_2030_slower": 0.377,
 "exposure_2030_faster": 0.43,
@@ -1195,7 +1195,7 @@
 "coverage": 0.99,
 "exposure_2026": 0.333,
 "exposure_2030": 0.421,
-"exposure_2030_slower": 0.372,
+"exposure_2030_slower": 0.373,
 "exposure_2030_faster": 0.43,
 "share_majority_2030": 0.35
 },
@@ -1220,7 +1220,7 @@
 "exposure_2026": 0.331,
 "exposure_2030": 0.413,
 "exposure_2030_slower": 0.368,
-"exposure_2030_faster": 0.42,
+"exposure_2030_faster": 0.421,
 "share_majority_2030": 0.272
 },
 {
@@ -1230,10 +1230,22 @@
 "groups": 39,
 "coverage": 0.992,
 "exposure_2026": 0.333,
-"exposure_2030": 0.411,
-"exposure_2030_slower": 0.368,
+"exposure_2030": 0.412,
+"exposure_2030_slower": 0.369,
 "exposure_2030_faster": 0.419,
 "share_majority_2030": 0.338
+},
+{
+"country": "Botswana",
+"year": 2024,
+"employed_thousands": 857.5,
+"groups": 38,
+"coverage": 0.995,
+"exposure_2026": 0.329,
+"exposure_2030": 0.411,
+"exposure_2030_slower": 0.366,
+"exposure_2030_faster": 0.418,
+"share_majority_2030": 0.327
 },
 {
 "country": "Malawi",
@@ -1244,20 +1256,8 @@
 "exposure_2026": 0.327,
 "exposure_2030": 0.411,
 "exposure_2030_slower": 0.365,
-"exposure_2030_faster": 0.418,
+"exposure_2030_faster": 0.419,
 "share_majority_2030": 0.334
-},
-{
-"country": "Botswana",
-"year": 2024,
-"employed_thousands": 857.5,
-"groups": 38,
-"coverage": 0.995,
-"exposure_2026": 0.329,
-"exposure_2030": 0.41,
-"exposure_2030_slower": 0.366,
-"exposure_2030_faster": 0.418,
-"share_majority_2030": 0.327
 },
 {
 "country": "Kiribati",
@@ -1290,9 +1290,9 @@
 "groups": 40,
 "coverage": 1.0,
 "exposure_2026": 0.323,
-"exposure_2030": 0.398,
+"exposure_2030": 0.399,
 "exposure_2030_slower": 0.357,
-"exposure_2030_faster": 0.405,
+"exposure_2030_faster": 0.406,
 "share_majority_2030": 0.271
 },
 {
@@ -1302,7 +1302,7 @@
 "groups": 39,
 "coverage": 0.999,
 "exposure_2026": 0.323,
-"exposure_2030": 0.393,
+"exposure_2030": 0.394,
 "exposure_2030_slower": 0.356,
 "exposure_2030_faster": 0.4,
 "share_majority_2030": 0.266
@@ -1314,7 +1314,7 @@
 "groups": 40,
 "coverage": 0.996,
 "exposure_2026": 0.317,
-"exposure_2030": 0.391,
+"exposure_2030": 0.392,
 "exposure_2030_slower": 0.351,
 "exposure_2030_faster": 0.398,
 "share_majority_2030": 0.273
@@ -1400,7 +1400,7 @@
 "exposure_2026": 0.296,
 "exposure_2030": 0.372,
 "exposure_2030_slower": 0.33,
-"exposure_2030_faster": 0.379,
+"exposure_2030_faster": 0.38,
 "share_majority_2030": 0.239
 },
 {
@@ -1459,8 +1459,8 @@
 "coverage": 0.939,
 "exposure_2026": 0.266,
 "exposure_2030": 0.333,
-"exposure_2030_slower": 0.295,
-"exposure_2030_faster": 0.339,
+"exposure_2030_slower": 0.296,
+"exposure_2030_faster": 0.34,
 "share_majority_2030": 0.187
 },
 {

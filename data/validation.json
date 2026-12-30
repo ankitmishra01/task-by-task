@@ -11,7 +11,7 @@
  },
  "human_flag_vs_onet": {
   "n": 414,
-  "spearman": 0.598,
+  "spearman": 0.597,
   "scale": 0.595,
   "what": "Rank agreement between our human-led task share (O*NET-scaled; regex-flagged tasks first) and O*NET's importance of interpersonal, caring and leading work activities"
  },
@@ -93,7 +93,7 @@
   "with_aei": 411,
   "no_aei": 16,
   "tasks": 3264,
-  "physical_tasks": 1165,
+  "physical_tasks": 1162,
   "a1_mean_max_abs_diff": 0.036
  },
  "metr": {

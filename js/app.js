@@ -258,12 +258,62 @@
   async function agi() {
     const { occ, val } = await fillCommon();
     const em = await get("emerging.json"), a = em.evidence.agi, st = val.agi_stage;
-    $("#agi-scen").innerHTML = a.scenarios.map((f) => `<div class="fact"><div class="fig">${esc(f.name)}</div><p>${esc(f.text)}</p><div class="src"><a href="${esc(f.url)}">${esc(f.source)}</a></div></div>`).join("");
-    const link = (r) => `<a href="index.html#${esc(r.isco)}">${esc(r.title)}</a>`;
-    $("#t-agi-core tbody").innerHTML = st.robots_proof.map((r) => `<tr><td>${link(r)}</td><td class="n">${pct(r.human_left_agi)}</td><td class="n">${pct(r.human_left_robots)}</td></tr>`).join("");
-    $("#t-agi-risk tbody").innerHTML = st.at_risk.slice(0, 15).map((r) => `<tr><td>${link(r)}</td><td class="n">${pct(r.human_left_agi)}</td></tr>`).join("");
-    $("#agi-emerging").innerHTML = a.emerging.map((e) => `<li><b>${esc(e.role)}</b>. ${esc(e.why)} <span class="small muted"><a href="${esc(e.url)}">${esc(e.source)}</a></span></li>`).join("");
-    const n = a.nonlinear; $("#agi-nonlinear").innerHTML = `${esc(n.text)} <span class="small muted"><a href="${esc(n.url)}">${esc(n.source)}</a></span>`;
+    // what keeps each job human at the limit, from its own tasks
+    const jobs = occ.occupations.map((o) => {
+      let hands = 0, people = 0;
+      o.tasks.forEach((t) => { if (t.kind === "physical") hands += 1 - t.s; else if (t.kind === "human-led") people += 1 - Math.max(t.s, 0.5); });
+      return { isco: o.isco, title: o.title, hands: hands / o.n_tasks, people: people / o.n_tasks };
+    });
+    const CAT = { hands: { label: "Hands-on work keeps it human", c: "var(--hands)" }, people: { label: "People and judgement keep it human", c: "var(--human)" }, ai: { label: "AI can do almost all of it", c: "var(--ai)" } };
+    const cat = (j, robots) => { const left = j.people + (robots ? 0 : j.hands); if (left < 0.15) return "ai"; return !robots && j.hands > j.people ? "hands" : "people"; };
+    const order = jobs.slice().sort((x, y) => (y.people + y.hands) - (x.people + x.hands));
+    const W = $("#waffle");
+    W.innerHTML = order.map((j, i) => `<span class="cell" data-i="${i}" tabindex="-1"></span>`).join("");
+    const cells = $$(".cell", W), tip = $("#wtip");
+    let robots = false;
+    const paint = () => {
+      const n = { hands: 0, people: 0, ai: 0 };
+      cells.forEach((el, i) => { const k = cat(order[i], robots); n[k]++; el.style.background = CAT[k].c; });
+      $("#wlegend").innerHTML = ["hands", "people", "ai"].filter((k) => n[k]).map((k) => `<li><i style="background:${CAT[k].c}"></i><b>${n[k]}</b> ${CAT[k].label}</li>`).join("");
+      $("#wcap").textContent = robots
+        ? `Once robots can do hands-on tasks, the trades and labouring jobs lose their protection. What stays human is work that rests on people: ${n.people} jobs keep at least 15% of their work with people.`
+        : `While robots lag, hands-on trades and labouring keep the most human work (about 90% for bricklayers and farm labourers). ${n.ai} jobs keep under 15%: the titles most at risk.`;
+    };
+    paint();
+    $$(".seg button").forEach((b) => b.addEventListener("click", () => { robots = b.dataset.robots === "1"; $$(".seg button").forEach((x) => x.setAttribute("aria-pressed", String(x === b))); paint(); }));
+    const showTip = (el) => { const j = order[+el.dataset.i]; const left = j.people + (robots ? 0 : j.hands);
+      tip.innerHTML = `<b>${esc(j.title)}</b><br>${pct(left)} stays human`; tip.hidden = false;
+      const r = el.getBoundingClientRect(), p = W.parentElement.getBoundingClientRect();
+      tip.style.left = Math.min(r.left - p.left, p.width - 230) + "px"; tip.style.top = (r.top - p.top - tip.offsetHeight - 8) + "px"; };
+    W.addEventListener("mouseover", (e) => e.target.classList.contains("cell") && showTip(e.target));
+    W.addEventListener("click", (e) => { if (e.target.classList.contains("cell")) { showTip(e.target); } });
+    W.addEventListener("mouseleave", () => { tip.hidden = true; });
+    W.addEventListener("dblclick", (e) => { if (e.target.classList.contains("cell")) location.href = "index.html#" + order[+e.target.dataset.i].isco; });
+
+    // timeline
+    const iy = st.info95_year, y0 = 2026, y1 = 2036, TW = Math.max(300, Math.round($("#tline").clientWidth || 560)), L = 22, R = 22, step = TW < 440 ? 4 : 2;
+    const x = (y) => L + ((y - y0) / (y1 - y0)) * (TW - L - R);
+    const marks = [["faster", "Faster", "var(--ai)"], ["central", "Central", "var(--ink)"], ["slower", "Slower", "var(--ink-3)"]];
+    let t = `<svg viewBox="0 0 ${TW} 96" class="tl" role="img" aria-label="Information tasks saturate in ${iy.faster} (faster), ${iy.central} (central), ${iy.slower} (slower)">`;
+    t += `<line x1="${L}" x2="${TW - R}" y1="60" y2="60" class="axis-line"/>`;
+    for (let y = y0; y <= y1; y += step) t += `<line x1="${x(y)}" x2="${x(y)}" y1="56" y2="64" class="axis-line"/><text x="${x(y)}" y="84" text-anchor="middle" class="tick">${y}</text>`;
+    t += `<rect x="${x(iy.faster)}" y="56" width="${x(iy.slower) - x(iy.faster)}" height="8" rx="4" class="band"/>`;
+    marks.forEach(([k, l, c], i) => { t += `<circle cx="${x(iy[k])}" cy="60" r="7" fill="${c}" stroke="#fff" stroke-width="2"/><text x="${x(iy[k])}" y="${i === 1 ? 44 : 22}" text-anchor="middle" class="mlab"><tspan font-weight="700">${iy[k]}</tspan> ${l}</text>`; });
+    $("#tline").innerHTML = t + "</svg>";
+
+    // scenarios
+    $("#agi-scen").innerHTML = a.scenarios.map((f, i) => `<div class="sc"><div class="lvl" aria-label="Disruption ${i + 1} of 3">${[0, 1, 2].map((k) => `<i class="${k <= i ? "on" : ""}"></i>`).join("")}</div><h3>${esc(f.name)}</h3><p>${esc(f.text)}</p></div>`).join("");
+    $("#scen-src").innerHTML = `Scenarios from <a href="${esc(a.scenarios[0].url)}">Alex Imas (Google DeepMind and University of Chicago), Google DeepMind: The Podcast, 2026</a>, after the essay <i>Economic Policy for AGI</i>.`;
+
+    // ranked lists
+    const rank = (rows, key, c) => { const mx = Math.max(...rows.map((r) => r[key])); return rows.map((r) => `<li><a href="index.html#${esc(r.isco)}">${esc(r.title)}</a><span class="rb"><i style="width:${(r[key] / Math.max(mx, 0.3) * 100).toFixed(0)}%;background:${c}"></i></span><span class="rv">${pct(r[key])}</span></li>`).join(""); };
+    $("#r-core").innerHTML = rank(st.robots_proof.slice(0, 10), "human_left_robots", "var(--human)");
+    $("#r-risk").innerHTML = rank(st.at_risk.slice(0, 10), "human_left_agi", "var(--ai)");
+
+    // roles + nonlinear
+    $("#agi-emerging").innerHTML = a.emerging.map((e) => `<article class="rc"><h3>${esc(e.role)}</h3><p>${esc(e.why)}</p><p class="rsrc"><a href="${esc(e.url)}">${esc(e.source)}</a></p></article>`).join("") +
+      `<a class="rc rc-link" href="roles.html"><h3>Eight new roles, in detail</h3><p>AI agent orchestrator, forward-deployed engineer, AI governance and risk lead and five more: demand, pay, and the jobs people move from.</p><span class="rsrc">Open the profiles</span></a>`;
+    const n = a.nonlinear; $("#agi-nonlinear").innerHTML = `${esc(n.text)}<span class="rsrc"><a href="${esc(n.url)}">${esc(n.source)}</a></span>`;
   }
 
   async function roles() {

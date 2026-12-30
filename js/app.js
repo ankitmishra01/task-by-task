@@ -227,7 +227,65 @@
     ["#f-major", "#f-type", "#f-q"].forEach((s) => $(s).addEventListener("input", apply));
   }
 
-  /* ---------------- job-title search (used on the growing page) ---------------- */
+  /* ---------------- build your profile ---------------- */
+  async function profile() {
+    const { occ } = await fillCommon();
+    const R = await get("roles.json"), titles = await get("search.json");
+    const byCode = Object.fromEntries(occ.occupations.map((o) => [o.isco, o]));
+    const SKILL = { 1: 4, 2: 4, 3: 3, 4: 2, 5: 2, 6: 2, 7: 2, 8: 2, 9: 1 };
+    const N = occ.occupations.filter((o) => !o.isco.startsWith("0")).length;
+    const sel = $("#pf-role");
+    sel.innerHTML = R.roles.map((r) => `<option value="${esc(r.slug)}">${esc(r.name)}</option>`).join("");
+    const q = new URLSearchParams(location.hash.slice(1));
+    if (q.get("role") && R.roles.some((r) => r.slug === q.get("role"))) sel.value = q.get("role");
+    let job = byCode[q.get("job")] ? q.get("job") : null, typed = "";
+    if (job) $("#sq").value = byCode[job].title;
+    const lc1 = (t) => t.charAt(0).toLowerCase() + t.slice(1);
+    const draw = () => {
+      const r = R.roles.find((x) => x.slug === sel.value), o = job && byCode[job];
+      history.replaceState(null, "", "#role=" + r.slug + (job ? "&job=" + job : ""));
+      let close = `<p class="small muted">Add your current job above to see how close it is to this role.</p>`;
+      let head = `[Your current title] | ${r.name}`;
+      if (o) {
+        const k = r.rank_by_isco[o.isco], pub = r.from_titles.find((f) => f.isco === o.isco);
+        const band = pub ? "A published route" : k <= 25 ? "Close" : k <= 80 ? "Within reach" : "A long way";
+        const why = pub ? `People have moved from this job into the role (${esc(r.from_source || "published hiring data")}).` : `By the tasks involved, your job ranks ${k} of ${N} occupations for this role.`;
+        const step = r.skill_level - SKILL[o.isco[0]];
+        close = `<p class="pf-band pf-${band.split(" ")[0].toLowerCase()}"><b>${band}</b> ${why}${step >= 2 ? ` It is also a big step up in skill level (${SKILL[o.isco[0]]} to ${r.skill_level} on the ILO scale), so plan for training or an adjacent role first.` : ""}</p>`;
+        head = `${typed || "[Your current title]"} moving into ${r.name} | [your proof result]`;
+      }
+      const words = [...new Set([r.name, ...(r.also || "").split(",").map((x) => x.trim()).filter(Boolean)])];
+      const near = r.feeders.slice(0, 4).map((f) => esc(f.title)).join(", ");
+      $("#pf-out").innerHTML = `<div class="scope-card">
+        <h3>${esc(r.name)}${r.signal === "early" ? ' <span class="tag-early">Early signal</span>' : ""}</h3>
+        ${close}
+        <div class="grid2">
+          <div>
+            <h4>Headline to aim for</h4><p class="pf-head">${esc(head)}</p>
+            <h4>Titles recruiters search for</h4><p class="small">${words.map(esc).join(", ")}</p>
+            <h4>Skills the postings name</h4><ul class="plainlist">${r.skills.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+          </div>
+          <div>
+            <h4>Build this first</h4><p>${esc(r.proof[0])}</p>${r.proof[1] ? `<p class="small muted">Then: ${esc(r.proof[1])}</p>` : ""}
+            <h4>Closest jobs by tasks</h4><p class="small">${near}</p>
+            <h4>Where to look</h4><ul class="plainlist">${r.where.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+          </div>
+        </div>
+        <h4>Your first 90 days</h4>
+        <ol class="pf-plan">
+          <li><b>Weeks 1 to 4: close the gap.</b> Check yourself against the skills above and pick the one you are weakest in. Learn it by doing a small piece of real work with it, not by collecting certificates.</li>
+          <li><b>Weeks 5 to 8: build the proof.</b> ${esc(r.proof[0])}. Measure one result before and after.</li>
+          <li><b>Weeks 9 to 12: publish and go in.</b> Put the proof where people can see it, rewrite your headline and CV with the titles above, and take the first route: ${esc(lc1(r.routes[0].title))}.</li>
+        </ol>
+        <p class="small"><a href="roles.html#${esc(r.slug)}">Evidence, pay and every route into this role</a></p>
+      </div>`;
+    };
+    sel.addEventListener("change", draw);
+    jobSearch($("#sq"), $("#ssuggest"), titles, byCode, (c) => { job = c; typed = $("#sq").value.trim(); draw(); });
+    draw();
+  }
+
+  /* ---------------- job-title search (used on the growing and profile pages) ---------------- */
   function jobSearch(input, list, titles, byCode, onPick) {
     const norm = (t) => t.toLowerCase().normalize("NFKD").replace(/[^\w\s]/g, " ").replace(/\s+/g, " ").trim();
     const idx = titles.map(([t, cs]) => [t, norm(t), cs.split("|")]);
@@ -446,6 +504,6 @@
     $("#metr-chart").innerHTML = s + `<p class="small muted">Dashed line: fitted trend, one doubling every ${tr.doubling_months.toFixed(1)} months (bootstrap 10th–90th percentile ${tr.doubling_months_p10.toFixed(1)}–${tr.doubling_months_p90.toFixed(1)}). Log scale.</p>`;
   }
 
-  const run = { index: home, jobs, growing, roles, agi, countries, method, validation }[page] || fillCommon;
+  const run = { index: home, jobs, growing, roles, profile, agi, countries, method, validation }[page] || fillCommon;
   run().catch((err) => { console.error(err); const m = $("main"); m && m.insertAdjacentHTML("afterbegin", `<p class="note">The data did not load (${esc(err.message)}). Refresh the page; if it keeps failing, the data files may be missing.</p>`); });
 })();

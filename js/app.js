@@ -282,6 +282,11 @@
       return `<button type="button" class="jsum-b v-${v.k}" data-v="${v.word}" aria-pressed="false"><span class="jsum-w"><span aria-hidden="true">${v.icon}</span> ${v.word}</span><b>${n}</b> jobs<span class="small">${v.def}</span></button>`; }).join("");
     const withUse = rows.filter((r) => r.used != null);
     $("#j-insight").innerHTML = `Capability runs well ahead of use. Across the ${withUse.length} jobs with a US match, the median job's AI share is ${pct(med(withUse.map((r) => r.now)))} now and ${pct(med(withUse.map((r) => r.y30)))} by 2030, but only ${pct(med(withUse.map((r) => r.used)))} of its task time shows up in work-related Claude use so far.`;
+    const by = (f) => rows.filter(f).length, fades = rows.filter((r) => r.v === "Fades"), fadeFields = Object.entries(fades.reduce((a, r) => (a[r.major] = (a[r.major] || 0) + 1, a), {})).sort((a, b) => b[1] - a[1]).slice(0, 2);
+    $("#jq").innerHTML = `
+      <dt>Which jobs are most at risk, and how fast?</dt><dd>${fades.length} jobs fade at the AGI limit, most of them ${fadeFields.map(([m, n]) => `${esc(m.toLowerCase())} (${n})`).join(" and ")}. On timing, AI can already do half the task work in ${by((r) => r.cross <= 2025)} jobs, ${by((r) => r.cross > 2025 && r.cross <= 2030)} more cross half by 2030, and ${by((r) => r.cross > 2045)} never do before 2045 in this model.</dd>
+      <dt>Which jobs are resilient?</dt><dd>${by((r) => r.v === "Holds")} jobs hold, keeping 40% or more of their work for people. In ${by((r) => r.v === "Holds" && r.o.phys_share >= 0.4)} of them at least 40% of the work is hands-on, so they hold because robots lag, which this model does not forecast, not because AI cannot think the job through. <a href="agi.html">See what changes if robots arrive</a>.</dd>
+      <dt>Will new roles offset the losses?</dt><dd>This table cannot say: it measures tasks, not headcount. The <a href="roles.html">new jobs</a> page tracks ${(await get("roles.json")).roles.length} roles growing around AI with the evidence for each, and the <a href="agi.html">AGI economy</a> page shows where work is growing.</dd>`;
     const redraw = table($("#t-jobs"), [
       { k: "title", label: "Job", f: (r) => `<a href="index.html#job=${r.isco}">${esc(r.title)}</a><div class="small muted">${esc(r.major)}</div>` },
       { k: "left", label: "At the AGI limit", f: (r) => vtag(r.o) },

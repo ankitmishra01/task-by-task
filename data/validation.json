@@ -6,12 +6,12 @@
  },
  "physical_flag_vs_onet": {
   "n": 414,
-  "spearman": 0.718,
+  "spearman": 0.713,
   "what": "Rank agreement between our physical-task share (from ILO task text) and O*NET's importance of physical work activities"
  },
  "human_flag_vs_onet": {
   "n": 414,
-  "spearman": 0.597,
+  "spearman": 0.591,
   "scale": 0.595,
   "what": "Rank agreement between our human-led task share (O*NET-scaled; regex-flagged tasks first) and O*NET's importance of interpersonal, caring and leading work activities"
  },
@@ -28,12 +28,12 @@
  },
  "wef_agreement": {
   "declining_n": 23,
-  "declining_in_top_fifth": 12,
+  "declining_in_top_fifth": 13,
   "growing_n": 49,
   "growing_in_top_fifth": 6,
-  "declining_mean_exposure_2030": 0.755,
+  "declining_mean_exposure_2030": 0.758,
   "growing_mean_exposure_2030": 0.435,
-  "all_mean_exposure_2030": 0.577,
+  "all_mean_exposure_2030": 0.578,
   "what": "Do the occupations employers expect to shrink (WEF Future of Jobs 2027) score higher on our AI exposure than those they expect to grow? Chance = 20% of each group in the top fifth."
  },
  "countries_dropped": [
@@ -93,7 +93,7 @@
   "with_aei": 411,
   "no_aei": 16,
   "tasks": 3264,
-  "physical_tasks": 1162,
+  "physical_tasks": 1152,
   "a1_mean_max_abs_diff": 0.036
  },
  "metr": {

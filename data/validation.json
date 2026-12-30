@@ -36,6 +36,56 @@
   "all_mean_exposure_2030": 0.7,
   "what": "Do the occupations employers expect to shrink (WEF Future of Jobs 2027) score higher on our AI exposure than those they expect to grow? Chance = 20% of each group in the top fifth."
  },
+ "countries_dropped": [
+  {
+   "country": "Bhutan",
+   "reason": "publishes occupations only in the older ISCO-88 classification"
+  },
+  {
+   "country": "Grenada",
+   "reason": "its 2-digit groups cover only 63% of employment (2023)"
+  },
+  {
+   "country": "Iceland",
+   "reason": "publishes occupations only in the older ISCO-88 classification"
+  },
+  {
+   "country": "Kenya",
+   "reason": "its 2-digit groups cover only 87% of employment (2021)"
+  },
+  {
+   "country": "Namibia",
+   "reason": "publishes occupations only in the older ISCO-88 classification"
+  },
+  {
+   "country": "Senegal",
+   "reason": "its 2-digit groups cover only 34% of employment (2025)"
+  },
+  {
+   "country": "South Africa",
+   "reason": "publishes occupations only in the older ISCO-88 classification"
+  },
+  {
+   "country": "Sudan",
+   "reason": "its 2-digit groups cover only 88% of employment (2022)"
+  },
+  {
+   "country": "Timor-Leste",
+   "reason": "its 2-digit groups cover only 88% of employment (2022)"
+  },
+  {
+   "country": "Trinidad and Tobago",
+   "reason": "publishes occupations only in the older ISCO-88 classification"
+  },
+  {
+   "country": "Ukraine",
+   "reason": "publishes occupations only in the older ISCO-88 classification"
+  },
+  {
+   "country": "Wallis and Futuna",
+   "reason": "its 2-digit groups cover only 79% of employment (2019)"
+  }
+ ],
  "coverage": {
   "isco_occupations": 427,
   "with_table_a1": 427,

@@ -42,7 +42,10 @@
 <p class="lede">The same occupation scores, weighted by each country's own mix of jobs from ILOSTAT. Countries with more office, finance and tech work score higher; countries with more farm, construction and care work score lower.</p>
 <div class="filters"><label>Find <input id="c-q" type="search" placeholder="e.g. India"></label></div>
 <div class="tablewrap"><table class="data" id="t-cty"><thead></thead><tbody></tbody></table></div>
-<p class="small muted">Employment by ISCO 2-digit group, latest year ILOSTAT holds for each country (year shown). Each 2-digit group takes the simple average of its 4-digit occupations, since 4-digit employment is not published for most countries. Countries with fewer than 30 groups reported are left out.</p>
+<p class="small muted">Employment by ISCO-08 2-digit group, latest year ILOSTAT holds for each country (year shown). Each 2-digit group takes the simple average of its 4-digit occupations, since 4-digit employment is not published for most countries. The last column counts workers in occupation groups where AI could do half or more of the tasks by 2030.</p>
+<h2>Countries left out</h2>
+<p>Some countries are not shown because their data cannot be matched fairly. Canada, China and several others do not publish employment by detailed occupation to ILOSTAT at all.</p>
+<ul id="c-dropped" class="small"></ul>
 </div>
 
 <footer class="site">Data as of <span data-meta="as_of"></span>. Sources: ILO, Anthropic Economic Index, METR, O*NET, ILOSTAT, WEF Future of Jobs 2027. <a href="sources.html">Full list</a>. This is an outlook built from public data, not a prediction about any one person's job.</footer>

@@ -6,7 +6,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const pct = (v, d = 0) => (v == null ? "–" : (v * 100).toFixed(d) + "%");
   const cache = {};
-  const get = (f) => (cache[f] ||= fetch("data/" + f).then((r) => { if (!r.ok) throw new Error(f + " " + r.status); return r.json(); }));
+  const get = (f) => (cache[f] ||= fetch("data/" + f, { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(f + " " + r.status); return r.json(); }));
   const page = document.body.dataset.page;
 
   const TYPE_TEXT = {
@@ -59,7 +59,7 @@
         <line class="base" x1="${L}" x2="${W - R}" y1="${y(0.5)}" y2="${y(0.5)}" stroke-dasharray="3 4"/>
         <text class="lab" x="${W - R}" y="${y(0.5) - 6}" text-anchor="end">half the tasks</text>
         ${dots}${obs}
-        <text class="lab" x="${x(last[0]) - 4}" y="${y(last[1]) - 10}" text-anchor="end">central ${pct(last[1])}</text>
+        <text class="lab" x="${x(last[0]) - 4}" y="${y(last[1]) - 10}" text-anchor="end">2035: ${pct(last[1])}</text>
         <g class="hits">${hits}</g></svg>`,
       tipFor: (i) => {
         const yr = yrs[i];
@@ -102,7 +102,7 @@
       : `<p class="muted small">Not among the roles WEF employers singled out as growing or shrinking fastest.</p>`;
     const moves = o.moves.length ? `<ul class="moves">${o.moves.map((m) => `<li><a class="mt" href="#${m.isco}" data-go="${m.isco}">${esc(m.title)}</a><span class="path ${m.path}">${m.path}</span>
         <div class="mm">AI could do ${pct(m.e2030)} by 2030 · task overlap ${pct(m.similarity)}${m.wef_growing ? " · employers expect growth" : ""}</div></li>`).join("")}</ul>`
-      : `<p class="muted small">No nearby job has a clearly lower share. This job is already among those AI changes least.</p>`;
+      : `<p class="muted small">No job with similar tasks has a clearly lower share that employers are not also expecting to shrink.</p>`;
     $("#result").innerHTML = `
       <div class="result-head"><h2>${esc(o.title)}</h2><span class="code">ISCO-08 ${o.isco} · ${esc(o.submajor)}</span></div>
       <p class="headline">By 2030, AI could do about <b>${pct(c30)}</b> of this job's tasks, in a range of ${pct(e.slower["2030"])} to ${pct(e.faster["2030"])}.</p>
@@ -244,8 +244,10 @@
       { k: "exposure_2026", label: "AI could do today", n: 1, f: (r) => bar(r.exposure_2026) },
       { k: "exposure_2030", label: "By 2030 (central)", n: 1, f: (r) => bar(r.exposure_2030) },
       { k: "exposure_2030_slower", label: "2030 range", n: 1, f: (r) => `${pct(r.exposure_2030_slower)}–${pct(r.exposure_2030_faster)}` },
-      { k: "share_majority_2030", label: "Workers in jobs where AI could do half or more by 2030", n: 1, f: (r) => pct(r.share_majority_2030) },
+      { k: "share_majority_2030", label: "Workers where AI could do half or more by 2030", n: 1, f: (r) => pct(r.share_majority_2030) },
     ], rows, { key: "exposure_2030", dir: -1 });
+    const val = await get("validation.json");
+    $("#c-dropped").innerHTML = (val.countries_dropped || []).map((d) => `<li><b>${esc(d.country)}</b>: ${esc(d.reason)}</li>`).join("");
     $("#c-q").addEventListener("input", (e) => { const q = e.target.value.toLowerCase(); redraw(rows.filter((r) => r.country.toLowerCase().includes(q))); });
   }
 

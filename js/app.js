@@ -323,7 +323,7 @@
   /* ---------------- your route ---------------- */
   async function profile() {
     const { occ } = await fillCommon();
-    const R = await get("roles.json"), titles = await get("search.json");
+    const R = await get("roles.json"), titles = await get("search.json"), MOB = await get("mobility.json");
     const byCode = Object.fromEntries(occ.occupations.map((o) => [o.isco, o]));
     await initJourney(byCode);
     const N = occ.occupations.filter((o) => !o.isco.startsWith("0")).length;
@@ -363,12 +363,16 @@
         B = band(r, o.isco); const step = r.skill_level - SKILL[o.isco[0]];
         const why = B.pub ? `People have moved from this job into the role (${esc(r.from_source || "published hiring data")}).` : `By the wording of its tasks, your job ranks ${B.k} of ${N} occupations for this role.`;
         close = `<p class="pf-band pf-${B.b === "A long way" ? "long" : B.b === "A published route" ? "pub" : B.b.split(" ")[0].toLowerCase()}"><b>${B.b}</b> ${why}${step >= 2 ? ` It is also a big step up in skill level (${SKILL[o.isco[0]]} to ${r.skill_level} on the ILO scale).` : ""}${!B.pub && B.b === "A long way" && fr ? ` Task wording misses one common way in, though: ${esc(lc1(fr.title))}, below.` : ""}</p>`;
-        const P = TBTRoute.planRoute(o, r, OCC, byCode, myF);
+        const P = TBTRoute.planRoute(o, r, OCC, byCode, myF, MOB);
         const LBL = { climb: "Step up a skill level", bridge: "Bridge job", inside: "First step, inside your current job", lead: "Lead before you apply", target: "Move into the role" };
         const node = (st) => {
           const name = st.isco ? `<a href="index.html#job=${st.isco}">${esc(st.title)}</a>` : esc(st.title);
-          const note = st.kind === "climb" ? `Skill level ${st.from} to ${st.to}. Of the jobs at level ${st.to} whose tasks sit closest to this role, the one most like your work now (ranks ${st.rank} of ${N}).`
-            : st.kind === "bridge" ? `Ranks ${st.rank} of ${N} for this role, against ${B.k} for your job today. Same occupational group or a close move, no jump into management.`
+          const evTxt = (e, prev) => !e ? "" : e.basis === "moves" ? (e.fwd >= 1 ? ` Real moves: ${e.share >= 0.01 ? pct(e.share) + " of" : "some of"} the people seen leaving ${esc(lc1(prev))} in the US Current Population Survey went into this job.` : ` Real moves: people are seen moving between this job and ${esc(lc1(prev))} in the US Current Population Survey.`)
+            : e.basis === "onet" ? ` O*NET lists it as a related job to ${esc(lc1(prev))}; the survey has too few moves between the two to count.`
+            : e.basis === "group" ? ` Same occupation group as ${esc(lc1(prev))}; no survey or O*NET evidence for this exact move.`
+            : " No evidence of people making this move; picked as the job one level up whose tasks read most like yours.";
+          const note = st.kind === "climb" ? `Skill level ${st.from} to ${st.to}; ranks ${st.rank} of ${N} for this role by its tasks.${evTxt(st.ev, st.prev)}`
+            : st.kind === "bridge" ? `Ranks ${st.rank} of ${N} for this role, against ${B.k} for your job today. No jump into management.${evTxt(st.ev, st.prev)}`
             : st.kind === "inside" || st.kind === "lead" ? esc(st.detail || "")
             : `From here the move is: ${st.band.toLowerCase()}.`;
           return `<li class="node ${st.kind === "target" ? "goal" : "bridge"}"><span class="nl">${LBL[st.kind]}</span><b>${name}</b><span class="nm">${note}</span><span class="nt">About ${mo(st.months)}</span></li>`;

@@ -840,5 +840,17 @@
    "why": "Lab rate: METR 50% time horizon of frontier models since 2023"
   }
  },
- "k_logit_per_doubling": 0.575
+ "k_logit_per_doubling": 0.575,
+ "mobility": {
+  "source": "US Census Bureau, Current Population Survey basic monthly files (public use)",
+  "month_pairs": 33,
+  "first": "Jan 2023",
+  "last": "Dec 2025",
+  "matched_person_months": 998766,
+  "moves": 16012,
+  "moves_unmapped": 0,
+  "rule": "A move is counted when a worker matched in two consecutive months reports a new employer or a changed job and their occupation code changes.",
+  "origins_with_moves": 414,
+  "origins_with_onet": 416
+ }
 }

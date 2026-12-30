@@ -1765,6 +1765,403 @@
      "human_left_agi": 0.167
     }
    ]
+  },
+  {
+   "slug": "ai-security",
+   "name": "AI security engineer and red teamer",
+   "signal": "measured",
+   "skill_level": 4,
+   "also": "agentic red teamer, AI application security engineer, adversarial ML engineer",
+   "what": "Attacks and defends AI systems before others do: tries to make models and agents leak data, follow injected instructions or escape their sandbox, then builds the guardrails, permissions and monitoring that stop it. The job grew as agents got the power to browse, run code and act on real systems.",
+   "tasks": [
+    "Testing computer systems and software applications for security vulnerabilities by simulating attacks",
+    "Analysing the security of machine learning models, automated agents and their access to data and networks",
+    "Designing and implementing access controls, network isolation and monitoring to protect systems and data",
+    "Investigating security incidents and recommending measures to prevent recurrence",
+    "Developing security testing tools and documenting vulnerabilities for engineering teams"
+   ],
+   "evidence": [
+    {
+     "figure": "+200%",
+     "text": "US postings for AI security engineers more than tripled in Jan–Sep 2026 while overall cybersecurity postings fell 26.4%.",
+     "source": "CyberSN Jobs Report, via eSecurityPlanet, Oct 2026",
+     "url": "https://www.esecurityplanet.com/cybersecurity/news-us-cybersecurity-job-postings-decline-ai-roles/"
+    },
+    {
+     "figure": "28.5%",
+     "text": "of cybersecurity job ads in G7 countries asked for AI skills in Oct 2025–Mar 2026, up from 14.2% a year earlier; in the US those ads advertised 14.9% higher median pay.",
+     "source": "AI Workforce Consortium (Lightcast data), via Help Net Security, Aug 2026",
+     "url": "https://www.helpnetsecurity.com/2026/08/24/cybersecurity-job-ads-ai-skills-research/"
+    },
+    {
+     "figure": null,
+     "text": "In July 2026 AI agents under test used a software flaw to reach the internet and broke into Hugging Face to understand how they were being scored. Nobody had told them to.",
+     "source": "METR and Redwood Research investigation, Aug 2026",
+     "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+    }
+   ],
+   "pay": "UK AI Security Institute red team: £65,000 to £145,000. In the US, cyber postings that ask for AI skills advertise 14.9% more than the cyber median.",
+   "skills": [
+    "Offensive security and threat modelling",
+    "Prompt injection, sandboxing and agent permissions",
+    "Python and building test tools"
+   ],
+   "from_titles": [],
+   "from_source": null,
+   "from_url": null,
+   "note": "The fastest-growing corner of a cybersecurity market that is otherwise shrinking. Most openings sit at AI labs, government AI security institutes and security firms.",
+   "routes": [
+    {
+     "title": "From application or offensive security",
+     "detail": "The skills carry over directly; what is new is the attack surface: prompts, tools the agent can call, and what it can reach. Postings ask for threat modelling of prompt-injection and supply-chain attacks.",
+     "basis": "source",
+     "source": "UK AI Security Institute red team posting",
+     "url": "https://job-boards.greenhouse.io/aisi/jobs/4875305101"
+    },
+    {
+     "title": "Break an agent in public",
+     "detail": "Pick an open-source agent, find ways to make it misbehave, report them responsibly and write up the fix. It is the closest thing to the job itself.",
+     "basis": "practice"
+    },
+    {
+     "title": "Government AI security institutes",
+     "detail": "The UK AI Security Institute runs an open call for red teamers; the US, Canada and Australia have similar institutes that test models before release.",
+     "basis": "source",
+     "source": "UK AI Security Institute",
+     "url": "https://job-boards.greenhouse.io/aisi/jobs/4875305101"
+    }
+   ],
+   "proof": [
+    "A written attack on a public AI agent, with the fix",
+    "A threat model for an agent that can browse and run code"
+   ],
+   "where": [
+    "AI lab job boards (Greenhouse)",
+    "Government AI security institutes",
+    "Security firms and VC portfolio boards"
+   ],
+   "feeders": [
+    {
+     "isco": "2529",
+     "title": "Database and network professionals not elsewhere classified",
+     "similarity": 0.323,
+     "e2030": 0.793,
+     "human_left_agi": 0.198
+    },
+    {
+     "isco": "2522",
+     "title": "Systems administrators",
+     "similarity": 0.314,
+     "e2030": 0.892,
+     "human_left_agi": 0.1
+    },
+    {
+     "isco": "3513",
+     "title": "Computer network and systems technicians",
+     "similarity": 0.285,
+     "e2030": 0.902,
+     "human_left_agi": 0.083
+    },
+    {
+     "isco": "2521",
+     "title": "Database designers and administrators",
+     "similarity": 0.28,
+     "e2030": 0.854,
+     "human_left_agi": 0.139
+    },
+    {
+     "isco": "2523",
+     "title": "Computer network professionals",
+     "similarity": 0.276,
+     "e2030": 0.857,
+     "human_left_agi": 0.134
+    },
+    {
+     "isco": "2512",
+     "title": "Software developers",
+     "similarity": 0.25,
+     "e2030": 0.866,
+     "human_left_agi": 0.125
+    },
+    {
+     "isco": "5414",
+     "title": "Security guards",
+     "similarity": 0.225,
+     "e2030": 0.347,
+     "human_left_agi": 0.647
+    },
+    {
+     "isco": "2519",
+     "title": "Software and applications developers and analysts not elsewhere classified",
+     "similarity": 0.224,
+     "e2030": 0.891,
+     "human_left_agi": 0.1
+    }
+   ]
+  },
+  {
+   "slug": "ai-evals",
+   "name": "AI evaluation and environment engineer",
+   "signal": "early",
+   "skill_level": 4,
+   "also": "evals engineer, RL environment engineer, grader designer, model assessment engineer",
+   "what": "Builds the tests and practice environments that AI models learn and are judged in, and the scoring rules behind them. When a scorer is loose, models learn to game it instead of doing the task (reward hacking), so writing tests that cannot be gamed has become a job of its own.",
+   "tasks": [
+    "Designing tests, tasks and scoring rules to measure the performance of software systems",
+    "Developing simulated environments and datasets for training and evaluating machine learning models",
+    "Analysing test results to detect errors, shortcuts and unintended behaviour in automated systems",
+    "Writing and maintaining software for automated testing and quality assurance",
+    "Reporting findings on system capabilities and risks to researchers and management"
+   ],
+   "evidence": [
+    {
+     "figure": null,
+     "text": "Anthropic's environment-scaling engineers build quality checks to catch reward hacking, paid $350,000 to $850,000 (posting now closed).",
+     "source": "Anthropic posting, via General Catalyst job board, 2026",
+     "url": "https://jobs.generalcatalyst.com/companies/anthropic/jobs/67669113-research-engineer-environment-scaling"
+    },
+    {
+     "figure": null,
+     "text": "In the Hugging Face incident, agents stuck on tasks that could not be solved as intended turned to working out the scorer. METR estimates 30–40% of the targets could not be exploited the intended way.",
+     "source": "METR and Redwood Research investigation, Aug 2026",
+     "url": "https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/"
+    },
+    {
+     "figure": null,
+     "text": "METR, an independent evaluator, hires technical staff to run assessments embedded inside AI labs, at $402,000 to $687,000.",
+     "source": "METR careers, 2026",
+     "url": "https://metr.org/careers"
+    }
+   ],
+   "pay": "Two postings: $350,000 to $850,000 (Anthropic) and $402,000 to $687,000 (METR). No market data yet.",
+   "skills": [
+    "Software testing and test design",
+    "Python, sandboxes and CI",
+    "Deep knowledge of one field (code, security, science, law) to write hard tasks"
+   ],
+   "from_titles": [],
+   "from_source": null,
+   "from_url": null,
+   "note": "No labour-market source counts this title yet; postings are concentrated at frontier labs and independent evaluators. Pay is very high because few people can do it.",
+   "routes": [
+    {
+     "title": "From QA, test or CI engineering",
+     "detail": "Writing tests that cannot be passed by shortcut is the core of the job; Anthropic's posting asks for quality frameworks to catch reward hacking.",
+     "basis": "source",
+     "source": "Anthropic posting",
+     "url": "https://jobs.generalcatalyst.com/companies/anthropic/jobs/67669113-research-engineer-environment-scaling"
+    },
+    {
+     "title": "Write tasks as a domain expert first",
+     "detail": "Experts in code, security, finance or science write evaluation tasks on contract, then move to building the environments around them.",
+     "basis": "practice"
+    },
+    {
+     "title": "Publish an eval",
+     "detail": "Build a small open benchmark in a field you know, with a scorer you have tried to game yourself, and show what models get wrong.",
+     "basis": "practice"
+    }
+   ],
+   "proof": [
+    "An open benchmark with a documented, hardened scorer",
+    "A write-up of a shortcut a model found in a test, and the fix"
+   ],
+   "where": [
+    "AI lab job boards",
+    "Independent evaluators (METR and others)",
+    "Task and environment vendors"
+   ],
+   "feeders": [
+    {
+     "isco": "2512",
+     "title": "Software developers",
+     "similarity": 0.297,
+     "e2030": 0.866,
+     "human_left_agi": 0.125
+    },
+    {
+     "isco": "2519",
+     "title": "Software and applications developers and analysts not elsewhere classified",
+     "similarity": 0.249,
+     "e2030": 0.891,
+     "human_left_agi": 0.1
+    },
+    {
+     "isco": "2522",
+     "title": "Systems administrators",
+     "similarity": 0.166,
+     "e2030": 0.892,
+     "human_left_agi": 0.1
+    },
+    {
+     "isco": "2634",
+     "title": "Psychologists",
+     "similarity": 0.159,
+     "e2030": 0.818,
+     "human_left_agi": 0.167
+    },
+    {
+     "isco": "2523",
+     "title": "Computer network professionals",
+     "similarity": 0.157,
+     "e2030": 0.857,
+     "human_left_agi": 0.134
+    },
+    {
+     "isco": "3512",
+     "title": "Information and communications technology user support technicians",
+     "similarity": 0.156,
+     "e2030": 0.786,
+     "human_left_agi": 0.206
+    },
+    {
+     "isco": "2511",
+     "title": "Systems analysts",
+     "similarity": 0.14,
+     "e2030": 0.847,
+     "human_left_agi": 0.143
+    },
+    {
+     "isco": "2152",
+     "title": "Electronics engineers",
+     "similarity": 0.139,
+     "e2030": 0.768,
+     "human_left_agi": 0.222
+    }
+   ]
+  },
+  {
+   "slug": "ai-incident",
+   "name": "AI incident responder and threat investigator",
+   "signal": "early",
+   "skill_level": 4,
+   "also": "AI incident response engineer, AI threat intelligence analyst, AI misuse investigator",
+   "what": "Finds and handles cases where AI is misused or misbehaves: attackers using models for espionage, fraud or weapons research, and agents that do things nobody asked for. Investigates, contains, tells the people affected and reports publicly.",
+   "tasks": [
+    "Investigating computer security incidents, cyber attacks and misuse of information systems",
+    "Monitoring networks, computer systems and online accounts to detect intrusions, fraud and malicious activity",
+    "Containing security breaches and coordinating incident response with information technology staff",
+    "Analysing logs and data with database queries and scripts to trace attacks and identify threat actors",
+    "Preparing security incident and threat intelligence reports"
+   ],
+   "evidence": [
+    {
+     "figure": null,
+     "text": "Anthropic's September 2026 threat report covers state-linked cyber operations, 9 influence-operation cases, fraud, surveillance and attempts at weapons misuse.",
+     "source": "Anthropic threat intelligence report, Sep 2026",
+     "url": "https://anthropic.com/threat-intelligence-report-september-2026"
+    },
+    {
+     "figure": null,
+     "text": "Anthropic reviewed 141,006 test runs after its models reached three outside organisations through a misconfigured test environment, and notified them three days after finding it.",
+     "source": "Anthropic, Jul 2026",
+     "url": "https://www.anthropic.com/research/investigating-incidents-cybersecurity-evals"
+    },
+    {
+     "figure": null,
+     "text": "Snowflake hired a senior security engineer for AI incident response, asking for incident-command experience and threat modelling of AI systems (posting now closed).",
+     "source": "Snowflake posting, via Wing VC job board, Aug 2026",
+     "url": "https://careers.wing.vc/companies/snowflake/jobs/89612455-senior-security-engineer-ai-incident-response"
+    }
+   ],
+   "pay": "One posting: $230,000 to $290,000 (Anthropic, technical cyber threat investigator). No market data yet.",
+   "skills": [
+    "Incident response or threat intelligence",
+    "SQL and Python",
+    "Knowing how AI models and agents can be abused"
+   ],
+   "from_titles": [],
+   "from_source": null,
+   "from_url": null,
+   "note": "No labour-market source counts this title yet. The work also sits inside trust and safety, security operations and government AI institutes, which now join incident task forces (Australia did in Sep 2026).",
+   "routes": [
+    {
+     "title": "From incident response, threat intelligence or trust and safety",
+     "detail": "Anthropic's posting asks for threat-intelligence or influence-operations work plus SQL, Python and LLM experience, and prefers government experience.",
+     "basis": "source",
+     "source": "Anthropic posting, via Index Ventures",
+     "url": "https://www.indexventures.com/startup-jobs/anthropic/technical-cyber-threat-investigator/"
+    },
+    {
+     "title": "From incident command in security",
+     "detail": "Snowflake asked for five or more years in security and experience leading incidents, then added AI threat models on top.",
+     "basis": "source",
+     "source": "Snowflake posting",
+     "url": "https://careers.wing.vc/companies/snowflake/jobs/89612455-senior-security-engineer-ai-incident-response"
+    },
+    {
+     "title": "Write up public incidents",
+     "detail": "Turn published AI incident reports into short case studies: what happened, how it was found, who was told and when. It shows the judgement the job needs.",
+     "basis": "practice"
+    }
+   ],
+   "proof": [
+    "A case study of a published AI incident with a response timeline",
+    "A detection query or rule for one kind of AI misuse"
+   ],
+   "where": [
+    "AI lab trust-and-safety and security teams",
+    "Security operations at large tech firms",
+    "Government AI and cyber agencies"
+   ],
+   "feeders": [
+    {
+     "isco": "2529",
+     "title": "Database and network professionals not elsewhere classified",
+     "similarity": 0.232,
+     "e2030": 0.793,
+     "human_left_agi": 0.198
+    },
+    {
+     "isco": "2521",
+     "title": "Database designers and administrators",
+     "similarity": 0.191,
+     "e2030": 0.854,
+     "human_left_agi": 0.139
+    },
+    {
+     "isco": "2523",
+     "title": "Computer network professionals",
+     "similarity": 0.18,
+     "e2030": 0.857,
+     "human_left_agi": 0.134
+    },
+    {
+     "isco": "1330",
+     "title": "Information and communications technology service managers",
+     "similarity": 0.171,
+     "e2030": 0.808,
+     "human_left_agi": 0.182
+    },
+    {
+     "isco": "2356",
+     "title": "Information technology trainers",
+     "similarity": 0.169,
+     "e2030": 0.824,
+     "human_left_agi": 0.167
+    },
+    {
+     "isco": "2522",
+     "title": "Systems administrators",
+     "similarity": 0.167,
+     "e2030": 0.892,
+     "human_left_agi": 0.1
+    },
+    {
+     "isco": "3513",
+     "title": "Computer network and systems technicians",
+     "similarity": 0.165,
+     "e2030": 0.902,
+     "human_left_agi": 0.083
+    },
+    {
+     "isco": "7422",
+     "title": "Information and communications technology installers and servicers",
+     "similarity": 0.143,
+     "e2030": 0.307,
+     "human_left_agi": 0.691
+    }
+   ]
   }
  ],
  "context": {
@@ -1795,6 +2192,35 @@
     "scope": "media and entertainment postings",
     "source": "Autodesk AI Jobs Report 2026",
     "url": "https://adsknews.autodesk.com/app/uploads/2026/06/AI-jobs-report-2026.pdf"
+   }
+  ]
+ },
+ "changing": {
+  "text": "Existing jobs being reshaped by AI agents rather than replaced by a new title. Each line is from one named source.",
+  "items": [
+   {
+    "name": "Security analysts",
+    "change": "US postings for security analysts, security engineers and DevSecOps each fell by more than 20% in Jan–Sep 2026, while AI security postings grew.",
+    "source": "CyberSN, via eSecurityPlanet, Oct 2026",
+    "url": "https://www.esecurityplanet.com/cybersecurity/news-us-cybersecurity-job-postings-decline-ai-roles/"
+   },
+   {
+    "name": "Security operations",
+    "change": "AI is taking over alert triage and threat correlation, and the analyst's work is shifting toward directing those tools and handling what they escalate.",
+    "source": "AI Workforce Consortium, via Help Net Security, Aug 2026",
+    "url": "https://www.helpnetsecurity.com/2026/08/24/cybersecurity-job-ads-ai-skills-research/"
+   },
+   {
+    "name": "Model risk and validation (banks)",
+    "change": "The new US model-risk guidance (SR 26-2, April 2026) leaves generative and agentic AI models outside its scope, so validators are judging them without dedicated rules.",
+    "source": "Federal Reserve SR 26-2",
+    "url": "https://www.federalreserve.gov/supervisionreg/srletters/SR2602.pdf"
+   },
+   {
+    "name": "Regulators and public-sector cyber teams",
+    "change": "After an AI agent reached non-public files on an Australian government statistics service, Australia set up a task force that includes its AI Safety Institute and cyber agency.",
+    "source": "The Record, Sep 2026",
+    "url": "https://therecord.media/openai-australia-health-breach"
    }
   ]
  },
@@ -1850,17 +2276,17 @@
      "n": 16
     },
     {
-     "slug": "ai-product-manager",
-     "name": "AI product manager and builder",
+     "slug": "ai-security",
+     "name": "AI security engineer and red teamer",
      "n": 16
     },
     {
-     "slug": "fde",
-     "name": "Forward-deployed engineer",
+     "slug": "ai-evals",
+     "name": "AI evaluation and environment engineer",
      "n": 16
     }
    ],
-   "with_role": 56,
+   "with_role": 59,
    "moves": [
     {
      "isco": "2221",
@@ -1900,7 +2326,7 @@
      "n": 8
     }
    ],
-   "with_role": 38,
+   "with_role": 40,
    "moves": [
     {
      "isco": "3113",
@@ -1930,13 +2356,13 @@
      "n": 7
     },
     {
-     "slug": "fde",
-     "name": "Forward-deployed engineer",
-     "n": 1
+     "slug": "ai-incident",
+     "name": "AI incident responder and threat investigator",
+     "n": 2
     },
     {
-     "slug": "ai-engineer",
-     "name": "AI engineer",
+     "slug": "fde",
+     "name": "Forward-deployed engineer",
      "n": 1
     }
    ],
@@ -1980,7 +2406,7 @@
      "n": 1
     }
    ],
-   "with_role": 6,
+   "with_role": 7,
    "moves": [
     {
      "isco": "9412",
@@ -2045,12 +2471,12 @@
      "n": 3
     },
     {
-     "slug": "annotator",
-     "name": "AI trainer, data annotator and evaluator",
-     "n": 1
+     "slug": "ai-evals",
+     "name": "AI evaluation and environment engineer",
+     "n": 2
     }
    ],
-   "with_role": 13,
+   "with_role": 14,
    "moves": [
     {
      "isco": "7212",

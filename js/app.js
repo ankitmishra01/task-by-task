@@ -399,6 +399,7 @@
         ${r.note ? `<p class="small">${esc(r.note)}</p>` : ""}
       </section>`;
     }).join("");
+    if (R.changing) $("#changing").innerHTML = `<h2>Jobs being reshaped</h2><p class="small muted">${esc(R.changing.text)}</p><ul class="plainlist">${R.changing.items.map((w) => `<li><b>${esc(w.name)}</b>: ${esc(w.change)} (<a href="${esc(w.url)}">${esc(w.source)}</a>)</li>`).join("")}</ul>`;
     if (R.watching) $("#watching").innerHTML = `<h2>Also growing</h2><p class="small muted">${esc(R.watching.text)}</p><ul class="plainlist">${R.watching.items.map((w) => `<li><b>${esc(w.name)}</b>: ${esc(w.figure)} in ${esc(w.scope)} (<a href="${esc(w.url)}">${esc(w.source)}</a>)</li>`).join("")}</ul>`;
     const c = R.context; $("#roles-context").innerHTML = `${esc(c.text)} <a href="${esc(c.url)}">${esc(c.source)}</a>`;
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();

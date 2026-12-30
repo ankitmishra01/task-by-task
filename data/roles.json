@@ -1,0 +1,826 @@
+{
+ "as_of": "2026-12-29",
+ "roles": [
+  {
+   "slug": "orchestrator",
+   "name": "AI agent orchestrator",
+   "also": "agentic AI engineer, AI solutions architect, AI operations lead",
+   "what": "Decides which parts of a business process go to AI agents and which stay with people, builds the agents, chains specialist agents together, and keeps them inside guardrails. CNBC's interviewees compare it to an air traffic controller: you do not fly the planes, you stop them colliding.",
+   "tasks": [
+    "Analysing business processes and workflows to decide which tasks are performed by software agents and which by staff",
+    "Designing, building and configuring software agents and integrating them with data sources, applications and systems",
+    "Coordinating several specialised agents so that work is handed from one to another and back to people",
+    "Testing systems, setting controls and monitoring performance to detect errors and risks",
+    "Reporting performance measures and the value delivered to managers and clients",
+    "Consulting with users and managers to determine requirements and train staff in new procedures"
+   ],
+   "evidence": [
+    {
+     "figure": "15x",
+     "text": "postings for AI orchestration and governance roles over four years; nearly 400% above the previous year in 2026",
+     "source": "Randstad 2026 tech talent report, as cited by CNBC International (Nov 2026)",
+     "url": "https://www.youtube.com/watch?v=XrdT5fABZto"
+    },
+    {
+     "figure": "+1,721%",
+     "text": "references to agent orchestration in bank job postings in 2026; total AI-related bank postings up 49% to 139,819",
+     "source": "Draup data, CNBC, 2 Oct 2026",
+     "url": "https://www.cnbc.com/2026/10/02/ai-redefining-wall-street-jobs.html"
+    },
+    {
+     "figure": "+1,300% vs +300%",
+     "text": "growth in postings asking for agentic AI skills against growth in the supply of people who have them",
+     "source": "Recruiter interviewed by CNBC International (Nov 2026)",
+     "url": "https://www.youtube.com/watch?v=XrdT5fABZto"
+    }
+   ],
+   "pay": "US agentic AI roles: about $115,000 to $239,000 a year (CNBC International)",
+   "skills": [
+    "Process mapping and commercial judgement",
+    "Model Context Protocol (MCP), agent-to-agent protocols, LangGraph, Semantic Kernel",
+    "Testing, guardrails and monitoring",
+    "Communication and critical thinking: 61% of one recruiter's clients find these harder to hire than the technical skills"
+   ],
+   "from_titles": [
+    {
+     "title": "Pre-sales consultant",
+     "isco": "2434",
+     "model_rank": 122
+    },
+    {
+     "title": "Software engineer",
+     "isco": "2512",
+     "model_rank": 1
+    },
+    {
+     "title": "Systems integration",
+     "isco": "2511",
+     "model_rank": 3
+    }
+   ],
+   "from_source": "CNBC International interviewees (NiCE, Interprefy, recruiters)",
+   "from_url": "https://www.youtube.com/watch?v=XrdT5fABZto",
+   "note": "Interviewees call orchestration a job, a skill and a capability at once, and expect it to become part of most office jobs as people manage several agents each.",
+   "feeders": [
+    {
+     "isco": "2512",
+     "title": "Software developers",
+     "similarity": 0.296,
+     "e2030": 0.866,
+     "human_left_agi": 0.125
+    },
+    {
+     "isco": "2519",
+     "title": "Software and applications developers and analysts not elsewhere classified",
+     "similarity": 0.199,
+     "e2030": 0.891,
+     "human_left_agi": 0.1
+    },
+    {
+     "isco": "2511",
+     "title": "Systems analysts",
+     "similarity": 0.165,
+     "e2030": 0.847,
+     "human_left_agi": 0.143
+    },
+    {
+     "isco": "1213",
+     "title": "Policy and planning managers",
+     "similarity": 0.165,
+     "e2030": 0.817,
+     "human_left_agi": 0.167
+    },
+    {
+     "isco": "3512",
+     "title": "Information and communications technology user support technicians",
+     "similarity": 0.164,
+     "e2030": 0.786,
+     "human_left_agi": 0.206
+    },
+    {
+     "isco": "2523",
+     "title": "Computer network professionals",
+     "similarity": 0.162,
+     "e2030": 0.857,
+     "human_left_agi": 0.134
+    },
+    {
+     "isco": "3513",
+     "title": "Computer network and systems technicians",
+     "similarity": 0.153,
+     "e2030": 0.902,
+     "human_left_agi": 0.083
+    },
+    {
+     "isco": "3514",
+     "title": "Web technicians",
+     "similarity": 0.151,
+     "e2030": 0.849,
+     "human_left_agi": 0.143
+    }
+   ]
+  },
+  {
+   "slug": "fde",
+   "name": "Forward-deployed engineer",
+   "also": "embedded AI engineer, AI deployment engineer",
+   "what": "An engineer who sits inside a customer's team and builds the AI system into how that business actually works: workshops the process, builds the agents, tests them, and stays until they run.",
+   "tasks": [
+    "Working on client sites with client staff to analyse how the business operates",
+    "Designing technical solutions for customers and managing partner relationships",
+    "Deploying and operating software and models in client systems",
+    "Developing and testing software, integrating it with existing systems and data",
+    "Leading technical strategy and advising clients on solutions"
+   ],
+   "evidence": [
+    {
+     "figure": "60x",
+     "text": "new forward-deployed engineer postings since the start of 2025: under 150 a month in January 2025, over 7,500 globally in October 2026",
+     "source": "Revelio Labs, Dec 2026",
+     "url": "https://www.reveliolabs.com/news/tech/forward-deployed-engineer-jobs-salary"
+    },
+    {
+     "figure": "400+ a month",
+     "text": "new FDE postings at Deloitte alone in 2026, against 8 a month in 2025; consulting firms (Deloitte, Accenture, KPMG, BCG) now post more than most tech firms",
+     "source": "Revelio Labs, Dec 2026",
+     "url": "https://www.reveliolabs.com/news/tech/forward-deployed-engineer-jobs-salary"
+    }
+   ],
+   "pay": "US postings since 2025 average $193,000 (AI engineers $173,000, software engineers $150,000); OpenAI highest at $266,000 (Revelio Labs)",
+   "skills": [
+    "Software engineering (about 9 years' experience on average)",
+    "Deploying AI models in production",
+    "Client-facing solution design"
+   ],
+   "from_titles": [
+    {
+     "title": "Software engineer (17% of moves)",
+     "isco": "2512",
+     "model_rank": 1
+    },
+    {
+     "title": "Solutions architect (3%)",
+     "isco": "2511",
+     "model_rank": 14
+    }
+   ],
+   "from_source": "Revelio Labs, profiles of people who moved into FDE jobs",
+   "from_url": "https://www.reveliolabs.com/news/tech/forward-deployed-engineer-jobs-salary",
+   "note": "10% of new FDEs came from AI engineering, itself a new role.",
+   "feeders": [
+    {
+     "isco": "2512",
+     "title": "Software developers",
+     "similarity": 0.256,
+     "e2030": 0.866,
+     "human_left_agi": 0.125
+    },
+    {
+     "isco": "2519",
+     "title": "Software and applications developers and analysts not elsewhere classified",
+     "similarity": 0.187,
+     "e2030": 0.891,
+     "human_left_agi": 0.1
+    },
+    {
+     "isco": "2521",
+     "title": "Database designers and administrators",
+     "similarity": 0.162,
+     "e2030": 0.854,
+     "human_left_agi": 0.139
+    },
+    {
+     "isco": "3513",
+     "title": "Computer network and systems technicians",
+     "similarity": 0.16,
+     "e2030": 0.902,
+     "human_left_agi": 0.083
+    },
+    {
+     "isco": "3512",
+     "title": "Information and communications technology user support technicians",
+     "similarity": 0.153,
+     "e2030": 0.786,
+     "human_left_agi": 0.206
+    },
+    {
+     "isco": "2513",
+     "title": "Web and multimedia developers",
+     "similarity": 0.15,
+     "e2030": 0.894,
+     "human_left_agi": 0.1
+    },
+    {
+     "isco": "2153",
+     "title": "Telecommunications engineers",
+     "similarity": 0.144,
+     "e2030": 0.744,
+     "human_left_agi": 0.249
+    },
+    {
+     "isco": "2514",
+     "title": "Applications programmers",
+     "similarity": 0.143,
+     "e2030": 0.806,
+     "human_left_agi": 0.189
+    }
+   ]
+  },
+  {
+   "slug": "ai-engineer",
+   "name": "AI engineer",
+   "also": "machine learning engineer, applied AI engineer",
+   "what": "Builds the models, retrieval pipelines and agent systems that other roles deploy. LinkedIn's fastest-growing US job two years running.",
+   "tasks": [
+    "Designing, developing and testing software and models that perform tasks requiring judgement such as prediction and problem solving",
+    "Building data pipelines to retrieve, clean and prepare data for models",
+    "Evaluating model performance and improving accuracy",
+    "Integrating models into applications and systems"
+   ],
+   "evidence": [
+    {
+     "figure": "#1",
+     "text": "fastest-growing US job title on LinkedIn for the second year running (roles started Jan 2023 to Jul 2025)",
+     "source": "LinkedIn Jobs on the Rise 2026",
+     "url": "https://www.linkedin.com/pulse/linkedin-jobs-rise-2026-25-fastest-growing-roles-us-linkedin-news-dlb1c/"
+    },
+    {
+     "figure": "1.3 million",
+     "text": "new AI-enabled jobs posted on LinkedIn worldwide over two years, including AI engineers, forward-deployed engineers and data annotators",
+     "source": "LinkedIn, Davos release, Jan 2026",
+     "url": "https://news.linkedin.com/2026/2026-Davos-Press-Release"
+    }
+   ],
+   "pay": null,
+   "skills": [
+    "LangChain",
+    "Retrieval-augmented generation (RAG)",
+    "PyTorch"
+   ],
+   "from_titles": [
+    {
+     "title": "Software engineer",
+     "isco": "2512",
+     "model_rank": 1
+    },
+    {
+     "title": "Data scientist",
+     "isco": "2120",
+     "model_rank": 3
+    },
+    {
+     "title": "Full stack engineer",
+     "isco": "2513",
+     "model_rank": 10
+    }
+   ],
+   "from_source": "LinkedIn Jobs on the Rise 2026 (median 3.7 years' prior experience)",
+   "from_url": "https://www.linkedin.com/pulse/linkedin-jobs-rise-2026-25-fastest-growing-roles-us-linkedin-news-dlb1c/",
+   "note": null,
+   "feeders": [
+    {
+     "isco": "2512",
+     "title": "Software developers",
+     "similarity": 0.213,
+     "e2030": 0.866,
+     "human_left_agi": 0.125
+    },
+    {
+     "isco": "2521",
+     "title": "Database designers and administrators",
+     "similarity": 0.207,
+     "e2030": 0.854,
+     "human_left_agi": 0.139
+    },
+    {
+     "isco": "2120",
+     "title": "Mathematicians, actuaries and statisticians",
+     "similarity": 0.195,
+     "e2030": 0.85,
+     "human_left_agi": 0.143
+    },
+    {
+     "isco": "2523",
+     "title": "Computer network professionals",
+     "similarity": 0.171,
+     "e2030": 0.857,
+     "human_left_agi": 0.134
+    },
+    {
+     "isco": "2111",
+     "title": "Physicists and astronomers",
+     "similarity": 0.156,
+     "e2030": 0.847,
+     "human_left_agi": 0.136
+    },
+    {
+     "isco": "3513",
+     "title": "Computer network and systems technicians",
+     "similarity": 0.144,
+     "e2030": 0.902,
+     "human_left_agi": 0.083
+    },
+    {
+     "isco": "4132",
+     "title": "Data entry clerks",
+     "similarity": 0.142,
+     "e2030": 0.928,
+     "human_left_agi": 0.068
+    },
+    {
+     "isco": "2519",
+     "title": "Software and applications developers and analysts not elsewhere classified",
+     "similarity": 0.137,
+     "e2030": 0.891,
+     "human_left_agi": 0.1
+    }
+   ]
+  },
+  {
+   "slug": "ai-consultant",
+   "name": "AI consultant and strategist",
+   "also": "head of AI, AI transformation lead",
+   "what": "Helps an organisation decide where AI pays off, plans the rollout and changes how teams work around it. LinkedIn's second fastest-growing US role.",
+   "tasks": [
+    "Advising organisations on the adoption of technology to improve operations and meet business goals",
+    "Analysing business processes, costs and performance and recommending changes",
+    "Planning and directing implementation projects and change programmes",
+    "Training managers and staff and evaluating results"
+   ],
+   "evidence": [
+    {
+     "figure": "#2",
+     "text": "fastest-growing US job on LinkedIn, behind AI engineers; median 8.2 years' prior experience, the most senior of the AI roles",
+     "source": "LinkedIn Jobs on the Rise 2026",
+     "url": "https://www.linkedin.com/pulse/linkedin-jobs-rise-2026-25-fastest-growing-roles-us-linkedin-news-dlb1c/"
+    },
+    {
+     "figure": "8.3%",
+     "text": "of US job titles on Indeed now mention AI, up from 2.6% in 2022; 63% of them are outside tech, led by 'AI enablement and consulting' roles",
+     "source": "Indeed Hiring Lab, Jul 2026",
+     "url": "https://hiringlab.indeed.com/2026/07/08/ai-is-no-longer-just-a-tech-occupation-story/"
+    }
+   ],
+   "pay": null,
+   "skills": [
+    "Large language models",
+    "MLOps",
+    "Computer vision"
+   ],
+   "from_titles": [
+    {
+     "title": "Founder",
+     "isco": "1120",
+     "model_rank": 24
+    },
+    {
+     "title": "Software engineer",
+     "isco": "2512",
+     "model_rank": 27
+    },
+    {
+     "title": "Product manager",
+     "isco": null
+    }
+   ],
+   "from_source": "LinkedIn Jobs on the Rise 2026",
+   "from_url": "https://www.linkedin.com/pulse/linkedin-jobs-rise-2026-25-fastest-growing-roles-us-linkedin-news-dlb1c/",
+   "note": null,
+   "feeders": [
+    {
+     "isco": "1213",
+     "title": "Policy and planning managers",
+     "similarity": 0.262,
+     "e2030": 0.817,
+     "human_left_agi": 0.167
+    },
+    {
+     "isco": "1330",
+     "title": "Information and communications technology service managers",
+     "similarity": 0.217,
+     "e2030": 0.808,
+     "human_left_agi": 0.182
+    },
+    {
+     "isco": "1321",
+     "title": "Manufacturing managers",
+     "similarity": 0.198,
+     "e2030": 0.818,
+     "human_left_agi": 0.167
+    },
+    {
+     "isco": "1322",
+     "title": "Mining managers",
+     "similarity": 0.196,
+     "e2030": 0.784,
+     "human_left_agi": 0.2
+    },
+    {
+     "isco": "1223",
+     "title": "Research and development managers",
+     "similarity": 0.188,
+     "e2030": 0.798,
+     "human_left_agi": 0.188
+    },
+    {
+     "isco": "2511",
+     "title": "Systems analysts",
+     "similarity": 0.177,
+     "e2030": 0.847,
+     "human_left_agi": 0.143
+    },
+    {
+     "isco": "1211",
+     "title": "Finance managers",
+     "similarity": 0.174,
+     "e2030": 0.797,
+     "human_left_agi": 0.188
+    },
+    {
+     "isco": "1112",
+     "title": "Senior government officials",
+     "similarity": 0.171,
+     "e2030": 0.765,
+     "human_left_agi": 0.222
+    }
+   ]
+  },
+  {
+   "slug": "governance",
+   "name": "AI governance and risk lead",
+   "also": "responsible AI lead, AI compliance officer",
+   "what": "Sets the rules for how a firm uses AI, checks systems against law and policy (the EU AI Act among them), and owns the risk when an agent speaks for the company.",
+   "tasks": [
+    "Developing policies and procedures to ensure compliance with laws and regulations",
+    "Assessing risks, auditing systems and monitoring compliance",
+    "Advising management on legal, ethical and regulatory matters",
+    "Investigating incidents and reporting findings to senior management and regulators"
+   ],
+   "evidence": [
+    {
+     "figure": "+657%",
+     "text": "bank job postings referencing responsible AI in 2026; AI governance +394%, risk management +359%. Governance skills drew over 16,000 references, about twice the 8,400 for building and running models",
+     "source": "Draup data, CNBC, 2 Oct 2026",
+     "url": "https://www.cnbc.com/2026/10/02/ai-redefining-wall-street-jobs.html"
+    }
+   ],
+   "pay": null,
+   "skills": [
+    "Regulation and policy",
+    "Risk assessment and audit",
+    "Enough technical fluency to test AI systems"
+   ],
+   "from_titles": [],
+   "from_source": null,
+   "from_url": null,
+   "note": "No published data yet on where these hires come from; the matches below are this model's task-text estimate only.",
+   "feeders": [
+    {
+     "isco": "2411",
+     "title": "Accountants",
+     "similarity": 0.197,
+     "e2030": 0.866,
+     "human_left_agi": 0.125
+    },
+    {
+     "isco": "2143",
+     "title": "Environmental engineers",
+     "similarity": 0.193,
+     "e2030": 0.819,
+     "human_left_agi": 0.167
+    },
+    {
+     "isco": "1112",
+     "title": "Senior government officials",
+     "similarity": 0.184,
+     "e2030": 0.765,
+     "human_left_agi": 0.222
+    },
+    {
+     "isco": "2263",
+     "title": "Environmental and occupational health and hygiene professionals",
+     "similarity": 0.183,
+     "e2030": 0.778,
+     "human_left_agi": 0.2
+    },
+    {
+     "isco": "3352",
+     "title": "Government tax and excise officials",
+     "similarity": 0.177,
+     "e2030": 0.865,
+     "human_left_agi": 0.125
+    },
+    {
+     "isco": "3359",
+     "title": "Regulatory government associate professionals not elsewhere classified",
+     "similarity": 0.155,
+     "e2030": 0.857,
+     "human_left_agi": 0.125
+    },
+    {
+     "isco": "1213",
+     "title": "Policy and planning managers",
+     "similarity": 0.153,
+     "e2030": 0.817,
+     "human_left_agi": 0.167
+    },
+    {
+     "isco": "1120",
+     "title": "Managing directors and chief executives",
+     "similarity": 0.148,
+     "e2030": 0.76,
+     "human_left_agi": 0.227
+    }
+   ]
+  },
+  {
+   "slug": "annotator",
+   "name": "AI trainer, data annotator and evaluator",
+   "also": "content analyst, RLHF specialist, AI evaluator",
+   "what": "Writes, labels and checks the examples AI learns from, and judges whether its output is right. Often project-based. Catalini's point that verification becomes the scarce input lives here.",
+   "tasks": [
+    "Reviewing and labelling content and data according to detailed guidelines",
+    "Checking accuracy and quality of written material and correcting errors",
+    "Writing and editing texts and examples on specialised subjects",
+    "Evaluating responses and reporting errors"
+   ],
+   "evidence": [
+    {
+     "figure": "Top 5",
+     "text": "data annotators are among LinkedIn's five fastest-growing US jobs",
+     "source": "LinkedIn Jobs on the Rise 2026",
+     "url": "https://www.linkedin.com/pulse/linkedin-jobs-rise-2026-25-fastest-growing-roles-us-linkedin-news-dlb1c/"
+    },
+    {
+     "figure": "Verification",
+     "text": "as anything measurable gets automated, deciding whether AI output is right becomes the scarce human input",
+     "source": "Christian Catalini (MIT), Jun 2026",
+     "url": "https://www.youtube.com/watch?v=8J1nZonrDFs"
+    }
+   ],
+   "pay": null,
+   "skills": [
+    "Subject expertise",
+    "Writing and editing",
+    "Following detailed quality guidelines"
+   ],
+   "from_titles": [
+    {
+     "title": "Content manager",
+     "isco": "2641",
+     "model_rank": 1
+    },
+    {
+     "title": "Editor",
+     "isco": "2641",
+     "model_rank": 1
+    },
+    {
+     "title": "Data analyst",
+     "isco": "2120",
+     "model_rank": 137
+    }
+   ],
+   "from_source": "LinkedIn Jobs on the Rise 2026",
+   "from_url": "https://www.linkedin.com/pulse/linkedin-jobs-rise-2026-25-fastest-growing-roles-us-linkedin-news-dlb1c/",
+   "note": "Much of this work is paid per task rather than salaried, and the work AI can check for itself will shrink, so treat it as a bridge more than a destination.",
+   "feeders": [
+    {
+     "isco": "2641",
+     "title": "Authors and related writers",
+     "similarity": 0.189,
+     "e2030": 0.827,
+     "human_left_agi": 0.167
+    },
+    {
+     "isco": "4413",
+     "title": "Coding, proof-reading and related clerks",
+     "similarity": 0.179,
+     "e2030": 0.841,
+     "human_left_agi": 0.15
+    },
+    {
+     "isco": "2642",
+     "title": "Journalists",
+     "similarity": 0.154,
+     "e2030": 0.816,
+     "human_left_agi": 0.177
+    },
+    {
+     "isco": "4132",
+     "title": "Data entry clerks",
+     "similarity": 0.141,
+     "e2030": 0.928,
+     "human_left_agi": 0.068
+    },
+    {
+     "isco": "4415",
+     "title": "Filing and copying clerks",
+     "similarity": 0.118,
+     "e2030": 0.88,
+     "human_left_agi": 0.1
+    },
+    {
+     "isco": "3511",
+     "title": "Information and communications technology operations technicians",
+     "similarity": 0.107,
+     "e2030": 0.765,
+     "human_left_agi": 0.225
+    },
+    {
+     "isco": "3212",
+     "title": "Medical and pathology laboratory technicians",
+     "similarity": 0.105,
+     "e2030": 0.651,
+     "human_left_agi": 0.335
+    },
+    {
+     "isco": "2353",
+     "title": "Other language teachers",
+     "similarity": 0.1,
+     "e2030": 0.763,
+     "human_left_agi": 0.218
+    }
+   ]
+  },
+  {
+   "slug": "instructor",
+   "name": "AI instructor and enablement trainer",
+   "also": "AI coach, corporate AI trainer",
+   "what": "Teaches people inside a firm to work with AI tools and agents. Indeed names AI instruction (coaches, tutors, lecturers, corporate trainers) as one of three clusters of new AI titles outside tech.",
+   "tasks": [
+    "Designing and delivering training programmes for staff",
+    "Assessing training needs and evaluating learning outcomes",
+    "Coaching individuals and teams in the use of new tools and procedures",
+    "Preparing instructional materials and demonstrations"
+   ],
+   "evidence": [
+    {
+     "figure": "1 of 3",
+     "text": "clusters of new AI job titles outside tech: AI instruction, alongside enablement and consulting, and training-data work",
+     "source": "Indeed Hiring Lab, Jul 2026",
+     "url": "https://hiringlab.indeed.com/2026/07/08/ai-is-no-longer-just-a-tech-occupation-story/"
+    }
+   ],
+   "pay": null,
+   "skills": [
+    "Teaching and facilitation",
+    "Hands-on fluency with AI tools"
+   ],
+   "from_titles": [],
+   "from_source": null,
+   "from_url": null,
+   "note": "Indeed gives no counts for this cluster.",
+   "feeders": [
+    {
+     "isco": "2424",
+     "title": "Training and staff development professionals",
+     "similarity": 0.314,
+     "e2030": 0.8,
+     "human_left_agi": 0.188
+    },
+    {
+     "isco": "2353",
+     "title": "Other language teachers",
+     "similarity": 0.247,
+     "e2030": 0.763,
+     "human_left_agi": 0.218
+    },
+    {
+     "isco": "2356",
+     "title": "Information technology trainers",
+     "similarity": 0.21,
+     "e2030": 0.824,
+     "human_left_agi": 0.167
+    },
+    {
+     "isco": "3422",
+     "title": "Sports coaches, instructors and officials",
+     "similarity": 0.174,
+     "e2030": 0.803,
+     "human_left_agi": 0.182
+    },
+    {
+     "isco": "2330",
+     "title": "Secondary education teachers",
+     "similarity": 0.165,
+     "e2030": 0.797,
+     "human_left_agi": 0.182
+    },
+    {
+     "isco": "2320",
+     "title": "Vocational education teachers",
+     "similarity": 0.161,
+     "e2030": 0.783,
+     "human_left_agi": 0.2
+    },
+    {
+     "isco": "1345",
+     "title": "Education managers",
+     "similarity": 0.145,
+     "e2030": 0.759,
+     "human_left_agi": 0.227
+    },
+    {
+     "isco": "2355",
+     "title": "Other arts teachers",
+     "similarity": 0.144,
+     "e2030": 0.766,
+     "human_left_agi": 0.219
+    }
+   ]
+  },
+  {
+   "slug": "datacenter",
+   "name": "Data centre technician",
+   "also": "critical facilities technician",
+   "what": "Installs, cools, powers and repairs the hardware AI runs on. The clearest hands-on job that AI itself creates.",
+   "tasks": [
+    "Installing, maintaining and repairing computer servers, network equipment and cabling",
+    "Monitoring power, cooling and electrical systems and responding to faults",
+    "Testing equipment and replacing defective components",
+    "Following safety procedures and keeping maintenance records"
+   ],
+   "evidence": [
+    {
+     "figure": "Top 25",
+     "text": "data centre technicians are on LinkedIn's 2026 list of fastest-growing US jobs; LinkedIn's Davos release names them among new roles AI is creating",
+     "source": "LinkedIn Jobs on the Rise 2026; LinkedIn Davos release",
+     "url": "https://www.linkedin.com/pulse/linkedin-jobs-rise-2026-25-fastest-growing-roles-us-linkedin-news-dlb1c/"
+    }
+   ],
+   "pay": null,
+   "skills": [
+    "Electrical and mechanical maintenance",
+    "Server and network hardware"
+   ],
+   "from_titles": [],
+   "from_source": null,
+   "from_url": null,
+   "note": "Robots do little of this yet: the Stanford AI Index 2026 puts robots at 12% success on real household tasks.",
+   "feeders": [
+    {
+     "isco": "7421",
+     "title": "Electronics mechanics and servicers",
+     "similarity": 0.381,
+     "e2030": 0.553,
+     "human_left_agi": 0.433
+    },
+    {
+     "isco": "7412",
+     "title": "Electrical mechanics and fitters",
+     "similarity": 0.298,
+     "e2030": 0.313,
+     "human_left_agi": 0.681
+    },
+    {
+     "isco": "7422",
+     "title": "Information and communications technology installers and servicers",
+     "similarity": 0.253,
+     "e2030": 0.307,
+     "human_left_agi": 0.691
+    },
+    {
+     "isco": "2523",
+     "title": "Computer network professionals",
+     "similarity": 0.233,
+     "e2030": 0.857,
+     "human_left_agi": 0.134
+    },
+    {
+     "isco": "7232",
+     "title": "Aircraft engine mechanics and repairers",
+     "similarity": 0.221,
+     "e2030": 0.267,
+     "human_left_agi": 0.729
+    },
+    {
+     "isco": "2151",
+     "title": "Electrical engineers",
+     "similarity": 0.22,
+     "e2030": 0.813,
+     "human_left_agi": 0.167
+    },
+    {
+     "isco": "7231",
+     "title": "Motor vehicle mechanics and repairers",
+     "similarity": 0.214,
+     "e2030": 0.267,
+     "human_left_agi": 0.728
+    },
+    {
+     "isco": "7127",
+     "title": "Air conditioning and refrigeration mechanics",
+     "similarity": 0.214,
+     "e2030": 0.431,
+     "human_left_agi": 0.561
+    }
+   ]
+  }
+ ],
+ "context": {
+  "text": "Gartner predicted 40% of enterprise applications would include task-specific AI agents by the end of 2026, up from under 5% in late 2025 (as cited by CNBC International). The Stanford AI Index 2026 finds agents deployed in single-digit shares of most business functions, so the demand above is early.",
+  "source": "CNBC International, Nov 2026; Stanford HAI AI Index 2026",
+  "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/economy"
+ }
+}

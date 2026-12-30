@@ -219,3 +219,9 @@ footer.site { margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--r
 
 .plainlist { padding-left: 1.1rem; }
 .plainlist li { margin: 0 0 .7rem; max-width: 72ch; }
+
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: 1.2rem 0 .5rem; }
+.chip { border: 1px solid var(--line, #d6dbe6); border-radius: 999px; padding: .25rem .75rem; font-size: .9rem; text-decoration: none; }
+.chip:hover { border-color: #2a4fd6; }
+.role { border-top: 1px solid var(--line, #d6dbe6); padding-top: 1.2rem; margin-top: 2rem; scroll-margin-top: 1rem; }
+.facts.one { grid-template-columns: 1fr; }

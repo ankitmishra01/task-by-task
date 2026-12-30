@@ -122,6 +122,7 @@
           <h3>What happens to the job</h3>
           <p><span class="type-tag" data-t="${esc(o.typology)}">${esc(o.typology)}</span></p>
           <p class="small">${TYPE_TEXT[o.typology]}</p>
+          ${o.newRoles && o.newRoles.length ? `<h3>New roles close to this job</h3><p class="small">${o.newRoles.map((r) => `<a href="roles.html#${esc(r.slug)}">${esc(r.name)}</a>`).join(", ")}</p>` : ""}
           <h3>After AGI</h3><p class="small">At the model's limit, people still do about <b>${pct(o.agi.human_left)}</b> of this job while robots lag, and <b>${pct(o.agi.human_left_robots)}</b> once robots catch up. <a href="agi.html">What this means</a>.</p>
           <h3>What employers expect</h3>${wef}
           <h3>Where to go next</h3>${moves}
@@ -147,6 +148,7 @@
     const { occ } = await fillCommon();
     const byCode = Object.fromEntries(occ.occupations.map((o) => [o.isco, o]));
     const meta = occ.meta;
+    try { const R = await get("roles.json"); R.roles.forEach((r) => r.feeders.slice(0, 6).forEach((f) => { const o = byCode[f.isco]; if (o) (o.newRoles ||= []).push(r); })); } catch (e) { console.warn(e); }
     const picks = [["2411", "Accountant"], ["2512", "Software developer"], ["2221", "Nurse"], ["2611", "Lawyer"], ["4222", "Call-centre agent"], ["2341", "Primary teacher"], ["8332", "Truck driver"], ["7411", "Electrician"]];
     $("#picks").insertAdjacentHTML("beforeend", picks.map(([c, l]) => `<button type="button" data-c="${c}">${l}</button>`).join(""));
     $$("#picks button").forEach((b) => b.addEventListener("click", () => { $("#q").value = b.textContent; $("#suggest").innerHTML = ""; show(b.dataset.c, byCode, meta, true); }));
@@ -264,6 +266,29 @@
     const n = a.nonlinear; $("#agi-nonlinear").innerHTML = `${esc(n.text)} <span class="small muted"><a href="${esc(n.url)}">${esc(n.source)}</a></span>`;
   }
 
+  async function roles() {
+    await fillCommon();
+    const R = await get("roles.json");
+    $("#role-chips").innerHTML = R.roles.map((r) => `<a class="chip" href="#${esc(r.slug)}">${esc(r.name)}</a>`).join("");
+    const occLink = (c, t) => `<a href="index.html#${esc(c)}">${esc(t)}</a>`;
+    $("#roles").innerHTML = R.roles.map((r) => {
+      const ev = r.evidence.map((f) => `<div class="fact"><div class="fig">${esc(f.figure)}</div><p>${esc(f.text)}</p><div class="src"><a href="${esc(f.url)}">${esc(f.source)}</a></div></div>`).join("");
+      const from = r.from_titles.length ? `<ul class="plainlist">${r.from_titles.map((f) => `<li>${esc(f.title)}${f.model_rank ? ` <span class="small muted">· model rank ${f.model_rank} of 427</span>` : ""}</li>`).join("")}</ul><p class="small muted">Source: <a href="${esc(r.from_url)}">${esc(r.from_source)}</a></p>` : `<p class="small muted">No published data on where these hires come from yet.</p>`;
+      const feed = `<div class="tablewrap"><table class="data"><thead><tr><th>Job today</th><th class="n">Overlap</th><th class="n">AI by 2030</th><th class="n">Human at AGI</th></tr></thead><tbody>${r.feeders.slice(0, 6).map((f) => `<tr><td>${occLink(f.isco, f.title)}</td><td class="n">${pct(f.similarity)}</td><td class="n">${pct(f.e2030)}</td><td class="n">${pct(f.human_left_agi)}</td></tr>`).join("")}</tbody></table></div>`;
+      return `<section class="role" id="${esc(r.slug)}">
+        <h2>${esc(r.name)}</h2><p class="small muted">Also called: ${esc(r.also)}</p>
+        <p>${esc(r.what)}</p>
+        <div class="grid2"><div><h3>What the work involves</h3><ul class="plainlist">${r.tasks.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+          <h3>Skills asked for</h3><ul class="plainlist">${r.skills.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>${r.pay ? `<h3>Pay</h3><p class="small">${esc(r.pay)}</p>` : ""}</div>
+        <div><h3>Evidence of demand</h3><div class="facts one">${ev}</div></div></div>
+        <h3>Where people come from</h3>${from}<h3>Closest jobs in this model</h3><p class="small muted">Today's occupations whose tasks most resemble this role. Several are jobs where AI could do most of the work by 2030, so the new role is a way up rather than out.</p>${feed}
+        ${r.note ? `<p class="small">${esc(r.note)}</p>` : ""}
+      </section>`;
+    }).join("");
+    const c = R.context; $("#roles-context").innerHTML = `${esc(c.text)} <a href="${esc(c.url)}">${esc(c.source)}</a>`;
+    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  }
+
   async function method() {
     const { val } = await fillCommon();
     $("#scen").innerHTML = Object.values(val.scenarios).map((s) => `<li><b>${esc(s.label)}</b>: ${s.dpy.toFixed(2)} doublings a year. ${esc(s.why)}.</li>`).join("");
@@ -279,6 +304,7 @@
       { s: val.physical_flag_vs_onet.spearman.toFixed(2), v: "Good agreement", h: "Are hands-on tasks flagged correctly?", p: `Rank correlation between our share of hands-on tasks per job (from ILO task wording) and O*NET's importance of physical work activities, across ${val.physical_flag_vs_onet.n} occupations.` },
       { s: val.human_flag_vs_onet.spearman.toFixed(2), v: "Moderate agreement", warn: true, h: "Are human-led tasks flagged correctly?", p: `Rank correlation between our human-led share per job and O*NET's importance of interpersonal, caring and leading activities, across ${val.human_flag_vs_onet.n} occupations. The share is scaled from O*NET, so this checks how tasks were picked, not an independent source.` },
       ...(val.ai_index_canaries ? [{ s: val.ai_index_canaries.occupations.map((o) => o.percentile).join(" · "), v: "Agrees", h: "Do jobs where young workers are already losing ground score high?", p: `The Stanford AI Index 2026 reports early-career employment falling in software development and customer support. Their percentile on our 2030 ranking: ${val.ai_index_canaries.occupations.map((o) => `${o.title} ${o.percentile}th`).join(", ")}. The model has no age dimension, so this checks direction only.` }] : []),
+      ...(val.role_feeders_check ? [{ s: `${val.role_feeders_check.in_top10} of ${val.role_feeders_check.n}`, v: "Good agreement", h: "Do our routes into new AI roles match where people actually came from?", p: `For new roles such as forward-deployed engineer, AI engineer and AI trainer, LinkedIn and Revelio Labs publish the jobs people held before. Mapped to ISCO, ${val.role_feeders_check.in_top10} of ${val.role_feeders_check.n} rank in the model's 10 closest occupations out of 427 (median rank ${val.role_feeders_check.median_rank}; chance about 2%). Misses are client-facing routes such as pre-sales and founders.` }] : []),
       { s: `${val.coverage.with_aei} / ${val.coverage.isco_occupations}`, v: "Coverage", h: "How many jobs have real usage data?", p: `All ${val.coverage.isco_occupations} occupations have ILO task scores. ${val.coverage.with_aei} also match a US occupation with Anthropic usage data; the rest show capability only. The task scores we use differ from the ILO's own published occupation means by at most ${val.coverage.a1_mean_max_abs_diff}.` },
     ];
     $("#checks").innerHTML = items.map((i) => `<li><div><div class="score">${esc(i.s)}</div><div class="verdict${i.warn ? " warn" : ""}">${esc(i.v)}</div></div><div><h3>${esc(i.h)}</h3><p>${esc(i.p)}</p></div></li>`).join("");
@@ -304,6 +330,6 @@
     $("#metr-chart").innerHTML = s + `<p class="small muted">Dashed line: fitted trend, one doubling every ${tr.doubling_months.toFixed(1)} months (bootstrap 10th–90th percentile ${tr.doubling_months_p10.toFixed(1)}–${tr.doubling_months_p90.toFixed(1)}). Log scale.</p>`;
   }
 
-  const run = { index: home, jobs, growing, agi, countries, method, validation }[page] || fillCommon;
+  const run = { index: home, jobs, growing, roles, agi, countries, method, validation }[page] || fillCommon;
   run().catch((err) => { console.error(err); const m = $("main"); m && m.insertAdjacentHTML("afterbegin", `<p class="note">The data did not load (${esc(err.message)}). Refresh the page; if it keeps failing, the data files may be missing.</p>`); });
 })();

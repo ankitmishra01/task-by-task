@@ -86,6 +86,88 @@
    "reason": "its 2-digit groups cover only 79% of employment (2019)"
   }
  ],
+ "role_feeders_check": {
+  "what": "Where people actually come from (LinkedIn, Revelio, CNBC interviews), mapped to ISCO: does the model rank that occupation among the 10 closest to the new role, out of 427?",
+  "n": 12,
+  "in_top10": 7,
+  "in_top25": 9,
+  "median_rank": 6.5,
+  "chance_top10": 0.023,
+  "items": [
+   {
+    "role": "AI agent orchestrator",
+    "title": "Pre-sales consultant",
+    "isco": "2434",
+    "rank": 122
+   },
+   {
+    "role": "AI agent orchestrator",
+    "title": "Software engineer",
+    "isco": "2512",
+    "rank": 1
+   },
+   {
+    "role": "AI agent orchestrator",
+    "title": "Systems integration",
+    "isco": "2511",
+    "rank": 3
+   },
+   {
+    "role": "Forward-deployed engineer",
+    "title": "Software engineer (17% of moves)",
+    "isco": "2512",
+    "rank": 1
+   },
+   {
+    "role": "Forward-deployed engineer",
+    "title": "Solutions architect (3%)",
+    "isco": "2511",
+    "rank": 14
+   },
+   {
+    "role": "AI engineer",
+    "title": "Software engineer",
+    "isco": "2512",
+    "rank": 1
+   },
+   {
+    "role": "AI engineer",
+    "title": "Data scientist",
+    "isco": "2120",
+    "rank": 3
+   },
+   {
+    "role": "AI engineer",
+    "title": "Full stack engineer",
+    "isco": "2513",
+    "rank": 10
+   },
+   {
+    "role": "AI consultant and strategist",
+    "title": "Founder",
+    "isco": "1120",
+    "rank": 24
+   },
+   {
+    "role": "AI consultant and strategist",
+    "title": "Software engineer",
+    "isco": "2512",
+    "rank": 27
+   },
+   {
+    "role": "AI trainer, data annotator and evaluator",
+    "title": "Content manager",
+    "isco": "2641",
+    "rank": 1
+   },
+   {
+    "role": "AI trainer, data annotator and evaluator",
+    "title": "Data analyst",
+    "isco": "2120",
+    "rank": 137
+   }
+  ]
+ },
  "agi_stage": {
   "what": "The model's limit: AI does every information task, human-led tasks stay at the human ceiling, hands-on tasks stay at today's score.",
   "info95_year": {

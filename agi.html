@@ -4,32 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Written by scripts/build_pages.py: edit there, then run it. -->
-<title>After AGI | Task by Task</title>
+<title>The AGI economy | Task by Task</title>
 <meta name="description" content="Which parts of your job AI can do, by when, and where to go next. An open outlook for 427 occupations worldwide, built from ILO task scores, measured AI progress and real AI use, and checked against employers&#x27; plans.">
 <meta name="theme-color" content="#172033">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://ankitmishra01.github.io/task-by-task/agi.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="After AGI | Task by Task">
+<meta property="og:title" content="The AGI economy | Task by Task">
 <meta property="og:description" content="Which parts of your job AI can do, by when, and where to go next. An open outlook for 427 occupations worldwide, built from ILO task scores, measured AI progress and real AI use, and checked against employers&#x27; plans.">
 <meta property="og:url" content="https://ankitmishra01.github.io/task-by-task/agi.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=99222428">
+<link rel="stylesheet" href="css/site.css?v=d5461970">
 </head>
 <body data-page="agi">
 <a class="skip" href="#main">Skip to content</a>
 <header class="rail">
   <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Task by Task</a>
-  <p class="rail-tag">Which parts of your job AI can do, by when, and where to go next.</p>
+  <p class="rail-tag">How today's jobs fade, transform or hold as AI heads for AGI, and the route from yours to the new work.</p>
   <nav aria-label="Pages">
-    <a href="index.html">Check a job</a>
+    <span class="rail-group" aria-hidden="true">Your path</span>
+    <a href="index.html"><span class="rail-n" aria-hidden="true">1</span>Your job</a>
+    <a href="roles.html"><span class="rail-n" aria-hidden="true">2</span>The new jobs</a>
+    <a href="profile.html"><span class="rail-n" aria-hidden="true">3</span>Your route</a>
+    <span class="rail-group" aria-hidden="true">The big picture</span>
+    <a href="agi.html" aria-current="page">The AGI economy</a>
     <a href="jobs.html">All jobs ranked</a>
-    <a href="growing.html">Where work is growing</a>
-    <a href="roles.html">New roles</a>
-    <a href="profile.html">Build your profile</a>
-    <a href="agi.html" aria-current="page">After AGI</a>
     <a href="countries.html">Countries</a>
     <span class="rail-group" aria-hidden="true">Method</span>
     <a href="method.html">How it works</a>
@@ -41,8 +42,10 @@
 <main id="main">
 
 <div class="wrap agi">
-<h1>After AGI: which work stays human</h1>
+<h1>The AGI economy: what fades, what transforms, where work moves</h1>
 <p class="lede">Push the model to its limit. AI does every information task; work that rests on people and judgement stays at the human ceiling; hands-on work waits for robots. What is left in each job is the part that stays human. This is a limit, not a date.</p>
+<div class="fth" id="fth"></div>
+<p class="small muted">Counts of occupations, not of workers. <a href="index.html">Look up your own job</a>.</p>
 
 <section class="panel hero" aria-labelledby="w-title">
   <div class="panel-head">
@@ -84,6 +87,26 @@
     <ol class="ranks" id="r-risk"></ol></div>
 </div>
 
+<section id="growing">
+<h2>Where work is moving</h2>
+<p class="muted">New work comes from three places: new AI roles, jobs employers expect to grow, and new tasks inside existing jobs.</p>
+<h3>New AI roles by job family</h3>
+<p class="muted small">Share of each family's occupations with at least one new AI role within reach, and the roles that come up for two or more of its jobs.</p>
+<div class="tablewrap tall"><table class="data" id="t-family"><thead><tr><th>Job family (ISCO major group)</th><th>Jobs with a new role within reach</th><th>Roles most often within reach</th></tr></thead><tbody></tbody></table></div>
+<p class="small muted">Hands-on and frontline families have few new AI roles nearby. For them the growth is in jobs employers expect to expand, below, and in the hands-on share of their own work, which AI reaches last.</p>
+<h3>Jobs employers expect to grow fastest, 2027–2032</h3>
+<p class="muted small">World Economic Forum, Future of Jobs Report 2027 (Figures 2.1 and 2.3). Matched to ISCO occupations by us; the share shows how much of that occupation's task work AI could do by 2030.</p>
+<div class="tablewrap"><table class="data" id="t-grow"><thead><tr><th>Role (WEF)</th><th>Why it is listed</th><th>Closest occupations here</th></tr></thead><tbody></tbody></table></div>
+<h3>New tasks appearing inside jobs</h3>
+<ul id="newtasks" class="tasks"></ul>
+<h3>New tasks recorded by O*NET since 2025 that involve AI, data, automation or drones</h3>
+<p class="muted small">O*NET 31.1 emerging tasks (US Department of Labor), dated and attributed by O*NET.</p>
+<div class="tablewrap"><table class="data" id="t-onet"><thead><tr><th>Occupation</th><th>New task</th><th class="n">Added</th></tr></thead><tbody></tbody></table></div>
+<h3>What the major studies say</h3>
+<div class="facts" id="facts"></div>
+<p class="note" id="hybrid"></p>
+</section>
+
 <h2>Roles that grow as AI does more</h2>
 <div class="rolecards" id="agi-emerging"></div>
 
@@ -104,6 +127,6 @@
 
 <footer class="site">Data as of <span data-meta="as_of"></span>. Sources: ILO, Anthropic Economic Index, METR, O*NET, ILOSTAT, WEF Future of Jobs 2027. <a href="sources.html">Full list</a>. This is an outlook built from public data, not a prediction about any one person's job.</footer>
 </main>
-<script src="js/app.js?v=7fcba596" defer></script>
+<script src="js/app.js?v=85171493" defer></script>
 </body>
 </html>

@@ -374,3 +374,136 @@ footer.site { margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--r
   .rname { font-size: 23px; }
   .rgroup .rf { white-space: normal; }
 }
+
+/* ======================= journey redesign (2026-12-29) ======================= */
+:root { --fade: #a63d40; --fade-soft: #f6e3e3; --shift: var(--human); --shift-soft: var(--human-soft); --hold: var(--hands); --hold-soft: var(--hands-soft); }
+.v-fade { --v: var(--fade); --v-soft: var(--fade-soft); }
+.v-shift { --v: var(--shift); --v-soft: var(--shift-soft); }
+.v-hold { --v: var(--hold); --v-soft: var(--hold-soft); }
+
+/* rail: numbered steps */
+.rail-n { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 10px; border-radius: 50%; border: 1.5px solid #6f7b93; font: 700 12px/1 var(--text); color: #c7d2ea; }
+.rail nav a[aria-current="page"] .rail-n { background: #fff; border-color: #fff; color: var(--ink); }
+
+/* journey bar: the three steps, carrying your job and role */
+.journey { margin: 0 0 26px; max-width: 1000px; }
+.journey ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--rule); border-radius: var(--radius-m); background: var(--panel); overflow: hidden; }
+.journey li + li { border-left: 1px solid var(--rule); }
+.journey a { display: flex; gap: 10px; align-items: center; padding: 10px 14px; color: var(--ink); text-decoration: none; height: 100%; }
+.journey a:hover { background: var(--ground); }
+.journey .jn { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--ground); border: 1px solid var(--rule); font-weight: 700; font-size: 13px; }
+.journey .jt { display: flex; flex-direction: column; min-width: 0; }
+.journey .jl { font: 650 15px/1.2 var(--display); }
+.journey .jv { font-size: 13.5px; color: var(--ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.journey li[aria-current="step"] { background: var(--ink); }
+.journey li[aria-current="step"] a { color: #fff; }
+.journey li[aria-current="step"] a:hover { background: transparent; }
+.journey li[aria-current="step"] .jn { background: #fff; color: var(--ink); border-color: #fff; }
+.journey li[aria-current="step"] .jv { color: #b9c3d8; }
+
+/* fade / transform / hold band */
+.fth { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 10px 0 8px; border-top: 1px solid var(--rule); }
+.fth-col { padding: 16px 20px 6px 0; }
+.fth-col + .fth-col { padding-left: 20px; border-left: 1px solid var(--rule); }
+.fth-word { font: 700 24px/1.1 var(--display); color: var(--v); margin: 0 0 6px; }
+.fth-n { margin: 0 0 8px; color: var(--ink-2); }
+.fth-n b { font: 700 34px/1 var(--display); color: var(--ink); margin-right: 4px; }
+.fth-bar { display: block; height: 8px; border-radius: 4px; background: var(--ground); border: 1px solid var(--rule); overflow: hidden; }
+.fth-bar i { display: block; height: 100%; background: var(--v); border-radius: 0 4px 4px 0; }
+.fth-ex { color: var(--ink-3); }
+.overview h2:first-child { margin-top: 40px; }
+.steps3 { padding-left: 22px; max-width: 70ch; }
+.steps3 li { margin: 8px 0; }
+
+/* the verdict card */
+.vtag { display: inline-block; font: 650 13px/1 var(--text); color: var(--v); background: var(--v-soft); border-radius: 999px; padding: 4px 9px 4px 8px; margin-right: 6px; white-space: nowrap; }
+.verdict { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 34px; background: var(--panel); border: 1px solid var(--rule); border-top: 6px solid var(--v); border-radius: 0 0 var(--radius-m) var(--radius-m); padding: 22px 28px 24px; }
+.v-code { font-size: 13.5px; color: var(--ink-3); margin: 0 0 6px; }
+.verdict h2 { margin: 0 0 14px; font-size: 32px; }
+.v-word { font: 700 56px/1 var(--display); letter-spacing: -0.03em; color: var(--v); margin: 0 0 14px; }
+.v-word span { font-size: 40px; margin-right: 6px; }
+.v-why { font-size: 17.5px; margin: 0 0 10px; }
+.v-sh { font: 650 15px/1.3 var(--display); margin: 4px 0 12px; }
+.strip { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 9px; }
+.strip li { display: grid; grid-template-columns: 62px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 12px; align-items: center; }
+.strip .sy { grid-row: span 2; font: 650 15px/1 var(--display); color: var(--ink-2); }
+.strip .sb { height: 14px; border-radius: 7px; background: var(--v-soft); overflow: hidden; }
+.strip .sb i { display: block; height: 100%; background: var(--ai); border-radius: 7px; transform-origin: left; animation: tbt-fill .7s cubic-bezier(.2,.7,.2,1) both; }
+.strip li:nth-child(2) .sb i { animation-delay: .08s; } .strip li:nth-child(3) .sb i { animation-delay: .16s; } .strip li:nth-child(4) .sb i { animation-delay: .24s; } .strip li:nth-child(5) .sb i { animation-delay: .36s; }
+.strip .sv { font-size: 13.5px; color: var(--ink-2); margin-top: 3px; }
+.strip .sv b { color: var(--ink); }
+.strip li.agi { padding-top: 9px; border-top: 1px dashed var(--rule); }
+.strip li.agi .sy { color: var(--v); }
+.strip li.agi .sb { height: 18px; border-radius: 9px; box-shadow: inset 0 0 0 2px var(--v); }
+@keyframes tbt-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .strip .sb i { animation: none; } }
+
+/* what goes / what stays */
+.gs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px; margin-top: 10px; }
+.gs h3 { margin-top: 28px; }
+.tl2 { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.tl2 li { padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.tl2 .tt { display: block; font-size: 15.5px; line-height: 1.4; }
+.tl2 .tp { display: block; font-size: 13px; color: var(--ink-3); margin-top: 2px; }
+.gs > div:first-child .tl2 li { border-left: 3px solid var(--ai); padding-left: 12px; }
+.gs > div:last-child .tl2 li { border-left: 3px solid var(--hands); padding-left: 12px; }
+
+/* where you could go */
+.go { margin-top: 30px; padding-top: 4px; }
+.go h3 { font-size: 24px; margin-top: 18px; }
+.go h4 { font: 650 15px/1.3 var(--display); color: var(--ink-2); margin: 6px 0 8px; }
+.go2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.golist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.golist a { display: block; padding: 11px 14px; background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius-s); color: var(--ink); text-decoration: none; }
+.golist a:hover { border-color: var(--ai); }
+.golist b { display: block; font-weight: 650; color: var(--ai); }
+.golist .gb { display: block; font-size: 13.5px; color: var(--ink-3); margin-top: 3px; }
+.next { margin: 22px 0 0; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+.btn { display: inline-block; background: var(--ink); color: #fff; text-decoration: none; font-weight: 600; padding: 10px 16px; border-radius: var(--radius-s); }
+.btn:hover { background: var(--ai); }
+details.more { margin-top: 34px; border-top: 1px solid var(--rule); padding-top: 12px; }
+details.more > summary { cursor: pointer; font: 650 17px/1.3 var(--display); color: var(--ink-2); padding: 6px 0; }
+details.more[open] > summary { margin-bottom: 10px; }
+
+/* new jobs: closeness to your job */
+.you-line { margin: 0 0 4px; font-size: 16px; }
+.near { display: inline-block; margin-left: 8px; font: 600 12px/1 var(--text); padding: 3px 8px; border-radius: 999px; vertical-align: 2px; background: var(--ground); color: var(--ink-3); border: 1px solid var(--rule); }
+.near.n-close, .near.n-pub { background: var(--ai-soft); color: var(--ai); border-color: #c9d4f7; }
+.near.n-within { background: #eef1f6; color: var(--ink-2); }
+.rname .near { font-size: 13px; vertical-align: 5px; }
+
+/* your route: the map */
+.pf-card { margin-top: 18px; background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius-m); padding: 6px 26px 22px; max-width: 1000px; }
+.pf-card h4 { font: 650 16px/1.3 var(--display); margin: 16px 0 8px; }
+.pf-title { font-size: 26px; margin: 16px 0 12px; }
+.route { list-style: none; margin: 6px 0 8px; padding: 0; display: flex; align-items: stretch; gap: 0; }
+.route .node { flex: 1 1 0; min-width: 0; position: relative; padding: 12px 14px; border: 1px solid var(--rule); border-radius: var(--radius-s); background: var(--ground); }
+.route .node + .node { margin-left: 34px; }
+.route .node + .node::before { content: ""; position: absolute; left: -34px; top: 50%; width: 34px; border-top: 2px dashed var(--ink-3); }
+.route .node + .node::after { content: ""; position: absolute; left: -9px; top: calc(50% - 5px); border: 5px solid transparent; border-left: 7px solid var(--ink-3); }
+.route .nl { display: block; font-size: 12.5px; color: var(--ink-3); }
+.route b { display: block; font: 650 17px/1.25 var(--display); margin: 2px 0 6px; }
+.route .nm { display: block; font-size: 13px; color: var(--ink-2); }
+.route .now { border-top: 4px solid var(--v); }
+.route .bridge { border-top: 4px solid var(--ink-3); background: var(--panel); }
+.route .goal { border-top: 4px solid var(--ai); background: var(--ai-soft); }
+
+@media (max-width: 960px) {
+  .journey ol { grid-template-columns: 1fr; }
+  .journey li + li { border-left: 0; border-top: 1px solid var(--rule); }
+  .journey li:not([aria-current="step"]) a { padding: 7px 14px; }
+  .fth { grid-template-columns: 1fr; }
+  .fth-col, .fth-col + .fth-col { padding: 14px 0 4px; border-left: 0; border-top: 1px solid var(--rule); }
+  .verdict { grid-template-columns: 1fr; gap: 18px; padding: 18px 18px 20px; }
+  .v-word { font-size: 44px; }
+  .gs, .go2 { grid-template-columns: 1fr; gap: 0; }
+  .route { flex-direction: column; }
+  .route .node + .node { margin-left: 0; margin-top: 26px; }
+  .route .node + .node::before { left: 24px; top: -26px; width: 0; height: 26px; border-top: 0; border-left: 2px dashed var(--ink-3); }
+  .route .node + .node::after { left: 20px; top: -9px; border: 5px solid transparent; border-top: 7px solid var(--ink-3); }
+  .pf-card { padding: 4px 16px 18px; }
+}
+.pf-pub b { background: var(--ai-soft); color: var(--ai); }
+.pf-within b { background: #eef1f6; color: var(--ink-2); }
+.pf-long b { background: var(--fade-soft); color: var(--fade); }
+.near.n-long { background: var(--fade-soft); color: var(--fade); border-color: #ecc9c9; }

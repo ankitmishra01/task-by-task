@@ -16,6 +16,55 @@
     "AI changes part of it": "AI could do less than 70% of this job's tasks by 2030 in the central case, and less than 40% of the job is hands-on. Read the task list for which parts change.",
   };
   const KIND = { information: "Information work", "human-led": "Needs people or judgement: AI assists, capped at half", physical: "Hands-on: held at today's level" };
+  const KSHORT = { information: "Information work", "human-led": "People and judgement", physical: "Hands-on" };
+  const SKILL = { 1: 4, 2: 4, 3: 3, 4: 2, 5: 2, 6: 2, 7: 2, 8: 2, 9: 1 };
+  // AGI-limit verdict (build.py agi_bucket: <15% of work stays human, 15-40%, 40%+ while robots lag)
+  const VERDICT = {
+    "Title at risk": { k: "fade", word: "Fades", icon: "↘", def: "Under 15% of the work stays human" },
+    "Smaller human core": { k: "shift", word: "Transforms", icon: "↻", def: "15% to 40% of the work stays human" },
+    "Stays mostly human": { k: "hold", word: "Holds", icon: "■", def: "40% or more of the work stays human" },
+  };
+  const verdict = (o) => VERDICT[o.agi.bucket];
+  const vtag = (o) => { const v = verdict(o); return `<span class="vtag v-${v.k}"><span aria-hidden="true">${v.icon}</span> ${v.word}</span>`; };
+  const FAMOUS = ["4222", "4110", "4132", "4311", "2411", "2512", "2611", "2631", "3322", "2431", "2221", "2341", "2635", "1120", "5120", "8332", "7411", "9112", "5321", "6111"];
+  function fth(occ) {
+    const by = { fade: [], shift: [], hold: [] };
+    occ.occupations.forEach((o) => by[verdict(o).k].push(o));
+    const N = occ.occupations.length;
+    return Object.values(VERDICT).map((v) => {
+      const list = by[v.k], ex = FAMOUS.map((c) => list.find((o) => o.isco === c)).filter(Boolean).slice(0, 3);
+      return `<div class="fth-col v-${v.k}"><p class="fth-word"><span aria-hidden="true">${v.icon}</span> ${v.word}</p>
+        <p class="fth-n"><b>${list.length}</b> of ${N} jobs</p>
+        <span class="fth-bar" aria-hidden="true"><i style="width:${(list.length / N * 100).toFixed(1)}%"></i></span>
+        <p class="small">${v.def} at the AGI limit, while robots lag.</p>
+        <p class="small fth-ex">${ex.map((o) => `<a href="index.html#${o.isco}">${esc(o.title)}</a>`).join(", ")}</p></div>`;
+    }).join("");
+  }
+
+  /* ---------------- the journey: your job -> new jobs -> your route ---------------- */
+  const state = (() => { const g = (k) => { try { return localStorage.getItem("tbt." + k); } catch (e) { return null; } }; return { job: g("job"), role: g("role"), typed: g("typed") }; })();
+  let J = null;
+  function setState(k, v) {
+    state[k] = v || null;
+    try { v ? localStorage.setItem("tbt." + k, v) : localStorage.removeItem("tbt." + k); } catch (e) { /* private mode */ }
+    drawJourney();
+  }
+  const routeHref = (role, job) => "profile.html" + (role || job ? "#" + [role && "role=" + role, job && "job=" + job].filter(Boolean).join("&") : "");
+  function drawJourney() {
+    const el = $("#journey"); if (!el || !J) return;
+    const o = state.job && J.byCode[state.job], r = state.role && J.roleBy[state.role];
+    const here = { home: 1, roles: 2, profile: 3 }[page];
+    const step = (n, href, label, val) => `<li${n === here ? ' aria-current="step"' : ""}><a href="${href}"><span class="jn">${n}</span><span class="jt"><span class="jl">${label}</span><span class="jv">${esc(val)}</span></span></a></li>`;
+    el.innerHTML = `<ol>${step(1, o ? "index.html#" + o.isco : "index.html", "Your job", o ? (state.typed || o.title) : "Pick your job")}${step(2, "roles.html", "The new jobs", r ? r.name : `${J.n} roles growing around AI`)}${step(3, routeHref(r && r.slug, o && o.isco), "Your route", o && r ? "From here to there" : r ? "Add your job" : "Pick a role")}</ol>`;
+  }
+  async function initJourney(byCode) {
+    if (!$("#journey")) return;
+    const R = await get("roles.json");
+    J = { byCode, roleBy: Object.fromEntries(R.roles.map((r) => [r.slug, r])), n: R.roles.length };
+    if (state.job && !byCode[state.job]) state.job = null;
+    if (state.role && !J.roleBy[state.role]) state.role = null;
+    drawJourney();
+  }
 
   function deep(o, path) { return path.split(".").reduce((a, k) => (a == null ? a : a[k]), o); }
   function fmtV(v, f) {
@@ -88,8 +137,56 @@
     });
   }
 
-  /* ---------------- job result ---------------- */
-  function renderJob(o, meta, byCode) {
+  /* ---------------- job result: verdict first, detail folded ---------------- */
+  function renderJob(o, meta, byCode, R) {
+    const v = verdict(o), e = o.exposure, H = o.agi.human_left, HR = o.agi.human_left_robots;
+    const why = {
+      fade: `At the AGI limit only ${pct(H)} of this job's work stays with people, so the job title itself is at risk. The work still gets done, mostly by AI.`,
+      shift: `At the AGI limit ${pct(H)} of this job's work stays with people. The title survives with a smaller human core, built around the tasks that stay with you below.`,
+      hold: `At the AGI limit ${pct(H)} of this job's work stays with people, mostly ${o.phys_share >= o.human_share ? "hands-on work that waits on robots" : "work that rests on people and judgement"}.`,
+    }[v.k];
+    const robots = H - HR >= 0.05 ? ` If robots catch up, that falls to ${pct(HR)}.` : "";
+    const yrs = ["2026", "2028", "2030", "2035"];
+    const rows = yrs.map((y) => [y, e.central[y], `range ${pct(e.slower[y])}–${pct(e.faster[y])}`]).concat([["At AGI", 1 - H, `· ${pct(H)} stays human`]]);
+    const strip = rows.map(([y, a, note], i) => `<li${i === rows.length - 1 ? ' class="agi"' : ""}><span class="sy">${y}</span><span class="sb" aria-hidden="true"><i style="width:${(a * 100).toFixed(1)}%"></i></span><span class="sv"><b>${pct(a)}</b> AI <span class="muted">${note}</span></span></li>`).join("");
+    const goes = o.tasks.filter((t) => t.p["2030"] >= 0.5).sort((a, b) => b.p["2030"] - a.p["2030"]).slice(0, 4);
+    const stays = o.tasks.filter((t) => !goes.includes(t)).sort((a, b) => a.p["2035"] - b.p["2035"]).slice(0, 4);
+    const goesL = goes.length ? `<ul class="tl2">${goes.map((t) => `<li><span class="tt">${esc(t.t)}</span><span class="tp">AI ${pct(t.p["2030"])} by 2030</span></li>`).join("")}</ul>` : `<p class="small">No task of this job crosses half by 2030 in the central case.</p>`;
+    const staysL = stays.length ? `<ul class="tl2">${stays.map((t) => `<li><span class="tt">${esc(t.t)}</span><span class="tp">${KSHORT[t.kind]} · AI ${pct(t.p["2035"])} by 2035</span></li>`).join("")}</ul>` : `<p class="small">Every listed task crosses half by 2030. What stays is overseeing and signing off the work: the human core above.</p>`;
+    const scope = (o.scope || []).map((x) => `<li><a href="${routeHref(x.slug, o.isco)}"><b>${esc(x.name)}</b><span class="gb">${x.published ? "People have moved from this job into it" : `Close: ranks ${x.rank} of 427 by tasks`}${x.signal === "early" ? " · early signal" : ""}</span></a></li>`).join("");
+    const mv = o.moves.filter((m) => byCode[m.isco] && (m.similarity >= 0.24 || (m.similarity >= 0.15 && m.isco.slice(0, 2) === o.isco.slice(0, 2)))).slice(0, 4);
+    const moves = mv.map((m) => `<li><a href="#${m.isco}" data-go="${m.isco}"><b>${esc(m.title)}</b><span class="gb">${vtag(byCode[m.isco])} AI ${pct(m.e2030)} by 2030${m.wef_growing ? " · employers expect growth" : ""}</span></a></li>`).join("");
+    const det = detail(o, meta);
+    $("#result").innerHTML = `
+      <article class="verdict v-${v.k}">
+        <div class="v-head">
+          <p class="v-code">ISCO-08 ${o.isco} · ${esc(o.submajor)}</p>
+          <h2>${esc(o.title)}</h2>
+          <p class="v-word"><span aria-hidden="true">${v.icon}</span> ${v.word}</p>
+          <p class="v-why"><b>At the AGI limit:</b> ${why.replace(/^At the AGI limit /, "")}${robots}</p>
+          <p class="small muted"><b>Until 2030:</b> ${TYPE_TEXT[o.typology]}</p>
+        </div>
+        <div class="v-strip"><p class="v-sh">How much of the work AI can do</p><ol class="strip">${strip}</ol>
+          <p class="small muted">Central case, with the slower to faster range. "At AGI" is the model's limit, not a date.</p></div>
+      </article>
+      <section class="gs">
+        <div><h3>What goes to AI first</h3>${goesL}</div>
+        <div><h3>What stays with you</h3>${staysL}</div>
+      </section>
+      <section class="go">
+        <h3>Where you could go</h3>
+        <div class="go2">
+          <div><h4>New AI roles close to this job</h4>${scope ? `<ul class="golist">${scope}</ul>` : `<p class="small">No new AI role sits close to this job's tasks. <a href="roles.html">Browse all ${R.roles.length} new roles</a> for one worth a bigger step.</p>`}</div>
+          <div><h4>Nearby jobs with less AI exposure</h4>${moves ? `<ul class="golist">${moves}</ul>` : `<p class="small">None with clearly similar tasks and lower exposure. The better bet is the part of this job that stays with you, above.</p>`}</div>
+        </div>
+        <p class="next"><a class="btn" href="roles.html">Step 2: see the new jobs and how close you are</a> <a href="${routeHref(state.role, o.isco)}">or go straight to your route</a></p>
+      </section>
+      <details class="more"><summary>Full detail: year-by-year chart, every task, what employers expect</summary>${det.html}</details>`;
+    attachTip($("#tl"), det.ch);
+    $$("[data-go]", $("#result")).forEach((a) => a.addEventListener("click", (ev) => { ev.preventDefault(); $("#q").value = byCode[a.dataset.go].title; show(a.dataset.go, byCode, meta, true, R); }));
+  }
+
+  function detail(o, meta) {
     const e = o.exposure, c30 = e.central["2030"], c26 = e.central["2026"];
     const cross = o.cross50.central;
     const crossTxt = cross == null ? "AI does not reach half of this job's tasks by 2045 in any of the three speeds, mostly because so much of it is hands-on."
@@ -101,12 +198,7 @@
       <div class="barv">${pct(t.p["2026"])} now · ${pct(t.p["2030"])} by 2030</div></div></li>`).join("");
     const wef = o.wef.length ? `<div class="chips">${o.wef.map((w) => `<span class="chip ${w.direction}">${esc(w.role)}: employers expect it to ${w.direction === "growing" ? "grow" : "shrink"}</span>`).join("")}</div>`
       : `<p class="muted small">Not among the roles WEF employers singled out as growing or shrinking fastest.</p>`;
-    const moves = o.moves.length ? `<ul class="moves">${o.moves.map((m) => `<li><a class="mt" href="#${m.isco}" data-go="${m.isco}">${esc(m.title)}</a><span class="path ${m.path}">${m.path}</span>
-        <div class="mm">AI could do ${pct(m.e2030)} by 2030 · task overlap ${pct(m.similarity)}${m.wef_growing ? " · employers expect growth" : ""}</div></li>`).join("")}</ul>`
-      : `<p class="muted small">No job with similar tasks has a clearly lower share that employers are not also expecting to shrink.</p>`;
-    $("#result").innerHTML = `
-      <div class="result-head"><h2>${esc(o.title)}</h2><span class="code">ISCO-08 ${o.isco} · ${esc(o.submajor)}</span></div>
-      <p class="headline">By 2030, AI could do about <b>${pct(c30)}</b> of this job's tasks, in a range of ${pct(e.slower["2030"])} to ${pct(e.faster["2030"])}.</p>
+    return { ch, html: `
       <p class="muted">${crossTxt}</p>
       <div class="grid2">
         <div class="card chart" id="tl">
@@ -118,27 +210,23 @@
           ${ch.svg}
           <div class="legend"><span><i class="sw"></i>Central speed</span><span><i class="sw band"></i>Slower to faster</span>${o.aei_observed != null ? '<span><i class="sw dot"></i>Used today</span>' : ""}</div>
         </div>
-        <div class="card">
-          <h3>What happens to the job</h3>
-          <p><span class="type-tag" data-t="${esc(o.typology)}">${esc(o.typology)}</span></p>
-          <p class="small">${TYPE_TEXT[o.typology]}</p>
-          ${o.newRoles && o.newRoles.length ? `<h3>New roles close to this job</h3><p class="small">${o.newRoles.map((r) => `<a href="roles.html#${esc(r.slug)}">${esc(r.name)}</a>`).join(", ")}</p>` : ""}
-          <h3>After AGI</h3><p class="small">At the model's limit, people still do about <b>${pct(o.agi.human_left)}</b> of this job while robots lag, and <b>${pct(o.agi.human_left_robots)}</b> once robots catch up. <a href="agi.html">What this means</a>.</p>
+        <div>
           <h3>What employers expect</h3>${wef}
-          <h3>Where to go next</h3>${moves}
+          <h3>After AGI, in detail</h3><p class="small">People still do about <b>${pct(o.agi.human_left)}</b> of this job while robots lag, and <b>${pct(o.agi.human_left_robots)}</b> once robots catch up. <a href="agi.html">The AGI economy</a>.</p>
         </div>
       </div>
       <h3>Task by task</h3>
       <p class="small muted">Dark bar: share AI could do now. Coloured bar: by 2030 (central). Sorted by how soon AI can do the task.</p>
       <ul class="tasks">${tasks}</ul>
-      <p class="small muted">${o.n_tasks} ILO tasks · ${pct(o.human_share)} human-led · ${pct(o.phys_share)} hands-on${o.n_soc ? ` · usage from ${o.n_soc} matched US occupation${o.n_soc > 1 ? "s" : ""}` : ""}. <a href="method.html">How this is worked out</a>.</p>`;
-    attachTip($("#tl"), ch);
-    $$("[data-go]", $("#result")).forEach((a) => a.addEventListener("click", (ev) => { ev.preventDefault(); show(a.dataset.go, byCode, meta, true); }));
+      <p class="small muted">${o.n_tasks} ILO tasks · ${pct(o.human_share)} human-led · ${pct(o.phys_share)} hands-on${o.n_soc ? ` · usage from ${o.n_soc} matched US occupation${o.n_soc > 1 ? "s" : ""}` : ""}. <a href="method.html">How this is worked out</a>.</p>` };
   }
 
-  function show(code, byCode, meta, scroll) {
+  function show(code, byCode, meta, scroll, R) {
     const o = byCode[code]; if (!o) return;
-    renderJob(o, meta, byCode);
+    renderJob(o, meta, byCode, R);
+    $("#overview").hidden = true;
+    const typed = $("#q").value.trim();
+    setState("job", code); setState("typed", typed && typed.toLowerCase() !== o.title.toLowerCase() ? typed : null);
     if (location.hash !== "#" + code) history.replaceState(null, "", "#" + code);
     document.title = `${o.title} | Task by Task`;
     if (scroll) $("#result").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
@@ -148,45 +236,20 @@
     const { occ } = await fillCommon();
     const byCode = Object.fromEntries(occ.occupations.map((o) => [o.isco, o]));
     const meta = occ.meta;
-    try { const R = await get("roles.json"); R.roles.forEach((r) => r.feeders.slice(0, 6).forEach((f) => { const o = byCode[f.isco]; if (o) (o.newRoles ||= []).push(r); })); } catch (e) { console.warn(e); }
+    const R = await get("roles.json");
+    await initJourney(byCode);
+    $("#fth").innerHTML = fth(occ);
+    $$("[data-nroles]").forEach((el) => { el.textContent = R.roles.length; });
+    const go = (c, scroll) => show(c, byCode, meta, scroll, R);
     const picks = [["2411", "Accountant"], ["2512", "Software developer"], ["2221", "Nurse"], ["2611", "Lawyer"], ["4222", "Call-centre agent"], ["2341", "Primary teacher"], ["8332", "Truck driver"], ["7411", "Electrician"]];
     $("#picks").insertAdjacentHTML("beforeend", picks.map(([c, l]) => `<button type="button" data-c="${c}">${l}</button>`).join(""));
-    $$("#picks button").forEach((b) => b.addEventListener("click", () => { $("#q").value = b.textContent; $("#suggest").innerHTML = ""; show(b.dataset.c, byCode, meta, true); }));
-
+    $$("#picks button").forEach((b) => b.addEventListener("click", () => { $("#q").value = b.textContent; $("#suggest").innerHTML = ""; go(b.dataset.c, true); }));
     const titles = await get("search.json");
-    const norm = (s) => s.toLowerCase().normalize("NFKD").replace(/[^\w\s]/g, " ").replace(/\s+/g, " ").trim();
-    const idx = titles.map(([t, cs]) => [t, norm(t), cs.split("|")]);
-    const input = $("#q"), list = $("#suggest");
-    let active = -1, items = [];
-    const render = () => {
-      list.innerHTML = items.map((it, i) => `<li><button type="button" role="option" aria-selected="${i === active}" data-c="${it[2][0]}"><span>${esc(it[0])}</span><span class="occ">${esc(byCode[it[2][0]].title)}</span></button></li>`).join("");
-      $$("button", list).forEach((b) => b.addEventListener("click", () => { input.value = b.firstElementChild.textContent; list.innerHTML = ""; show(b.dataset.c, byCode, meta, true); }));
-    };
-    input.addEventListener("input", () => {
-      const q = norm(input.value); active = -1;
-      if (q.length < 2) { items = []; return render(); }
-      const words = q.split(" ");
-      const scored = [];
-      for (const it of idx) {
-        if (!words.every((w) => it[1].includes(w))) continue;
-        const s = (it[1] === q ? 0 : it[1].startsWith(q) ? 1 : it[1].includes(" " + q) ? 2 : 3) + it[1].length / 200;
-        scored.push([s, it]);
-      }
-      scored.sort((a, b) => a[0] - b[0]);
-      const seen = new Set(); items = [];
-      for (const [, it] of scored) { const k = it[2][0] + "|" + it[1]; if (seen.has(k)) continue; seen.add(k); items.push(it); if (items.length >= 8) break; }
-      render();
-    });
-    input.addEventListener("keydown", (ev) => {
-      if (!items.length) return;
-      if (ev.key === "ArrowDown") { active = Math.min(active + 1, items.length - 1); render(); ev.preventDefault(); }
-      else if (ev.key === "ArrowUp") { active = Math.max(active - 1, 0); render(); ev.preventDefault(); }
-      else if (ev.key === "Enter") { const it = items[Math.max(active, 0)]; input.value = it[0]; list.innerHTML = ""; items = []; show(it[2][0], byCode, meta, true); ev.preventDefault(); }
-      else if (ev.key === "Escape") { list.innerHTML = ""; items = []; }
-    });
-    const h = location.hash.slice(1);
-    if (byCode[h]) show(h, byCode, meta, false);
-    window.addEventListener("hashchange", () => { const c = location.hash.slice(1); if (byCode[c]) show(c, byCode, meta, true); });
+    jobSearch($("#q"), $("#suggest"), titles, byCode, (c) => go(c, true));
+    const fromHash = () => { const h = location.hash.slice(1).replace(/^job=/, ""); return byCode[h] ? h : null; };
+    const start = fromHash() || state.job;
+    if (start) { $("#q").value = (!fromHash() && state.typed) || byCode[start].title; go(start, false); }
+    window.addEventListener("hashchange", () => { const c = fromHash(); if (c && c !== state.job) { $("#q").value = byCode[c].title; go(c, true); } });
   }
 
   /* ---------------- sortable table helper ---------------- */
@@ -227,38 +290,52 @@
     ["#f-major", "#f-type", "#f-q"].forEach((s) => $(s).addEventListener("input", apply));
   }
 
-  /* ---------------- build your profile ---------------- */
+  /* ---------------- your route ---------------- */
   async function profile() {
     const { occ } = await fillCommon();
     const R = await get("roles.json"), titles = await get("search.json");
     const byCode = Object.fromEntries(occ.occupations.map((o) => [o.isco, o]));
-    const SKILL = { 1: 4, 2: 4, 3: 3, 4: 2, 5: 2, 6: 2, 7: 2, 8: 2, 9: 1 };
+    await initJourney(byCode);
     const N = occ.occupations.filter((o) => !o.isco.startsWith("0")).length;
     const sel = $("#pf-role");
-    sel.innerHTML = R.roles.map((r) => `<option value="${esc(r.slug)}">${esc(r.name)}</option>`).join("");
+    sel.innerHTML = `<option value="">choose a new role</option>` + (R.groups || []).map((g) => `<optgroup label="${esc(g.name)}">${R.roles.filter((r) => r.group === g.name).map((r) => `<option value="${esc(r.slug)}">${esc(r.name)}</option>`).join("")}</optgroup>`).join("");
     const q = new URLSearchParams(location.hash.slice(1));
-    if (q.get("role") && R.roles.some((r) => r.slug === q.get("role"))) sel.value = q.get("role");
-    let job = byCode[q.get("job")] ? q.get("job") : null, typed = "";
-    if (job) $("#sq").value = byCode[job].title;
+    const role0 = q.get("role") || state.role;
+    if (role0 && R.roles.some((r) => r.slug === role0)) sel.value = role0;
+    let job = byCode[q.get("job")] ? q.get("job") : (byCode[state.job] ? state.job : null);
+    let typed = job === state.job ? (state.typed || "") : "";
+    if (job) $("#sq").value = typed || byCode[job].title;
     const lc1 = (t) => t.charAt(0).toLowerCase() + t.slice(1);
+    const band = (r, isco) => { const k = r.rank_by_isco[isco], pub = r.from_titles.find((f) => f.isco === isco); return { k, pub, b: pub ? "A published route" : k <= 25 ? "Close" : k <= 80 ? "Within reach" : "A long way" }; };
     const draw = () => {
       const r = R.roles.find((x) => x.slug === sel.value), o = job && byCode[job];
-      history.replaceState(null, "", "#role=" + r.slug + (job ? "&job=" + job : ""));
-      let close = `<p class="small muted">Add your current job above to see how close it is to this role.</p>`;
+      if (r) setState("role", r.slug);
+      if (o) { setState("job", o.isco); setState("typed", typed && typed.toLowerCase() !== o.title.toLowerCase() ? typed : null); }
+      history.replaceState(null, "", "#" + [r && "role=" + r.slug, o && "job=" + o.isco].filter(Boolean).join("&"));
+      if (!r) { $("#pf-out").innerHTML = `<p class="small muted">Choose a role above, or <a href="roles.html">compare all ${R.roles.length} on the new jobs page</a>${o ? `, where each one shows how close ${esc(o.title.toLowerCase())} are` : ""}.</p>`; return; }
+      let map = "", close = `<p class="small muted">Add your current job above to see how close it is to this role.</p>`;
       let head = `[Your current title] | ${r.name}`;
       if (o) {
-        const k = r.rank_by_isco[o.isco], pub = r.from_titles.find((f) => f.isco === o.isco);
-        const band = pub ? "A published route" : k <= 25 ? "Close" : k <= 80 ? "Within reach" : "A long way";
-        const why = pub ? `People have moved from this job into the role (${esc(r.from_source || "published hiring data")}).` : `By the tasks involved, your job ranks ${k} of ${N} occupations for this role.`;
-        const step = r.skill_level - SKILL[o.isco[0]];
-        close = `<p class="pf-band pf-${band.split(" ")[0].toLowerCase()}"><b>${band}</b> ${why}${step >= 2 ? ` It is also a big step up in skill level (${SKILL[o.isco[0]]} to ${r.skill_level} on the ILO scale), so plan for training or an adjacent role first.` : ""}</p>`;
+        const B = band(r, o.isco), step = r.skill_level - SKILL[o.isco[0]];
+        const why = B.pub ? `People have moved from this job into the role (${esc(r.from_source || "published hiring data")}).` : `By the tasks involved, your job ranks ${B.k} of ${N} occupations for this role.`;
+        close = `<p class="pf-band pf-${B.b === "A long way" ? "long" : B.b === "A published route" ? "pub" : B.b.split(" ")[0].toLowerCase()}"><b>${B.b}</b> ${why}${step >= 2 ? ` It is also a big step up in skill level (${SKILL[o.isco[0]]} to ${r.skill_level} on the ILO scale).` : ""}</p>`;
         head = `${typed || "[Your current title]"} moving into ${r.name} | [your proof result]`;
+        let bridge = null;
+        if (!B.pub && (B.b === "A long way" || step >= 2)) {
+          bridge = o.moves.filter((m) => byCode[m.isco] && r.rank_by_isco[m.isco] < B.k).sort((a, b) => r.rank_by_isco[a.isco] - r.rank_by_isco[b.isco])[0]
+            || r.feeders.map((f) => byCode[f.isco]).find((f) => f && f.isco !== o.isco && f.isco.slice(0, 1) === o.isco.slice(0, 1) && r.rank_by_isco[f.isco] < B.k);
+        }
+        const bo = bridge && byCode[bridge.isco];
+        map = `<ol class="route" aria-label="Route from your job to the role">
+          <li class="node now v-${verdict(o).k}"><span class="nl">Today</span><b>${esc(typed || o.title)}</b><span class="nm">${vtag(o)} AI ${pct(o.exposure.central["2030"])} by 2030</span></li>
+          ${bo ? `<li class="node bridge"><span class="nl">Bridge step</span><b><a href="index.html#${bo.isco}">${esc(bo.title)}</a></b><span class="nm">Ranks ${r.rank_by_isco[bo.isco]} of ${N} for this role, against ${B.k} for your job today</span></li>` : ""}
+          <li class="node goal"><span class="nl">Target</span><b>${esc(r.name)}</b><span class="nm">${B.b}${r.signal === "early" ? " · early signal" : ""}</span></li></ol>
+          ${bo ? `<p class="small muted">The bridge is the job closest to your own whose tasks sit nearer this role, from this model's task matches. It is one option, not the only route.</p>` : B.b === "A long way" ? `<p class="small muted">No nearby job sits much closer to this role. Consider a closer role first: <a href="index.html#${o.isco}">your job's page</a> lists them.</p>` : ""}`;
       }
       const words = [...new Set([r.name, ...(r.also || "").split(",").map((x) => x.trim()).filter(Boolean)])];
-      const near = r.feeders.slice(0, 4).map((f) => esc(f.title)).join(", ");
-      $("#pf-out").innerHTML = `<div class="scope-card">
-        <h3>${esc(r.name)}${r.signal === "early" ? ' <span class="tag-early">Early signal</span>' : ""}</h3>
-        ${close}
+      $("#pf-out").innerHTML = `<div class="pf-card">
+        <h2 class="pf-title">${esc(r.name)}${r.signal === "early" ? ' <span class="tag-early">Early signal</span>' : ""}</h2>
+        ${close}${map}
         <div class="grid2">
           <div>
             <h4>Headline to aim for</h4><p class="pf-head">${esc(head)}</p>
@@ -267,7 +344,6 @@
           </div>
           <div>
             <h4>Build this first</h4><p>${esc(r.proof[0])}</p>${r.proof[1] ? `<p class="small muted">Then: ${esc(r.proof[1])}</p>` : ""}
-            <h4>Closest jobs by tasks</h4><p class="small">${near}</p>
             <h4>Where to look</h4><ul class="plainlist">${r.where.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
           </div>
         </div>
@@ -285,7 +361,7 @@
     draw();
   }
 
-  /* ---------------- job-title search (used on the growing and profile pages) ---------------- */
+  /* ---------------- job-title search (home and route pages) ---------------- */
   function jobSearch(input, list, titles, byCode, onPick) {
     const norm = (t) => t.toLowerCase().normalize("NFKD").replace(/[^\w\s]/g, " ").replace(/\s+/g, " ").trim();
     const idx = titles.map(([t, cs]) => [t, norm(t), cs.split("|")]);
@@ -317,35 +393,7 @@
     });
   }
 
-  async function growing() {
-    const { occ } = await fillCommon();
-    const em = await get("emerging.json");
-    const R = await get("roles.json"), titles = await get("search.json");
-    const byCode = Object.fromEntries(occ.occupations.map((o) => [o.isco, o]));
-    const roleBy = Object.fromEntries(R.roles.map((r) => [r.slug, r]));
-    const SKILL = { 1: 4, 2: 4, 3: 3, 4: 2, 5: 2, 6: 2, 7: 2, 8: 2, 9: 1 };
-    const showScope = (c, push) => {
-      const o = byCode[c]; if (!o) return;
-      if (push) history.replaceState(null, "", "#" + c);
-      const lvl = SKILL[o.isco[0]];
-      const roles = (o.scope || []).map((x) => {
-        const r = roleBy[x.slug], step = r.skill_level - lvl;
-        const why = x.published ? "People have moved from this job into it (published hiring data)" : `Your job's tasks rank ${x.rank} of 427 closest to this role`;
-        return `<li><a href="roles.html#${esc(x.slug)}"><b>${esc(x.name)}</b></a>${x.signal === "early" ? ' <span class="tag-early">Early signal</span>' : ""}<p>${esc(why)}.${step >= 2 ? ` A big step up: the role sits at ISCO skill level ${r.skill_level}, yours at ${lvl}.` : ""}</p><span class="rsrc">First route in: ${esc(r.routes[0].title)}</span></li>`;
-      }).join("");
-      const mv = o.moves.filter((m) => m.similarity >= 0.24 || (m.similarity >= 0.15 && m.isco.slice(0, 2) === o.isco.slice(0, 2)));
-      const moves = mv.map((m) => `<li><a href="./#${esc(m.isco)}">${esc(m.title)}</a> <span class="muted small">AI ${pct(m.e2030)} by 2030${m.wef_growing ? " · employers expect growth (WEF)" : ""}</span></li>`).join("");
-      $("#scope-out").innerHTML = `<div class="scope-card">
-        <h3>${esc(o.title)}</h3>
-        <p class="small muted">AI could do ${pct(o.exposure.central["2030"])} of this job's task work by 2030 (central case); at the AGI limit, ${pct(o.agi.human_left)} stays human while robots lag. <a href="./#${esc(o.isco)}">Full detail</a></p>
-        <div class="grid2"><div><h4>New AI roles to scope</h4>${roles ? `<ul class="scope-roles">${roles}</ul>` : `<p class="small">No new AI role is close to this job by its tasks, and no published data shows people moving from it into one. The better bets are the jobs alongside, or the parts of this job AI reaches last.</p>`}</div>
-        <div><h4>Nearby jobs with less AI exposure</h4>${moves ? `<ul class="plainlist">${moves}</ul>` : `<p class="small">None with clearly similar tasks and lower exposure. Growth for this job is more likely inside it: see the tasks that stay human on <a href="./#${esc(o.isco)}">its page</a>.</p>`}</div></div></div>`;
-    };
-    const picks = [["2631", "Economist"], ["2411", "Accountant"], ["2431", "Marketing professional"], ["1219", "Business services manager"], ["2512", "Software developer"], ["3322", "Sales representative"], ["4110", "Office clerk"], ["7411", "Electrician"]];
-    $("#scope-picks").insertAdjacentHTML("beforeend", picks.map(([c, l]) => `<button type="button" data-c="${c}">${l}</button>`).join(""));
-    $$("#scope-picks button").forEach((b) => b.addEventListener("click", () => { $("#sq").value = b.textContent; $("#ssuggest").innerHTML = ""; showScope(b.dataset.c, true); }));
-    jobSearch($("#sq"), $("#ssuggest"), titles, byCode, (c) => showScope(c, true));
-    if (byCode[location.hash.slice(1)]) showScope(location.hash.slice(1), false);
+  function workMoving(R, em) {
     $("#t-family tbody").innerHTML = R.by_group.map((g) => `<tr><td><b>${esc(g.major)}</b></td><td><span class="fam-bar"><i style="width:${(g.with_role / g.n * 100).toFixed(0)}%"></i></span> ${g.with_role} of ${g.n}</td><td class="small">${g.roles.filter((r) => r.n >= 2).length ? g.roles.filter((r) => r.n >= 2).map((r) => `<a href="roles.html#${esc(r.slug)}">${esc(r.name)}</a> <span class="muted">(${r.n})</span>`).join(", ") : "–"}</td></tr>`).join("");
     $("#t-grow tbody").innerHTML = em.wef_growing.map((g) => `<tr><td><b>${esc(g.wef_role)}</b></td>
       <td class="small">${g.list.split(";").map((l) => l === "fastest_pct" ? "fastest growth (%)" : "largest growth (jobs)").join(", ")}</td>
@@ -374,14 +422,16 @@
 
   async function agi() {
     const { occ, val } = await fillCommon();
-    const em = await get("emerging.json"), a = em.evidence.agi, st = val.agi_stage;
+    const em = await get("emerging.json"), a = em.evidence.agi, st = val.agi_stage, RJ = await get("roles.json");
+    $("#fth").innerHTML = fth(occ);
+    workMoving(RJ, em);
     // what keeps each job human at the limit, from its own tasks
     const jobs = occ.occupations.map((o) => {
       let hands = 0, people = 0;
       o.tasks.forEach((t) => { if (t.kind === "physical") hands += 1 - t.s; else if (t.kind === "human-led") people += 1 - Math.max(t.s, 0.5); });
       return { isco: o.isco, title: o.title, hands: hands / o.n_tasks, people: people / o.n_tasks };
     });
-    const CAT = { hands: { label: "Hands-on work keeps it human", c: "var(--hands)" }, people: { label: "People and judgement keep it human", c: "var(--human)" }, ai: { label: "AI can do almost all of it", c: "var(--ai)" } };
+    const CAT = { hands: { label: "Hands-on work keeps it human", c: "var(--hands)" }, people: { label: "People and judgement keep it human", c: "var(--human)" }, ai: { label: "Fades: AI can do almost all of it", c: "var(--fade)" } };
     const cat = (j, robots) => { const left = j.people + (robots ? 0 : j.hands); if (left < 0.15) return "ai"; return !robots && j.hands > j.people ? "hands" : "people"; };
     const order = jobs.slice().sort((x, y) => (y.people + y.hands) - (x.people + x.hands));
     const W = $("#waffle");
@@ -425,23 +475,31 @@
     // ranked lists
     const rank = (rows, key, c) => { const mx = Math.max(...rows.map((r) => r[key])); return rows.map((r) => `<li><a href="index.html#${esc(r.isco)}">${esc(r.title)}</a><span class="rb"><i style="width:${(r[key] / Math.max(mx, 0.3) * 100).toFixed(0)}%;background:${c}"></i></span><span class="rv">${pct(r[key])}</span></li>`).join(""); };
     $("#r-core").innerHTML = rank(st.robots_proof.slice(0, 10), "human_left_robots", "var(--human)");
-    $("#r-risk").innerHTML = rank(st.at_risk.slice(0, 10), "human_left_agi", "var(--ai)");
+    $("#r-risk").innerHTML = rank(st.at_risk.slice(0, 10), "human_left_agi", "var(--fade)");
 
     // roles + nonlinear
     $("#agi-emerging").innerHTML = a.emerging.map((e) => `<article class="rc"><h3>${esc(e.role)}</h3><p>${esc(e.why)}</p><p class="rsrc"><a href="${esc(e.url)}">${esc(e.source)}</a></p></article>`).join("") +
-      `<a class="rc rc-link" href="roles.html"><h3>Eight new roles, in detail</h3><p>AI agent orchestrator, forward-deployed engineer, AI governance and risk lead and five more: demand, pay, and the jobs people move from.</p><span class="rsrc">Open the profiles</span></a>`;
+      `<a class="rc rc-link" href="roles.html"><h3>${RJ.roles.length} new roles, in detail</h3><p>From AI agent orchestrator to AI value creation lead: demand, pay, where people come from and how to get in.</p><span class="rsrc">Open the profiles</span></a>`;
     const n = a.nonlinear; $("#agi-nonlinear").innerHTML = `${esc(n.text)}<span class="rsrc"><a href="${esc(n.url)}">${esc(n.source)}</a></span>`;
   }
 
   async function roles() {
-    await fillCommon();
+    const { occ } = await fillCommon();
     const R = await get("roles.json");
-    const N = 427;
+    const byCode = Object.fromEntries(occ.occupations.map((o) => [o.isco, o]));
+    await initJourney(byCode);
+    const me = state.job && byCode[state.job];
+    const near = (r) => { if (!me) return null; const k = r.rank_by_isco[me.isco], pub = r.from_titles.some((f) => f.isco === me.isco); return { k: pub ? 0 : k, b: pub ? "A published route" : k <= 25 ? "Close" : k <= 80 ? "Within reach" : "A long way" }; };
+    const badge = (r) => { const x = near(r); return x ? `<span class="near n-${x.b === "A published route" ? "pub" : x.b === "A long way" ? "long" : x.b.split(" ")[0].toLowerCase()}">${x.b}</span>` : ""; };
+    if (me) {
+      const top = R.roles.slice().sort((a, b) => near(a).k - near(b).k).slice(0, 3);
+      $("#role-you").innerHTML = `Closest to <b>${esc(state.typed || me.title)}</b> by the work involved: ${top.map((r) => `<a href="#${esc(r.slug)}">${esc(r.name)}</a>`).join(", ")}. <a href="index.html">Change job</a>`;
+    } else $("#role-you").innerHTML = `<a href="index.html">Pick your job</a> to see how close you are to each role.`;
     const lead = (r) => r.evidence.find((e) => e.figure) || null;
     const groups = R.groups || [{ name: "", text: "" }];
     $("#role-index").innerHTML = groups.map((g) => `<div class="rgroup"><h2>${esc(g.name)}</h2><p class="small muted">${esc(g.text)}</p><ul>${R.roles.filter((r) => (r.group || "") === g.name).map((r) => {
       const e = lead(r);
-      return `<li><a href="#${esc(r.slug)}"><span class="rn">${esc(r.name)}</span>${e ? `<span class="rf"><b>${esc(e.figure)}</b> ${esc(e.source.split(",")[0])}</span>` : `<span class="rf"><span class="tag-early">Early signal</span> postings, no counts yet</span>`}</a></li>`;
+      return `<li><a href="#${esc(r.slug)}"><span class="rn">${esc(r.name)}${badge(r)}</span>${e ? `<span class="rf"><b>${esc(e.figure)}</b> ${esc(e.source.split(",")[0])}</span>` : `<span class="rf"><span class="tag-early">Early signal</span> postings, no counts yet</span>`}</a></li>`;
     }).join("")}</ul></div>`).join("");
     const occLink = (c, t) => `<a href="index.html#${esc(c)}">${esc(t)}</a>`;
     const basis = (x) => x.basis === "published" || x.basis === "source" ? `<a href="${esc(x.url)}">${esc(x.source)}</a>` : x.basis === "model" ? "Based on this model's closest jobs" : "Common practice, not measured";
@@ -459,10 +517,10 @@
           <ul class="routes n${r.routes.length}">${r.routes.map((x) => `<li><b>${esc(x.title)}</b><p>${esc(x.detail)}</p><span class="rsrc">${basis(x)}</span></li>`).join("")}</ul>
           <div class="grid2 howto-2"><div><h4>Show it with</h4><ul class="plainlist">${r.proof.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>
           <div><h4>Where to look</h4><ul class="plainlist">${r.where.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div></div>
-          <p class="small"><a href="profile.html#role=${esc(r.slug)}">Build your profile for this role</a></p></div>`;
+          <p class="next"><a class="btn" href="${routeHref(r.slug, me && me.isco)}">Plan your route into this role</a></p></div>`;
       const gh = r.group && r.group !== lastGroup ? `<h2 class="gsep">${esc(r.group)}</h2>` : ""; lastGroup = r.group;
       return `${gh}<section class="role" id="${esc(r.slug)}">
-        <h3 class="rname">${esc(r.name)}${r.signal === "early" ? ` <span class="tag-early" title="Real postings, no counts yet">Early signal</span>` : ""}</h3>
+        <h3 class="rname">${esc(r.name)}${badge(r)}${r.signal === "early" ? ` <span class="tag-early" title="Real postings, no counts yet">Early signal</span>` : ""}</h3>
         <p class="small muted">Also called: ${esc(r.also)}</p>
         <p class="rwhat">${esc(r.what)}</p>
         <dl class="rstrip">
@@ -525,6 +583,6 @@
     $("#metr-chart").innerHTML = s + `<p class="small muted">Dashed line: fitted trend, one doubling every ${tr.doubling_months.toFixed(1)} months (bootstrap 10th–90th percentile ${tr.doubling_months_p10.toFixed(1)}–${tr.doubling_months_p90.toFixed(1)}). Log scale.</p>`;
   }
 
-  const run = { index: home, jobs, growing, roles, profile, agi, countries, method, validation }[page] || fillCommon;
+  const run = { index: home, jobs, roles, profile, agi, countries, method, validation }[page] || fillCommon;
   run().catch((err) => { console.error(err); const m = $("main"); m && m.insertAdjacentHTML("afterbegin", `<p class="note">The data did not load (${esc(err.message)}). Refresh the page; if it keeps failing, the data files may be missing.</p>`); });
 })();

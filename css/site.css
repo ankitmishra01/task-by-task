@@ -558,3 +558,34 @@ details.more[open] > summary { margin-bottom: 10px; }
 @media (max-width: 640px) { .rcards { grid-template-columns: 1fr; } }
 .rc-fig .tag-early { white-space: nowrap; }
 .v-close { font-size: 15px; line-height: 1.45; margin: 8px 0 6px; padding: 8px 12px; border-left: 3px solid var(--human); background: var(--human-soft); border-radius: 0 var(--radius-s) var(--radius-s) 0; max-width: 70ch; }
+
+/* route card: self-check of the role's work + the way in from your field */
+.pf-check { list-style: none; padding: 0; margin: 6px 0 4px; display: grid; gap: 6px; }
+.pf-check label { display: flex; gap: 10px; align-items: flex-start; padding: 8px 12px; border: 1px solid var(--rule); border-radius: var(--radius-s); background: var(--panel); cursor: pointer; line-height: 1.4; }
+.pf-check input { margin-top: 3px; width: 17px; height: 17px; accent-color: var(--hands); flex: none; }
+.pf-check input:checked + * , .pf-check label:has(input:checked) { color: var(--ink-3); }
+.pf-check label:has(input:checked) { background: var(--hands-soft); border-color: #bfe3d4; }
+.pf-field { margin: 18px 0 8px; padding: 12px 16px; border-left: 4px solid var(--hands); background: var(--hands-soft); border-radius: 0 var(--radius-m) var(--radius-m) 0; }
+.pf-field h4 { margin-top: 2px; }
+.pf-field p { margin: 4px 0 8px; max-width: 72ch; }
+.pf-field li { font-size: 15px; }
+
+/* route planner: steps with time ranges */
+.route .nt { display: block; margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--ink); }
+.route .node b a { color: inherit; }
+.pf-total { margin: 10px 0 2px; max-width: 78ch; }
+@media (min-width: 961px) { .route:has(.node:nth-child(4)) .node + .node { margin-left: 26px; } .route:has(.node:nth-child(4)) .node + .node::before { left: -26px; width: 26px; } }
+
+/* AI fluency scale on the route card */
+.pf-flu { margin: 18px 0 6px; }
+.flu-scale { list-style: none; padding: 0; margin: 8px 0 10px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.flu-scale button { position: relative; width: 100%; height: 100%; text-align: left; padding: 10px 12px 28px; border: 1px solid var(--rule); border-radius: var(--radius-s); background: var(--ground); font: inherit; color: var(--ink); cursor: pointer; }
+.flu-scale button:focus-visible { outline: 2px solid var(--ai); outline-offset: 2px; }
+.flu-scale button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.flu-scale button.need { background: var(--ai-soft); border-top: 4px solid var(--ai); }
+.flu-scale .fl-n { display: block; font-size: 12.5px; color: var(--ink-3); }
+.flu-scale b { display: block; font: 650 16px/1.25 var(--display); margin: 2px 0 4px; }
+.flu-scale .fl-w { display: block; font-size: 13px; color: var(--ink-2); line-height: 1.35; }
+.flu-scale .fl-tag { position: absolute; bottom: 7px; right: 10px; font-size: 12px; font-weight: 600; color: var(--ai); }
+.flu-scale .fl-tag.you { left: 12px; right: auto; color: var(--ink); }
+@media (max-width: 760px) { .flu-scale { grid-template-columns: 1fr 1fr; } }

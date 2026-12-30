@@ -336,36 +336,66 @@
     let typed = job === state.job ? (state.typed || "") : "";
     if (job) $("#sq").value = typed || byCode[job].title;
     const lc1 = (t) => t.charAt(0).toLowerCase() + t.slice(1);
-    const band = (r, isco) => { const k = r.rank_by_isco[isco], pub = r.from_titles.find((f) => f.isco === isco); return { k, pub, b: pub ? "A published route" : k <= 25 ? "Close" : k <= 80 ? "Within reach" : "A long way" }; };
+    const band = (r, isco) => TBTRoute.band(r, isco);
+    const OCC = occ.occupations.filter((o) => !o.isco.startsWith("0"));
+    const mo = (m) => m[1] < 12 ? `${m[0]} to ${m[1]} months` : m[0] < 12 ? `${m[0]} months to ${fmtY(m[1])}` : `${fmtY(m[0]).replace(/ years?$/, "")} to ${fmtY(m[1])}`;
+    const fmtY = (m) => { const y = Math.round(m / 6) / 2; return `${y} year${y === 1 ? "" : "s"}`; };
+    let myF = +(localStorage.getItem("tbt.fluency") || 1);
+    const FL = TBTRoute.FLUENCY;
+    const fluBox = (f, r) => { const need = f.need;
+      return `<div class="pf-flu"><h4>AI fluency: where you are, and what this role needs</h4>
+        <p class="small muted">Pick the level that describes you today. Most people start near the bottom: Section's June 2026 survey put 94% of US knowledge workers in its two lowest levels.</p>
+        <ol class="flu-scale">${[1, 2, 3, 4].map((l) => `<li><button type="button" data-l="${l}" aria-pressed="${l === myF}" class="${l === need ? "need" : ""}"><span class="fl-n">Level ${l}</span><b>${FL[l].name}</b><span class="fl-w">${FL[l].what}</span>${l === myF ? '<span class="fl-tag you">You</span>' : ""}${l === need ? '<span class="fl-tag">This role</span>' : ""}</button></li>`).join("")}</ol>
+        <p>${f.from >= need ? `You are at or above the level this role needs (level ${need}, ${FL[need].name}). Your gap is the work itself, not the tools.` : `This role needs level ${need}, ${FL[need].name}, because it ${esc(r.fluency.why)}. From level ${f.from} that is about ${mo(f.months)} of deliberate practice, alongside the steps above: start with at least 5 hours of structured training (BCG found regular use rises sharply after that), then use AI on your real work every day and build one thing other people use.`}</p>
+        <p class="small muted">Levels are Zapier's AI fluency hiring rubric (its level 1 is called "Unacceptable"; Zapier hires at Capable or above). The level each role needs is our judgement from what the work involves, since no posting states one, and the months are planning ranges. Sources: <a href="https://zapier.com/blog/raising-ai-fluency-bar-in-hiring">Zapier</a> (Mar 2026), <a href="https://www.sectionai.com/ai/the-ai-proficiency-report">Section AI Proficiency Report</a> (Jun 2026), <a href="https://www.bcg.com/publications/2025/ai-at-work-momentum-builds-but-gaps-remain">BCG AI at Work</a> (Jun 2025).</p></div>`; };
     const draw = () => {
       const r = R.roles.find((x) => x.slug === sel.value), o = job && byCode[job];
       if (r) setState("role", r.slug);
       if (o) { setState("job", o.isco); setState("typed", typed && typed.toLowerCase() !== o.title.toLowerCase() ? typed : null); }
       history.replaceState(null, "", "#" + [r && "role=" + r.slug, o && "job=" + o.isco].filter(Boolean).join("&"));
       if (!r) { $("#pf-out").innerHTML = `<p class="small muted">Choose a role above, or <a href="roles.html">compare all ${R.roles.length} on the new jobs page</a>${o ? `, where each one shows how close ${esc(o.title.toLowerCase())} are` : ""}.</p>`; return; }
-      let map = "", close = `<p class="small muted">Add your current job above to see how close it is to this role.</p>`;
-      let head = `[Your current title] | ${r.name}`;
+      const done = new Set(JSON.parse(localStorage.getItem("tbt.done." + r.slug) || "[]"));
+      const fr = o && (r.field_routes || []).find((f) => f.isco_prefixes.some((pre) => o.isco.startsWith(pre)));
+      let map = "", close = `<p class="small muted">Add your current job above to see how close it is to this role.</p>`, B = null;
+      // a step you can take where you are: the first route that is not "From <another job>"
+      const practice = r.routes.find((x) => !/^From /.test(x.title));
       if (o) {
-        const B = band(r, o.isco), step = r.skill_level - SKILL[o.isco[0]];
-        const why = B.pub ? `People have moved from this job into the role (${esc(r.from_source || "published hiring data")}).` : `By the tasks involved, your job ranks ${B.k} of ${N} occupations for this role.`;
-        close = `<p class="pf-band pf-${B.b === "A long way" ? "long" : B.b === "A published route" ? "pub" : B.b.split(" ")[0].toLowerCase()}"><b>${B.b}</b> ${why}${step >= 2 ? ` It is also a big step up in skill level (${SKILL[o.isco[0]]} to ${r.skill_level} on the ILO scale).` : ""}</p>`;
-        head = `${typed || "[Your current title]"} moving into ${r.name} | [your proof result]`;
-        let bridge = null;
-        if (!B.pub && (B.b === "A long way" || step >= 2)) {
-          bridge = o.moves.filter((m) => byCode[m.isco] && r.rank_by_isco[m.isco] < B.k).sort((a, b) => r.rank_by_isco[a.isco] - r.rank_by_isco[b.isco])[0]
-            || r.feeders.map((f) => byCode[f.isco]).find((f) => f && f.isco !== o.isco && f.isco.slice(0, 1) === o.isco.slice(0, 1) && r.rank_by_isco[f.isco] < B.k);
-        }
-        const bo = bridge && byCode[bridge.isco];
+        B = band(r, o.isco); const step = r.skill_level - SKILL[o.isco[0]];
+        const why = B.pub ? `People have moved from this job into the role (${esc(r.from_source || "published hiring data")}).` : `By the wording of its tasks, your job ranks ${B.k} of ${N} occupations for this role.`;
+        close = `<p class="pf-band pf-${B.b === "A long way" ? "long" : B.b === "A published route" ? "pub" : B.b.split(" ")[0].toLowerCase()}"><b>${B.b}</b> ${why}${step >= 2 ? ` It is also a big step up in skill level (${SKILL[o.isco[0]]} to ${r.skill_level} on the ILO scale).` : ""}${!B.pub && B.b === "A long way" && fr ? ` Task wording misses one common way in, though: ${esc(lc1(fr.title))}, below.` : ""}</p>`;
+        const P = TBTRoute.planRoute(o, r, OCC, byCode, myF);
+        const LBL = { climb: "Step up a skill level", bridge: "Bridge job", inside: "First step, inside your current job", lead: "Lead before you apply", target: "Move into the role" };
+        const node = (st) => {
+          const name = st.isco ? `<a href="index.html#job=${st.isco}">${esc(st.title)}</a>` : esc(st.title);
+          const note = st.kind === "climb" ? `Skill level ${st.from} to ${st.to}. Of the jobs at level ${st.to} whose tasks sit closest to this role, the one most like your work now (ranks ${st.rank} of ${N}).`
+            : st.kind === "bridge" ? `Ranks ${st.rank} of ${N} for this role, against ${B.k} for your job today. Same occupational group or a close move, no jump into management.`
+            : st.kind === "inside" || st.kind === "lead" ? esc(st.detail || "")
+            : `From here the move is: ${st.band.toLowerCase()}.`;
+          return `<li class="node ${st.kind === "target" ? "goal" : "bridge"}"><span class="nl">${LBL[st.kind]}</span><b>${name}</b><span class="nm">${note}</span><span class="nt">About ${mo(st.months)}</span></li>`;
+        };
         map = `<ol class="route" aria-label="Route from your job to the role">
-          <li class="node now v-${verdict(o).k}"><span class="nl">Today</span><b>${esc(typed || o.title)}</b><span class="nm">${vtag(o)} AI ${pct(o.exposure.central["2030"])} by 2030</span></li>
-          ${bo ? `<li class="node bridge"><span class="nl">Bridge step</span><b><a href="index.html#${bo.isco}">${esc(bo.title)}</a></b><span class="nm">Ranks ${r.rank_by_isco[bo.isco]} of ${N} for this role, against ${B.k} for your job today</span></li>` : ""}
-          <li class="node goal"><span class="nl">Target</span><b>${esc(r.name)}</b><span class="nm">${B.b}${r.signal === "early" ? " · early signal" : ""}</span></li></ol>
-          ${bo ? `<p class="small muted">The bridge is the job closest to your own whose tasks sit nearer this role, from this model's task matches. It is one option, not the only route.</p>` : B.b === "A long way" ? `<p class="small muted">No nearby job sits much closer to this role. Consider a closer role first: <a href="index.html#${o.isco}">your job's page</a> lists them.</p>` : ""}`;
+          <li class="node now v-${verdict(o).k}"><span class="nl">Today</span><b>${esc(typed || o.title)}</b><span class="nm">${vtag(o)} AI ${pct(o.exposure.central["2030"])} by 2030 · skill level ${TBTRoute.SKILL[o.isco[0]]}</span></li>
+          ${P.steps.map(node).join("")}</ol>
+          ${fluBox(P.fluency, r)}
+          <p class="pf-total"><b>Realistic time: about ${mo(P.total)}.</b> ${P.total[1] > P.jobs[1] ? "Building AI fluency is the slowest part here, so it sets the pace. " : ""}${P.steps.length > 1 ? "The steps run one after another: each is a job or project you hold long enough to show results." : "One move, if you build the proof below."} ${P.steps.some((x) => x.kind === "climb") ? `The role sits at skill level ${r.skill_level} and nobody is hired more than one level up at once, so the route goes through ${P.steps.filter((x) => x.kind === "climb").length === 1 ? "a job" : "jobs"} one level higher first.` : ""}</p>
+          <p class="small muted">Times are planning ranges, not measurements: a level up 1 to 3 years, a bridge job 1 to 2 years, a first step inside your job 3 to 6 months, and the final move 3 to 24 months depending on how close you are by then. Skill levels follow the ILO's ISCO-08, which counts experience as well as formal education. <a href="method.html#routes">How routes are planned</a></p>`;
       }
+      // the route to name in the plan: published for this job > field route > model route if close > practice
+      const modelRoute = r.routes.find((x) => x.basis === "model" && /^From /.test(x.title));
+      const take = B && B.pub ? { t: `the route people have taken from your job (${r.from_source || "published hiring data"})` }
+        : { t: `this route: “${(fr ? fr.title : B && B.b !== "A long way" && modelRoute ? modelRoute.title : practice ? practice.title : r.routes[0].title)}”` };
+      const gap = r.tasks.find((t, i) => !done.has(i));
+      const field = fr ? ` for ${fr.audience}` : "";
+      const head = `${typed || "[Your current title]"} · ${r.name}${field} | [your measured result]`;
       const words = [...new Set([r.name, ...(r.also || "").split(",").map((x) => x.trim()).filter(Boolean)])];
+      const where = [...(fr ? fr.where : []), ...r.where];
       $("#pf-out").innerHTML = `<div class="pf-card">
         <h2 class="pf-title">${esc(r.name)}${r.signal === "early" ? ' <span class="tag-early">Early signal</span>' : ""}</h2>
         ${close}${map}
+        ${fr ? `<div class="pf-field"><h4>The way in from ${esc(fr.field)}</h4><p>${esc(fr.detail)}</p><ul class="plainlist">${fr.evidence.map((e) => `<li>${esc(e.text)} (<a href="${esc(e.url)}">${esc(e.source)}</a>)</li>`).join("")}</ul></div>` : ""}
+        <h4>The work: which of these have you already done?</h4>
+        <ul class="pf-check">${r.tasks.map((t, i) => `<li><label><input type="checkbox" data-i="${i}"${done.has(i) ? " checked" : ""}> ${esc(t)}</label></li>`).join("")}</ul>
+        <p class="small muted">Tick what you have done in any job, paid or not. Your plan below starts from the first one you have not. Saved in this browser only.</p>
         <div class="grid2">
           <div>
             <h4>Headline to aim for</h4><p class="pf-head">${esc(head)}</p>
@@ -374,17 +404,23 @@
           </div>
           <div>
             <h4>Build this first</h4><p>${esc(r.proof[0])}</p>${r.proof[1] ? `<p class="small muted">Then: ${esc(r.proof[1])}</p>` : ""}
-            <h4>Where to look</h4><ul class="plainlist">${r.where.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+            <h4>Where to look</h4><ul class="plainlist">${where.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
           </div>
         </div>
         <h4>Your first 90 days</h4>
         <ol class="pf-plan">
-          <li><b>Weeks 1 to 4: close the gap.</b> Check yourself against the skills above and pick the one you are weakest in. Learn it by doing a small piece of real work with it, not by collecting certificates.</li>
-          <li><b>Weeks 5 to 8: build the proof.</b> ${esc(r.proof[0])}. Measure one result before and after.</li>
-          <li><b>Weeks 9 to 12: publish and go in.</b> Put the proof where people can see it, rewrite your headline and CV with the titles above, and take the first route: ${esc(lc1(r.routes[0].title))}.</li>
+          <li><b>Weeks 1 to 4: do the work you have not done yet.</b> ${gap ? `Start with: ${esc(lc1(gap))}. Do it once on a small, real piece of work${o ? " in your current job" : ""}, not on a course.` : "You have done all the listed work already. Pick the one you did least recently and do it again, this time with a measured result."}</li>
+          <li><b>Weeks 5 to 8: build the proof.</b> ${esc(r.proof[0])}${fr ? `, aimed at ${esc(fr.audience)}` : ""}. Measure one result before and after.</li>
+          <li><b>Weeks 9 to 12: publish and go in.</b> Put the proof where people can see it, rewrite your headline with the titles above, and go in by ${esc(take.t)}.</li>
         </ol>
         <p class="small"><a href="roles.html#${esc(r.slug)}">Evidence, pay and every route into this role</a></p>
       </div>`;
+      $$(".flu-scale button").forEach((b) => b.addEventListener("click", () => { myF = +b.dataset.l; try { localStorage.setItem("tbt.fluency", String(myF)); } catch (e) { /* private mode */ } draw(); }));
+      $$(".pf-check input").forEach((cb) => cb.addEventListener("change", () => {
+        const d = $$(".pf-check input").filter((x) => x.checked).map((x) => +x.dataset.i);
+        try { localStorage.setItem("tbt.done." + r.slug, JSON.stringify(d)); } catch (e) { /* private mode */ }
+        draw();
+      }));
     };
     sel.addEventListener("change", draw);
     jobSearch($("#sq"), $("#ssuggest"), titles, byCode, (c) => { job = c; typed = $("#sq").value.trim(); draw(); });
@@ -564,7 +600,7 @@
           <div><dt>People come from</dt><dd>${from}</dd></div>
         </dl>
         <div class="grid2"><div><h4>What the work involves</h4><ul class="plainlist">${r.tasks.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
-          <h4>Skills asked for</h4><ul class="plainlist">${r.skills.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>
+          <h4>Skills asked for</h4><ul class="plainlist">${r.skills.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>${r.fluency ? `<h4>AI fluency needed</h4><p class="small">Level ${r.fluency.level} of 4, ${esc(TBTRoute.FLUENCY[r.fluency.level].name)}: it ${esc(r.fluency.why)}. <a href="method.html#routes">Our judgement on Zapier's scale</a>.</p>` : ""}</div>
         <div><h4>Evidence of demand</h4><div class="facts one">${ev}</div></div></div>
         ${how}${feed}
         ${r.note ? `<p class="small rnote">${esc(r.note)}</p>` : ""}

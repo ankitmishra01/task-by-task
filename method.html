@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=3dbd84a4">
+<link rel="stylesheet" href="css/site.css?v=b8aac953">
 </head>
 <body data-page="method">
 <a class="skip" href="#main">Skip to content</a>
@@ -77,6 +77,16 @@ job share       = average over the job's tasks</pre>
 </ul>
 <h2>7. Where to go next</h2>
 <p>For each job we suggest three others that share the most task language and where AI could do at least 10 points less of the work by 2030. We skip roles employers expect to shrink and favour roles they expect to grow. The path is <b>Direct</b> when the tasks overlap strongly at the same or a lower skill level, <b>Winding</b> when it takes one step up or more new skills, and <b>Unpaved</b> otherwise. Pay is not compared, because no global pay data exists at this level of detail.</p>
+<h2 id="routes">8. Planning a route from your job to a new role</h2>
+<p>The route page lays out steps that someone could actually take, with time ranges. It follows four rules.</p>
+<ul>
+<li><b>One skill level at a time.</b> Every job carries an ILO skill level from 1 (elementary work) to 4 (professionals and managers). The ILO measures it by the work, by formal education and by on-the-job experience, so a level can be reached either way. Nobody is hired more than one level above where they are, so a route from a level 1 job to a level 4 role passes through a level 2 and a level 3 job first. Each of those is, among the 15 jobs at that level whose tasks sit closest to the role, the one whose tasks most overlap with your work now. Steps never go into management unless you manage already, and never through a job whose title is at risk at the AGI limit.</li>
+<li><b>A bridge when you are a long way off.</b> If your job is still far from the role at the right level, the route adds a job in your own occupational group (or a close move) that ranks at least 40 places closer. If there is none, the first step is one you can take inside your current job, from the role's own routes or a route specific to your field.</li>
+<li><b>Lead first for senior roles.</b> A head of AI or an investor's AI operating partner is hired from people who have already led AI work, so for anyone who does not manage yet the route adds 2 to 4 years leading an AI programme with a team and a budget.</li>
+<li><b>AI fluency alongside.</b> Each role also needs a level of AI fluency, on the four levels of <a href="https://zapier.com/blog/raising-ai-fluency-bar-in-hiring">Zapier's AI fluency hiring rubric</a> (Starting out, Capable, Adoptive, Transformative; Zapier calls the first "Unacceptable" and hires at Capable or above). The level each role needs is our judgement from the work, because no posting states one. You pick your own level; most people start low (<a href="https://www.sectionai.com/ai/the-ai-proficiency-report">Section's June 2026 survey</a> put 94% of US knowledge workers in its two lowest levels). Fluency is built alongside the job steps and only lengthens the route when it takes longer than they do.</li>
+<li><b>Time ranges are planning assumptions, not measurements.</b> A level up: 1 to 3 years. A bridge job: 1 to 2 years. A first step inside your job: 3 to 6 months. Leading before a senior role: 2 to 4 years. The final move: 3 to 6 months if you are close or on a published route, 6 to 12 if within reach, 1 to 2 years if still a long way. AI fluency: 1 to 3 months to reach Capable, 3 to 6 more for Adoptive and 6 to 12 more for Transformative. <a href="https://www.bcg.com/publications/2025/ai-at-work-momentum-builds-but-gaps-remain">BCG</a> found regular AI use rises sharply after at least 5 hours of training, and <a href="https://anthropic.com/research/economic-index-march-2026-report">Anthropic</a> finds people get better with months of use, but no source gives time per level.</li>
+</ul>
+<p>The same planner runs on every pair of the 427 jobs and every new role in an automated check, which fails if any route skips a skill level, steps into management, passes through a fading job, repeats a job or ends below the level the role needs.</p>
 <h2>Limits</h2>
 <ul>
 <li>ILO task scores and O*NET task data come from expert and worker judgement, and every task in a job counts equally because time shares are not published globally.</li>
@@ -88,6 +98,6 @@ job share       = average over the job's tasks</pre>
 
 <footer class="site">Data as of <span data-meta="as_of"></span>. Sources: ILO, Anthropic Economic Index, METR, O*NET, ILOSTAT, WEF Future of Jobs 2027. <a href="sources.html">Full list</a>. This is an outlook built from public data, not a prediction about any one person's job.</footer>
 </main>
-<script src="js/app.js?v=690372ba" defer></script>
+<script src="js/route.js?v=a5761531" defer></script><script src="js/app.js?v=300c49a2" defer></script>
 </body>
 </html>

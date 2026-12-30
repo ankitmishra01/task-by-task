@@ -90,6 +90,7 @@
     "AI platform vendors' solutions teams",
     "Consultancies building agent practices"
    ],
+   "skill_level": 4,
    "feeders": [
     {
      "isco": "2512",
@@ -227,6 +228,7 @@
     "Data and AI platform companies",
     "Consultancies with engineering arms"
    ],
+   "skill_level": 4,
    "feeders": [
     {
      "isco": "2512",
@@ -365,6 +367,7 @@
     "Tech companies of every size",
     "AI teams inside banks, insurers and retailers"
    ],
+   "skill_level": 4,
    "feeders": [
     {
      "isco": "2512",
@@ -505,6 +508,7 @@
     "In-house strategy or transformation teams outside tech",
     "Fractional and interim marketplaces"
    ],
+   "skill_level": 4,
    "feeders": [
     {
      "isco": "1213",
@@ -620,6 +624,7 @@
     "Regulators and government",
     "Large firms' risk and compliance teams"
    ],
+   "skill_level": 4,
    "feeders": [
     {
      "isco": "2411",
@@ -758,6 +763,7 @@
     "AI data and evaluation platforms",
     "AI labs' evaluation teams"
    ],
+   "skill_level": 3,
    "feeders": [
     {
      "isco": "2641",
@@ -867,6 +873,7 @@
     "Universities and business schools",
     "AI vendors' customer-education teams"
    ],
+   "skill_level": 4,
    "feeders": [
     {
      "isco": "2424",
@@ -980,6 +987,7 @@
     "Hyperscalers and colocation operators",
     "Electrical and facilities contractors"
    ],
+   "skill_level": 3,
    "feeders": [
     {
      "isco": "7421",
@@ -1117,6 +1125,7 @@
     "Built In and Wellfound",
     "AI-native startups' own careers pages"
    ],
+   "skill_level": 4,
    "feeders": [
     {
      "isco": "1219",
@@ -1275,6 +1284,7 @@
     "Clay community and Slack groups",
     "Upwork for freelance work"
    ],
+   "skill_level": 4,
    "feeders": [
     {
      "isco": "2431",
@@ -1403,6 +1413,7 @@
     "VC portfolio job boards",
     "Greenhouse and Ashby boards"
    ],
+   "skill_level": 4,
    "feeders": [
     {
      "isco": "2512",
@@ -1540,6 +1551,7 @@
     "Built In and Wellfound",
     "VC job boards and accelerator networks"
    ],
+   "skill_level": 4,
    "feeders": [
     {
      "isco": "2431",
@@ -1694,6 +1706,7 @@
     "Press releases announcing appointments",
     "Mid-market PE firms building their first AI team"
    ],
+   "skill_level": 4,
    "feeders": [
     {
      "isco": "2413",
@@ -1784,5 +1797,348 @@
     "url": "https://adsknews.autodesk.com/app/uploads/2026/06/AI-jobs-report-2026.pdf"
    }
   ]
- }
+ },
+ "by_group": [
+  {
+   "major": "Managers",
+   "digit": "1",
+   "n": 30,
+   "roles": [
+    {
+     "slug": "ai-consultant",
+     "name": "AI consultant and strategist",
+     "n": 17
+    },
+    {
+     "slug": "ai-ops-lead",
+     "name": "AI operations lead",
+     "n": 14
+    },
+    {
+     "slug": "venture-builder",
+     "name": "Venture builder",
+     "n": 10
+    }
+   ],
+   "with_role": 25,
+   "moves": [
+    {
+     "isco": "1431",
+     "title": "Sports, recreation and cultural centre managers",
+     "n": 14
+    },
+    {
+     "isco": "1312",
+     "title": "Aquaculture and fisheries production managers",
+     "n": 11
+    },
+    {
+     "isco": "1120",
+     "title": "Managing directors and chief executives",
+     "n": 4
+    }
+   ]
+  },
+  {
+   "major": "Professionals",
+   "digit": "2",
+   "n": 92,
+   "roles": [
+    {
+     "slug": "ai-engineer",
+     "name": "AI engineer",
+     "n": 16
+    },
+    {
+     "slug": "ai-product-manager",
+     "name": "AI product manager and builder",
+     "n": 16
+    },
+    {
+     "slug": "fde",
+     "name": "Forward-deployed engineer",
+     "n": 16
+    }
+   ],
+   "with_role": 56,
+   "moves": [
+    {
+     "isco": "2221",
+     "title": "Nursing professionals",
+     "n": 10
+    },
+    {
+     "isco": "2211",
+     "title": "Generalist medical practitioners",
+     "n": 8
+    },
+    {
+     "isco": "3112",
+     "title": "Civil engineering technicians",
+     "n": 7
+    }
+   ]
+  },
+  {
+   "major": "Technicians and associate professionals",
+   "digit": "3",
+   "n": 82,
+   "roles": [
+    {
+     "slug": "annotator",
+     "name": "AI trainer, data annotator and evaluator",
+     "n": 8
+    },
+    {
+     "slug": "orchestrator",
+     "name": "AI agent orchestrator",
+     "n": 8
+    },
+    {
+     "slug": "ai-engineer",
+     "name": "AI engineer",
+     "n": 8
+    }
+   ],
+   "with_role": 38,
+   "moves": [
+    {
+     "isco": "3113",
+     "title": "Electrical engineering technicians",
+     "n": 7
+    },
+    {
+     "isco": "5322",
+     "title": "Home-based personal care workers",
+     "n": 7
+    },
+    {
+     "isco": "5321",
+     "title": "Health care assistants",
+     "n": 7
+    }
+   ]
+  },
+  {
+   "major": "Clerical support workers",
+   "digit": "4",
+   "n": 29,
+   "roles": [
+    {
+     "slug": "annotator",
+     "name": "AI trainer, data annotator and evaluator",
+     "n": 7
+    },
+    {
+     "slug": "fde",
+     "name": "Forward-deployed engineer",
+     "n": 1
+    },
+    {
+     "slug": "ai-engineer",
+     "name": "AI engineer",
+     "n": 1
+    }
+   ],
+   "with_role": 7,
+   "moves": [
+    {
+     "isco": "4223",
+     "title": "Telephone switchboard operators",
+     "n": 4
+    },
+    {
+     "isco": "3213",
+     "title": "Pharmaceutical technicians and assistants",
+     "n": 4
+    },
+    {
+     "isco": "4226",
+     "title": "Receptionists (general)",
+     "n": 3
+    }
+   ]
+  },
+  {
+   "major": "Service and sales workers",
+   "digit": "5",
+   "n": 39,
+   "roles": [
+    {
+     "slug": "ai-product-manager",
+     "name": "AI product manager and builder",
+     "n": 2
+    },
+    {
+     "slug": "gtm-engineer",
+     "name": "GTM engineer (AI growth and revenue)",
+     "n": 2
+    },
+    {
+     "slug": "fde",
+     "name": "Forward-deployed engineer",
+     "n": 1
+    }
+   ],
+   "with_role": 6,
+   "moves": [
+    {
+     "isco": "9412",
+     "title": "Kitchen helpers",
+     "n": 5
+    },
+    {
+     "isco": "7511",
+     "title": "Butchers, fishmongers and related food preparers",
+     "n": 5
+    },
+    {
+     "isco": "9334",
+     "title": "Shelf fillers",
+     "n": 5
+    }
+   ]
+  },
+  {
+   "major": "Skilled agricultural, forestry and fishery workers",
+   "digit": "6",
+   "n": 18,
+   "roles": [
+    {
+     "slug": "gtm-engineer",
+     "name": "GTM engineer (AI growth and revenue)",
+     "n": 1
+    }
+   ],
+   "with_role": 1,
+   "moves": [
+    {
+     "isco": "6114",
+     "title": "Mixed crop growers",
+     "n": 6
+    },
+    {
+     "isco": "6330",
+     "title": "Subsistence mixed crop and livestock farmers",
+     "n": 4
+    },
+    {
+     "isco": "9213",
+     "title": "Mixed crop and livestock farm labourers",
+     "n": 4
+    }
+   ]
+  },
+  {
+   "major": "Craft and related trades workers",
+   "digit": "7",
+   "n": 65,
+   "roles": [
+    {
+     "slug": "datacenter",
+     "name": "Data centre technician",
+     "n": 11
+    },
+    {
+     "slug": "gtm-engineer",
+     "name": "GTM engineer (AI growth and revenue)",
+     "n": 3
+    },
+    {
+     "slug": "annotator",
+     "name": "AI trainer, data annotator and evaluator",
+     "n": 1
+    }
+   ],
+   "with_role": 13,
+   "moves": [
+    {
+     "isco": "7212",
+     "title": "Welders and flamecutters",
+     "n": 8
+    },
+    {
+     "isco": "7533",
+     "title": "Sewing, embroidery and related workers",
+     "n": 6
+    },
+    {
+     "isco": "7115",
+     "title": "Carpenters and joiners",
+     "n": 5
+    }
+   ]
+  },
+  {
+   "major": "Plant and machine operators, and assemblers",
+   "digit": "8",
+   "n": 39,
+   "roles": [
+    {
+     "slug": "datacenter",
+     "name": "Data centre technician",
+     "n": 1
+    }
+   ],
+   "with_role": 1,
+   "moves": [
+    {
+     "isco": "9332",
+     "title": "Drivers of animal-drawn vehicles and machinery",
+     "n": 6
+    },
+    {
+     "isco": "8159",
+     "title": "Textile, fur and leather products machine operators not elsewhere classified",
+     "n": 5
+    },
+    {
+     "isco": "8341",
+     "title": "Mobile farm and forestry plant operators",
+     "n": 4
+    }
+   ]
+  },
+  {
+   "major": "Elementary occupations",
+   "digit": "9",
+   "n": 33,
+   "roles": [
+    {
+     "slug": "annotator",
+     "name": "AI trainer, data annotator and evaluator",
+     "n": 1
+    },
+    {
+     "slug": "venture-builder",
+     "name": "Venture builder",
+     "n": 1
+    },
+    {
+     "slug": "datacenter",
+     "name": "Data centre technician",
+     "n": 1
+    }
+   ],
+   "with_role": 3,
+   "moves": [
+    {
+     "isco": "9329",
+     "title": "Manufacturing labourers not elsewhere classified",
+     "n": 3
+    },
+    {
+     "isco": "9112",
+     "title": "Cleaners and helpers in offices, hotels and other establishments",
+     "n": 2
+    },
+    {
+     "isco": "9123",
+     "title": "Window cleaners",
+     "n": 2
+    }
+   ]
+  }
+ ],
+ "scope_rank": 25
 }

@@ -310,3 +310,17 @@ footer.site { margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--r
 .howto .plainlist li { font-size: 15.5px; margin-bottom: .35rem; }
 .routes.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 960px) { .howto { padding: 4px 16px 14px; } .routes, .routes.n3 { grid-template-columns: 1fr; } }
+
+/* ---------- growing: scope from your job ---------- */
+.scope-h { margin-top: 8px; }
+.scope-out:empty { display: none; }
+.scope-card { margin-top: 16px; background: var(--panel); border: 1px solid var(--rule); border-top: 4px solid var(--ai); border-radius: 0 0 var(--radius-m) var(--radius-m); padding: 6px 24px 20px; max-width: 1000px; }
+.scope-card h3 { font-size: 24px; margin: 14px 0 4px; }
+.scope-card h4 { font: 650 16px/1.3 var(--display); margin: 14px 0 8px; }
+.scope-roles { list-style: none; padding: 0; margin: 0; }
+.scope-roles li { padding: 10px 0; border-top: 1px solid var(--rule); }
+.scope-roles li p { margin: 4px 0; font-size: 15px; color: var(--ink-2); }
+.fam-bar { display: inline-block; width: 90px; height: 8px; background: var(--ground); border-radius: 4px; overflow: hidden; vertical-align: middle; margin-right: 8px; }
+.fam-bar i { display: block; height: 100%; background: var(--ai); border-radius: 4px; }
+@media (max-width: 960px) { .scope-card { padding: 4px 16px 16px; } .fam-bar { width: 56px; } }
+.tablewrap.tall { max-height: none; }

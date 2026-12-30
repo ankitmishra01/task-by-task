@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=049c3e39">
+<link rel="stylesheet" href="css/site.css?v=2b51cee6">
 </head>
 <body data-page="growing">
 <a class="skip" href="#main">Skip to content</a>
@@ -41,7 +41,21 @@
 
 <div class="wrap">
 <h1>Where work is growing</h1>
-<p class="lede">New work comes from three places: jobs employers expect to grow, new tasks inside existing jobs, and hybrid roles that pair a field with AI. Every item here is from a named source.</p>
+<p class="lede">New work comes from three places: new AI roles, jobs employers expect to grow, and new tasks inside existing jobs. Start from your own job to see which of them are within reach.</p>
+
+<h2 class="scope-h">What to scope from your job</h2>
+<div class="ask" role="search">
+  <label for="sq">Today I work as <input id="sq" type="search" autocomplete="off" placeholder="an economist" aria-controls="ssuggest" aria-autocomplete="list"></label>
+  <ul id="ssuggest" class="suggest" role="listbox" aria-label="Matching jobs"></ul>
+  <div class="picks" id="scope-picks"><span>Try:</span></div>
+</div>
+<section id="scope-out" class="scope-out" aria-live="polite"></section>
+<p class="small muted">New roles are matched two ways: where people have actually moved from (published hiring data), and task overlap, where your job ranks among the 25 closest of 427 occupations to the role. Neither knows about pay, location or hiring.</p>
+
+<h2>By job family</h2>
+<p class="muted small">Share of each family's occupations with at least one new AI role within reach, and the roles that come up for two or more of its jobs.</p>
+<div class="tablewrap tall"><table class="data" id="t-family"><thead><tr><th>Job family (ISCO major group)</th><th>Jobs with a new role within reach</th><th>Roles most often within reach</th></tr></thead><tbody></tbody></table></div>
+<p class="small muted">Hands-on and frontline families have few new AI roles nearby. For them the growth is in jobs employers expect to expand, below, and in the hands-on share of their own work, which AI reaches last.</p>
 <h2>Jobs employers expect to grow fastest, 2027–2032</h2>
 <p class="muted small">World Economic Forum, Future of Jobs Report 2027 (Figures 2.1 and 2.3). Matched to ISCO occupations by us; the share shows how much of that occupation's task work AI could do by 2030.</p>
 <div class="tablewrap"><table class="data" id="t-grow"><thead><tr><th>Role (WEF)</th><th>Why it is listed</th><th>Closest occupations here</th></tr></thead><tbody></tbody></table></div>
@@ -57,6 +71,6 @@
 
 <footer class="site">Data as of <span data-meta="as_of"></span>. Sources: ILO, Anthropic Economic Index, METR, O*NET, ILOSTAT, WEF Future of Jobs 2027. <a href="sources.html">Full list</a>. This is an outlook built from public data, not a prediction about any one person's job.</footer>
 </main>
-<script src="js/app.js?v=dda0e6f6" defer></script>
+<script src="js/app.js?v=3e74d39b" defer></script>
 </body>
 </html>

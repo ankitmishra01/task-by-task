@@ -216,3 +216,6 @@ footer.site { margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--r
   .tasks li { grid-template-columns: minmax(0, 1fr) 96px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+.plainlist { padding-left: 1.1rem; }
+.plainlist li { margin: 0 0 .7rem; max-width: 72ch; }

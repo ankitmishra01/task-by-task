@@ -6,7 +6,7 @@
  },
  "physical_flag_vs_onet": {
   "n": 414,
-  "spearman": 0.713,
+  "spearman": 0.712,
   "what": "Rank agreement between our physical-task share (from ILO task text) and O*NET's importance of physical work activities"
  },
  "human_flag_vs_onet": {
@@ -33,7 +33,7 @@
   "growing_in_top_fifth": 6,
   "declining_mean_exposure_2030": 0.758,
   "growing_mean_exposure_2030": 0.435,
-  "all_mean_exposure_2030": 0.578,
+  "all_mean_exposure_2030": 0.577,
   "what": "Do the occupations employers expect to shrink (WEF Future of Jobs 2027) score higher on our AI exposure than those they expect to grow? Chance = 20% of each group in the top fifth."
  },
  "countries_dropped": [
@@ -86,6 +86,518 @@
    "reason": "its 2-digit groups cover only 79% of employment (2019)"
   }
  ],
+ "agi_stage": {
+  "what": "The model's limit: AI does every information task, human-led tasks stay at the human ceiling, hands-on tasks stay at today's score.",
+  "info95_year": {
+   "slower": 2034,
+   "central": 2029,
+   "faster": 2027
+  },
+  "buckets": {
+   "Stays mostly human": 179,
+   "Smaller human core": 179,
+   "Title at risk": 69
+  },
+  "mean_human_left": 0.411,
+  "mean_human_left_robots": 0.1,
+  "stays": [
+   {
+    "isco": "7112",
+    "title": "Bricklayers and related workers",
+    "human_left_agi": 0.911,
+    "human_left_robots": 0.0,
+    "phys_share": 1.0,
+    "human_share": 0.0
+   },
+   {
+    "isco": "9122",
+    "title": "Vehicle cleaners",
+    "human_left_agi": 0.911,
+    "human_left_robots": 0.0,
+    "phys_share": 1.0,
+    "human_share": 0.0
+   },
+   {
+    "isco": "9624",
+    "title": "Water and firewood collectors",
+    "human_left_agi": 0.911,
+    "human_left_robots": 0.0,
+    "phys_share": 1.0,
+    "human_share": 0.0
+   },
+   {
+    "isco": "6224",
+    "title": "Hunters and trappers",
+    "human_left_agi": 0.91,
+    "human_left_robots": 0.0,
+    "phys_share": 1.0,
+    "human_share": 0.0
+   },
+   {
+    "isco": "9211",
+    "title": "Crop farm labourers",
+    "human_left_agi": 0.909,
+    "human_left_robots": 0.0,
+    "phys_share": 1.0,
+    "human_share": 0.0
+   },
+   {
+    "isco": "7133",
+    "title": "Building structure cleaners",
+    "human_left_agi": 0.908,
+    "human_left_robots": 0.0,
+    "phys_share": 1.0,
+    "human_share": 0.0
+   },
+   {
+    "isco": "9611",
+    "title": "Garbage and recycling collectors",
+    "human_left_agi": 0.908,
+    "human_left_robots": 0.0,
+    "phys_share": 1.0,
+    "human_share": 0.0
+   },
+   {
+    "isco": "9312",
+    "title": "Civil engineering labourers",
+    "human_left_agi": 0.907,
+    "human_left_robots": 0.0,
+    "phys_share": 1.0,
+    "human_share": 0.0
+   },
+   {
+    "isco": "7119",
+    "title": "Building frame and related trades workers not elsewhere classified",
+    "human_left_agi": 0.906,
+    "human_left_robots": 0.0,
+    "phys_share": 1.0,
+    "human_share": 0.0
+   },
+   {
+    "isco": "9313",
+    "title": "Building construction labourers",
+    "human_left_agi": 0.906,
+    "human_left_robots": 0.0,
+    "phys_share": 1.0,
+    "human_share": 0.0
+   },
+   {
+    "isco": "9215",
+    "title": "Forestry labourers",
+    "human_left_agi": 0.906,
+    "human_left_robots": 0.0,
+    "phys_share": 1.0,
+    "human_share": 0.0
+   },
+   {
+    "isco": "9613",
+    "title": "Sweepers and related labourers",
+    "human_left_agi": 0.906,
+    "human_left_robots": 0.0,
+    "phys_share": 1.0,
+    "human_share": 0.0
+   },
+   {
+    "isco": "7122",
+    "title": "Floor layers and tile setters",
+    "human_left_agi": 0.898,
+    "human_left_robots": 0.0,
+    "phys_share": 1.0,
+    "human_share": 0.0
+   },
+   {
+    "isco": "9129",
+    "title": "Other cleaning workers",
+    "human_left_agi": 0.898,
+    "human_left_robots": 0.0,
+    "phys_share": 1.0,
+    "human_share": 0.0
+   },
+   {
+    "isco": "7114",
+    "title": "Concrete placers, concrete finishers and related workers",
+    "human_left_agi": 0.896,
+    "human_left_robots": 0.0,
+    "phys_share": 1.0,
+    "human_share": 0.0
+   },
+   {
+    "isco": "9311",
+    "title": "Mining and quarrying labourers",
+    "human_left_agi": 0.891,
+    "human_left_robots": 0.0,
+    "phys_share": 1.0,
+    "human_share": 0.0
+   },
+   {
+    "isco": "7113",
+    "title": "Stonemasons, stone cutters, splitters and carvers",
+    "human_left_agi": 0.891,
+    "human_left_robots": 0.0,
+    "phys_share": 1.0,
+    "human_share": 0.0
+   },
+   {
+    "isco": "7535",
+    "title": "Pelt dressers, tanners and fellmongers",
+    "human_left_agi": 0.89,
+    "human_left_robots": 0.0,
+    "phys_share": 1.0,
+    "human_share": 0.0
+   },
+   {
+    "isco": "9622",
+    "title": "Odd job persons",
+    "human_left_agi": 0.89,
+    "human_left_robots": 0.0,
+    "phys_share": 1.0,
+    "human_share": 0.0
+   },
+   {
+    "isco": "9216",
+    "title": "Fishery and aquaculture labourers",
+    "human_left_agi": 0.889,
+    "human_left_robots": 0.0,
+    "phys_share": 1.0,
+    "human_share": 0.0
+   },
+   {
+    "isco": "7214",
+    "title": "Structural-metal preparers and erectors",
+    "human_left_agi": 0.889,
+    "human_left_robots": 0.0,
+    "phys_share": 1.0,
+    "human_share": 0.0
+   },
+   {
+    "isco": "9123",
+    "title": "Window cleaners",
+    "human_left_agi": 0.889,
+    "human_left_robots": 0.0,
+    "phys_share": 1.0,
+    "human_share": 0.0
+   },
+   {
+    "isco": "9213",
+    "title": "Mixed crop and livestock farm labourers",
+    "human_left_agi": 0.887,
+    "human_left_robots": 0.0,
+    "phys_share": 1.0,
+    "human_share": 0.0
+   },
+   {
+    "isco": "7123",
+    "title": "Plasterers",
+    "human_left_agi": 0.886,
+    "human_left_robots": 0.0,
+    "phys_share": 1.0,
+    "human_share": 0.0
+   },
+   {
+    "isco": "9214",
+    "title": "Garden and horticultural labourers",
+    "human_left_agi": 0.884,
+    "human_left_robots": 0.0,
+    "phys_share": 1.0,
+    "human_share": 0.0
+   }
+  ],
+  "robots_proof": [
+   {
+    "isco": "3222",
+    "title": "Midwifery associate professionals",
+    "human_left_agi": 0.25,
+    "human_left_robots": 0.25,
+    "human_share": 0.5
+   },
+   {
+    "isco": "3254",
+    "title": "Dispensing opticians",
+    "human_left_agi": 0.25,
+    "human_left_robots": 0.25,
+    "human_share": 0.5
+   },
+   {
+    "isco": "1345",
+    "title": "Education managers",
+    "human_left_agi": 0.227,
+    "human_left_robots": 0.227,
+    "human_share": 0.455
+   },
+   {
+    "isco": "1120",
+    "title": "Managing directors and chief executives",
+    "human_left_agi": 0.227,
+    "human_left_robots": 0.227,
+    "human_share": 0.455
+   },
+   {
+    "isco": "1112",
+    "title": "Senior government officials",
+    "human_left_agi": 0.222,
+    "human_left_robots": 0.222,
+    "human_share": 0.444
+   },
+   {
+    "isco": "1341",
+    "title": "Child care services managers",
+    "human_left_agi": 0.222,
+    "human_left_robots": 0.222,
+    "human_share": 0.444
+   },
+   {
+    "isco": "2636",
+    "title": "Religious professionals",
+    "human_left_agi": 0.222,
+    "human_left_robots": 0.222,
+    "human_share": 0.444
+   },
+   {
+    "isco": "3334",
+    "title": "Real estate agents and property managers",
+    "human_left_agi": 0.214,
+    "human_left_robots": 0.214,
+    "human_share": 0.429
+   },
+   {
+    "isco": "1420",
+    "title": "Retail and wholesale trade managers",
+    "human_left_agi": 0.214,
+    "human_left_robots": 0.214,
+    "human_share": 0.429
+   },
+   {
+    "isco": "2267",
+    "title": "Optometrists and ophthalmic opticians",
+    "human_left_agi": 0.336,
+    "human_left_robots": 0.214,
+    "human_share": 0.429
+   },
+   {
+    "isco": "3332",
+    "title": "Conference and event planners",
+    "human_left_agi": 0.214,
+    "human_left_robots": 0.214,
+    "human_share": 0.429
+   },
+   {
+    "isco": "2266",
+    "title": "Audiologists and speech therapists",
+    "human_left_agi": 0.214,
+    "human_left_robots": 0.214,
+    "human_share": 0.429
+   },
+   {
+    "isco": "2264",
+    "title": "Physiotherapists",
+    "human_left_agi": 0.214,
+    "human_left_robots": 0.214,
+    "human_share": 0.429
+   },
+   {
+    "isco": "5221",
+    "title": "Shop keepers",
+    "human_left_agi": 0.214,
+    "human_left_robots": 0.214,
+    "human_share": 0.429
+   },
+   {
+    "isco": "5243",
+    "title": "Door to door salespersons",
+    "human_left_agi": 0.214,
+    "human_left_robots": 0.214,
+    "human_share": 0.429
+   }
+  ],
+  "at_risk": [
+   {
+    "isco": "4132",
+    "title": "Data entry clerks",
+    "human_left_agi": 0.068,
+    "human_left_robots": 0.068
+   },
+   {
+    "isco": "3114",
+    "title": "Electronics engineering technicians",
+    "human_left_agi": 0.071,
+    "human_left_robots": 0.071
+   },
+   {
+    "isco": "4312",
+    "title": "Statistical, finance and insurance clerks",
+    "human_left_agi": 0.08,
+    "human_left_robots": 0.08
+   },
+   {
+    "isco": "3513",
+    "title": "Computer network and systems technicians",
+    "human_left_agi": 0.083,
+    "human_left_robots": 0.083
+   },
+   {
+    "isco": "3313",
+    "title": "Accounting associate professionals",
+    "human_left_agi": 0.083,
+    "human_left_robots": 0.083
+   },
+   {
+    "isco": "3111",
+    "title": "Chemical and physical science technicians",
+    "human_left_agi": 0.083,
+    "human_left_robots": 0.083
+   },
+   {
+    "isco": "4311",
+    "title": "Accounting and bookkeeping clerks",
+    "human_left_agi": 0.094,
+    "human_left_robots": 0.094
+   },
+   {
+    "isco": "2413",
+    "title": "Financial analysts",
+    "human_left_agi": 0.096,
+    "human_left_robots": 0.096
+   },
+   {
+    "isco": "4419",
+    "title": "Clerical support workers not elsewhere classified",
+    "human_left_agi": 0.098,
+    "human_left_robots": 0.098
+   },
+   {
+    "isco": "4313",
+    "title": "Payroll clerks",
+    "human_left_agi": 0.098,
+    "human_left_robots": 0.098
+   },
+   {
+    "isco": "4225",
+    "title": "Enquiry clerks",
+    "human_left_agi": 0.1,
+    "human_left_robots": 0.1
+   },
+   {
+    "isco": "3354",
+    "title": "Government licensing officials",
+    "human_left_agi": 0.1,
+    "human_left_robots": 0.1
+   },
+   {
+    "isco": "2513",
+    "title": "Web and multimedia developers",
+    "human_left_agi": 0.1,
+    "human_left_robots": 0.1
+   },
+   {
+    "isco": "3315",
+    "title": "Valuers and loss assessors",
+    "human_left_agi": 0.1,
+    "human_left_robots": 0.1
+   },
+   {
+    "isco": "3522",
+    "title": "Telecommunications engineering technicians",
+    "human_left_agi": 0.1,
+    "human_left_robots": 0.1
+   },
+   {
+    "isco": "2522",
+    "title": "Systems administrators",
+    "human_left_agi": 0.1,
+    "human_left_robots": 0.1
+   },
+   {
+    "isco": "2519",
+    "title": "Software and applications developers and analysts not elsewhere classified",
+    "human_left_agi": 0.1,
+    "human_left_robots": 0.1
+   },
+   {
+    "isco": "4212",
+    "title": "Bookmakers, croupiers and related gaming workers",
+    "human_left_agi": 0.1,
+    "human_left_robots": 0.1
+   },
+   {
+    "isco": "5241",
+    "title": "Fashion and other models",
+    "human_left_agi": 0.1,
+    "human_left_robots": 0.1
+   },
+   {
+    "isco": "4322",
+    "title": "Production clerks",
+    "human_left_agi": 0.1,
+    "human_left_robots": 0.1
+   },
+   {
+    "isco": "3116",
+    "title": "Chemical engineering technicians",
+    "human_left_agi": 0.1,
+    "human_left_robots": 0.1
+   },
+   {
+    "isco": "3119",
+    "title": "Physical and engineering science technicians not elsewhere classified",
+    "human_left_agi": 0.1,
+    "human_left_robots": 0.1
+   },
+   {
+    "isco": "2656",
+    "title": "Announcers on radio, television and other media",
+    "human_left_agi": 0.1,
+    "human_left_robots": 0.1
+   },
+   {
+    "isco": "4415",
+    "title": "Filing and copying clerks",
+    "human_left_agi": 0.1,
+    "human_left_robots": 0.1
+   },
+   {
+    "isco": "3155",
+    "title": "Air traffic safety electronics technicians",
+    "human_left_agi": 0.111,
+    "human_left_robots": 0.111
+   }
+  ]
+ },
+ "ai_index_canaries": {
+  "what": "Stanford AI Index 2026 reports early-career employment falling in software development and customer support (Brynjolfsson et al. 2025). Do those occupations score high here?",
+  "source": "https://hai.stanford.edu/ai-index/2026-ai-index-report",
+  "occupations": [
+   {
+    "isco": "2512",
+    "title": "Software developers",
+    "e2030": 0.866,
+    "percentile": 92
+   },
+   {
+    "isco": "2514",
+    "title": "Applications programmers",
+    "e2030": 0.806,
+    "percentile": 72
+   },
+   {
+    "isco": "4222",
+    "title": "Contact centre information clerks",
+    "e2030": 0.833,
+    "percentile": 82
+   },
+   {
+    "isco": "4225",
+    "title": "Enquiry clerks",
+    "e2030": 0.892,
+    "percentile": 98
+   },
+   {
+    "isco": "5244",
+    "title": "Contact centre salespersons",
+    "e2030": 0.846,
+    "percentile": 86
+   }
+  ]
+ },
  "coverage": {
   "isco_occupations": 427,
   "with_table_a1": 427,
@@ -93,7 +605,7 @@
   "with_aei": 411,
   "no_aei": 16,
   "tasks": 3264,
-  "physical_tasks": 1152,
+  "physical_tasks": 1157,
   "a1_mean_max_abs_diff": 0.036
  },
  "metr": {

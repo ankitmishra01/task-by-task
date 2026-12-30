@@ -92,12 +92,101 @@
 "text": "of jobs across OECD countries are in occupations at the highest risk of automation",
 "source": "OECD, Future of work",
 "url": "https://www.oecd.org/en/topics/policy-issues/future-of-work.html"
+},
+{
+"figure": "-15 to -16%",
+"text": "employment of early-career workers in AI-exposed jobs (US payroll data); software developers aged 22 to 25 down nearly 20% from 2024, while overall employment shows no large losses yet",
+"source": "Stanford HAI AI Index 2026, Economy chapter (citing Brynjolfsson et al. 2025)",
+"url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/economy"
+},
+{
+"figure": "32%",
+"text": "of organisations expect AI to shrink their workforce in the coming year; 43% expect no change, 13% growth. Cuts expected most in service operations, supply chain and software engineering",
+"source": "Stanford HAI AI Index 2026, Economy chapter (McKinsey survey)",
+"url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/economy"
+},
+{
+"figure": "88% vs single digits",
+"text": "share of organisations using AI in 2025, against AI agents deployed in single-digit shares of nearly every business function",
+"source": "Stanford HAI AI Index 2026",
+"url": "https://hai.stanford.edu/ai-index/2026-ai-index-report"
+},
+{
+"figure": "+14% to +50%",
+"text": "measured productivity gains: 14-15% in customer support, 26% in software development, 50% in marketing output; smaller where work needs deeper reasoning",
+"source": "Stanford HAI AI Index 2026, Economy chapter",
+"url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/economy"
+},
+{
+"figure": "12%",
+"text": "success rate of robots on real household tasks, against 89% on a lab manipulation benchmark: hands-on work is still far behind",
+"source": "Stanford HAI AI Index 2026",
+"url": "https://hai.stanford.edu/ai-index/2026-ai-index-report"
 }
 ],
 "hybrid_roles": {
 "text": "AI mostly creates hybrid roles rather than new professions: advanced analytics, applied AI, cybersecurity, customer experience and sustainability",
 "source": "Esade, Jobs of the future (Sep 2026)",
 "url": "https://www.esade.edu/beyond/en/future-professions/"
+},
+"agi": {
+"scenarios": [
+{
+"name": "Mild",
+"text": "Job titles stay familiar, but the tasks inside them change a lot; most people keep working as doctors, lawyers or engineers with AI doing much of the routine part.",
+"source": "Alex Imas (Google DeepMind, University of Chicago), Google DeepMind: The Podcast, 2026, after the essay Economic Policy for AGI",
+"url": "https://www.youtube.com/watch?v=XIuZWuY_MB0"
+},
+{
+"name": "Medium",
+"text": "Some job titles disappear, as phone operators did between the 1920s and 1950s, and new kinds of jobs appear, but getting them takes real retraining; many displaced workers end up in worse jobs.",
+"source": "Alex Imas, same",
+"url": "https://www.youtube.com/watch?v=XIuZWuY_MB0"
+},
+{
+"name": "Transformative",
+"text": "Human labour stops earning much in the market; output can keep growing while pay does not. Imas says the data do not show this today.",
+"source": "Alex Imas, same",
+"url": "https://www.youtube.com/watch?v=XIuZWuY_MB0"
+}
+],
+"emerging": [
+{
+"role": "Checking and signing off AI work",
+"why": "Anything that can be measured will be automated, so the scarce human input becomes verification: deciding whether AI output is right, and owning the result. Work with long feedback loops is the most protected.",
+"source": "Christian Catalini (MIT), Some Simple Economics of AGI, Luohan Academy webinar, June 2026",
+"url": "https://www.youtube.com/watch?v=8J1nZonrDFs"
+},
+{
+"role": "Running teams of AI agents",
+"why": "Job postings that mention agentic AI, AI agents or orchestration rose sharply from 2024 to 2025 while chatbot mentions fell: demand is moving from using chat tools to coordinating task-running systems.",
+"source": "Stanford HAI AI Index 2026 (Lightcast postings)",
+"url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/economy"
+},
+{
+"role": "Senior experts, with a thinner junior rung",
+"why": "Models now hold roughly the knowledge of a new graduate, so junior, measurable work goes first; senior roles hold up, but fewer apprenticeships means fewer future experts.",
+"source": "Catalini (above); Stanford HAI AI Index 2026 (Brynjolfsson et al. 2025; Hosseini Maasoum and Lichtinger 2025)",
+"url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/economy"
+},
+{
+"role": "Starting a business",
+"why": "Imas reports early hints that graduates facing a soft entry-level market are starting their own firms with AI tools; he says it is too early to tell.",
+"source": "Alex Imas, Google DeepMind: The Podcast, 2026",
+"url": "https://www.youtube.com/watch?v=XIuZWuY_MB0"
+},
+{
+"role": "Niche and physical-world work",
+"why": "AI labs automate the most common office work first; niche fields with private data, site-specific processes or regulation, and physical infrastructure (chips, power, minerals), hold out longer. Opinion, not measured.",
+"source": "Ewan McMillan, The Economics of AGI, New Gradient, March 2026",
+"url": "https://www.newgradient.com/insights/economics-of-agi"
+}
+],
+"nonlinear": {
+"text": "A nonlinear career spreads income across several roles at once: a job plus advising, fractional work, speaking, writing or a small product. Against the scenarios above it works as a hedge: if one title shrinks, the others carry on, and the human parts (trust, judgment, a public body of work) are the ones this model leaves to people longest. Its source is a paid membership's own description, with self-reported figures, so treat it as a pattern to consider, not as evidence.",
+"source": "Hannah Zhang, Nonlinear HQ (membership page), Dec 2026",
+"url": "https://hq.nonlinearmedia.co/"
+}
 }
 },
 "wef_growing": [

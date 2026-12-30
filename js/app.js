@@ -22,6 +22,7 @@
     if (v == null) return "–";
     if (f === "h") return v >= 60 ? (v / 60).toFixed(1) + " hours" : v.toFixed(0) + " minutes";
     if (f === "pct") return pct(v);
+    if (f === "year") return String(v);
     if (typeof v === "number") return f ? v.toFixed(+f) : (Number.isInteger(v) ? v.toLocaleString("en") : v.toFixed(3));
     return v;
   }
@@ -121,6 +122,7 @@
           <h3>What happens to the job</h3>
           <p><span class="type-tag" data-t="${esc(o.typology)}">${esc(o.typology)}</span></p>
           <p class="small">${TYPE_TEXT[o.typology]}</p>
+          <h3>After AGI</h3><p class="small">At the model's limit, people still do about <b>${pct(o.agi.human_left)}</b> of this job while robots lag, and <b>${pct(o.agi.human_left_robots)}</b> once robots catch up. <a href="agi.html">What this means</a>.</p>
           <h3>What employers expect</h3>${wef}
           <h3>Where to go next</h3>${moves}
         </div>
@@ -251,6 +253,17 @@
     $("#c-q").addEventListener("input", (e) => { const q = e.target.value.toLowerCase(); redraw(rows.filter((r) => r.country.toLowerCase().includes(q))); });
   }
 
+  async function agi() {
+    const { occ, val } = await fillCommon();
+    const em = await get("emerging.json"), a = em.evidence.agi, st = val.agi_stage;
+    $("#agi-scen").innerHTML = a.scenarios.map((f) => `<div class="fact"><div class="fig">${esc(f.name)}</div><p>${esc(f.text)}</p><div class="src"><a href="${esc(f.url)}">${esc(f.source)}</a></div></div>`).join("");
+    const link = (r) => `<a href="index.html#${esc(r.isco)}">${esc(r.title)}</a>`;
+    $("#t-agi-core tbody").innerHTML = st.robots_proof.map((r) => `<tr><td>${link(r)}</td><td class="n">${pct(r.human_left_agi)}</td><td class="n">${pct(r.human_left_robots)}</td></tr>`).join("");
+    $("#t-agi-risk tbody").innerHTML = st.at_risk.slice(0, 15).map((r) => `<tr><td>${link(r)}</td><td class="n">${pct(r.human_left_agi)}</td></tr>`).join("");
+    $("#agi-emerging").innerHTML = a.emerging.map((e) => `<li><b>${esc(e.role)}</b>. ${esc(e.why)} <span class="small muted"><a href="${esc(e.url)}">${esc(e.source)}</a></span></li>`).join("");
+    const n = a.nonlinear; $("#agi-nonlinear").innerHTML = `${esc(n.text)} <span class="small muted"><a href="${esc(n.url)}">${esc(n.source)}</a></span>`;
+  }
+
   async function method() {
     const { val } = await fillCommon();
     $("#scen").innerHTML = Object.values(val.scenarios).map((s) => `<li><b>${esc(s.label)}</b>: ${s.dpy.toFixed(2)} doublings a year. ${esc(s.why)}.</li>`).join("");
@@ -265,6 +278,7 @@
       { s: m ? pct(m.model_us_weighted_2025.central) : "–", v: "Close; partly dependent", warn: true, h: "Does the overall level match an outside estimate?", p: m ? `Weighted by US employment, the central model says AI could do ${pct(m.model_us_weighted_2025.central)} of task work at the end of 2025 (range ${pct(m.model_us_weighted_2025.slower)}–${pct(m.model_us_weighted_2025.faster)}). McKinsey Global Institute estimates agents could do tasks taking ${pct(m.mgi_agents_share)} of US work hours. The model was not fitted to this number, but it does use McKinsey's one-third share for social work, so the two are not fully independent.` : "" },
       { s: val.physical_flag_vs_onet.spearman.toFixed(2), v: "Good agreement", h: "Are hands-on tasks flagged correctly?", p: `Rank correlation between our share of hands-on tasks per job (from ILO task wording) and O*NET's importance of physical work activities, across ${val.physical_flag_vs_onet.n} occupations.` },
       { s: val.human_flag_vs_onet.spearman.toFixed(2), v: "Moderate agreement", warn: true, h: "Are human-led tasks flagged correctly?", p: `Rank correlation between our human-led share per job and O*NET's importance of interpersonal, caring and leading activities, across ${val.human_flag_vs_onet.n} occupations. The share is scaled from O*NET, so this checks how tasks were picked, not an independent source.` },
+      ...(val.ai_index_canaries ? [{ s: val.ai_index_canaries.occupations.map((o) => o.percentile).join(" · "), v: "Agrees", h: "Do jobs where young workers are already losing ground score high?", p: `The Stanford AI Index 2026 reports early-career employment falling in software development and customer support. Their percentile on our 2030 ranking: ${val.ai_index_canaries.occupations.map((o) => `${o.title} ${o.percentile}th`).join(", ")}. The model has no age dimension, so this checks direction only.` }] : []),
       { s: `${val.coverage.with_aei} / ${val.coverage.isco_occupations}`, v: "Coverage", h: "How many jobs have real usage data?", p: `All ${val.coverage.isco_occupations} occupations have ILO task scores. ${val.coverage.with_aei} also match a US occupation with Anthropic usage data; the rest show capability only. The task scores we use differ from the ILO's own published occupation means by at most ${val.coverage.a1_mean_max_abs_diff}.` },
     ];
     $("#checks").innerHTML = items.map((i) => `<li><div><div class="score">${esc(i.s)}</div><div class="verdict${i.warn ? " warn" : ""}">${esc(i.v)}</div></div><div><h3>${esc(i.h)}</h3><p>${esc(i.p)}</p></div></li>`).join("");
@@ -290,6 +304,6 @@
     $("#metr-chart").innerHTML = s + `<p class="small muted">Dashed line: fitted trend, one doubling every ${tr.doubling_months.toFixed(1)} months (bootstrap 10th–90th percentile ${tr.doubling_months_p10.toFixed(1)}–${tr.doubling_months_p90.toFixed(1)}). Log scale.</p>`;
   }
 
-  const run = { index: home, jobs, growing, countries, method, validation }[page] || fillCommon;
+  const run = { index: home, jobs, growing, agi, countries, method, validation }[page] || fillCommon;
   run().catch((err) => { console.error(err); const m = $("main"); m && m.insertAdjacentHTML("afterbegin", `<p class="note">The data did not load (${esc(err.message)}). Refresh the page; if it keeps failing, the data files may be missing.</p>`); });
 })();

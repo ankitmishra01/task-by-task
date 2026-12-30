@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Written by scripts/build_pages.py: edit there, then run it. -->
+<title>Countries | Task by Task</title>
+<meta name="description" content="Which parts of your job AI can do, by when, and where to go next. An open outlook for 427 occupations worldwide, built from ILO task scores, measured AI progress and real AI use, and checked against employers&#x27; plans.">
+<meta name="theme-color" content="#172033">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://ankitmishra01.github.io/task-by-task/countries.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Countries | Task by Task">
+<meta property="og:description" content="Which parts of your job AI can do, by when, and where to go next. An open outlook for 427 occupations worldwide, built from ILO task scores, measured AI progress and real AI use, and checked against employers&#x27; plans.">
+<meta property="og:url" content="https://ankitmishra01.github.io/task-by-task/countries.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="countries">
+<a class="skip" href="#main">Skip to content</a>
+<header class="rail">
+  <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Task by Task</a>
+  <p class="rail-tag">Which parts of your job AI can do, by when, and where to go next.</p>
+  <nav aria-label="Pages">
+    <a href="index.html">Check a job</a>
+    <a href="jobs.html">All jobs ranked</a>
+    <a href="growing.html">Where work is growing</a>
+    <a href="countries.html" aria-current="page">Countries</a>
+    <span class="rail-group" aria-hidden="true">Method</span>
+    <a href="method.html">How it works</a>
+    <a href="validation.html">How we checked it</a>
+    <a href="sources.html">Sources</a>
+  </nav>
+  <p class="rail-foot">Open data and code, MIT licence.<br><a href="https://github.com/ankitmishra01/task-by-task">GitHub</a> · Built by <a href="https://www.ankitmishra.ca/">Ankit Mishra</a></p>
+</header>
+<main id="main">
+
+<div class="wrap">
+<h1>How exposed is each country's workforce?</h1>
+<p class="lede">The same occupation scores, weighted by each country's own mix of jobs from ILOSTAT. Countries with more office, finance and tech work score higher; countries with more farm, construction and care work score lower.</p>
+<div class="filters"><label>Find <input id="c-q" type="search" placeholder="e.g. India"></label></div>
+<div class="tablewrap"><table class="data" id="t-cty"><thead></thead><tbody></tbody></table></div>
+<p class="small muted">Employment by ISCO 2-digit group, latest year ILOSTAT holds for each country (year shown). Each 2-digit group takes the simple average of its 4-digit occupations, since 4-digit employment is not published for most countries. Countries with fewer than 30 groups reported are left out.</p>
+</div>
+
+<footer class="site">Data as of <span data-meta="as_of"></span>. Sources: ILO, Anthropic Economic Index, METR, O*NET, ILOSTAT, WEF Future of Jobs 2027. <a href="sources.html">Full list</a>. This is an outlook built from public data, not a prediction about any one person's job.</footer>
+</main>
+<script src="js/app.js" defer></script>
+</body>
+</html>

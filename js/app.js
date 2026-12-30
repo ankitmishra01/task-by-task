@@ -1,0 +1,293 @@
+/* Task by Task: one script for every page. Data comes only from site/data/*.json. */
+(() => {
+  "use strict";
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const pct = (v, d = 0) => (v == null ? "–" : (v * 100).toFixed(d) + "%");
+  const cache = {};
+  const get = (f) => (cache[f] ||= fetch("data/" + f).then((r) => { if (!r.ok) throw new Error(f + " " + r.status); return r.json(); }));
+  const page = document.body.dataset.page;
+
+  const TYPE_TEXT = {
+    "AI can take over much of it": "AI could do most of this job's tasks by 2030, and people already tend to hand this kind of work to AI to finish rather than work through it together.",
+    "AI works alongside": "AI could do most of the tasks by 2030, but people mostly work with it rather than hand off, or much of the job rests on human contact. Expect the job to change more than it shrinks.",
+    "Hands-on, later change": "Much of this job is hands-on. Software AI changes the paperwork; the core work waits on robotics, which this model does not forecast.",
+    "Changes least": "AI touches part of this job, but most of its tasks stay with people under all three speeds.",
+  };
+  const KIND = { information: "Information work", "human-led": "Needs people or judgement: AI assists, capped at half", physical: "Hands-on: held at today's level" };
+
+  function deep(o, path) { return path.split(".").reduce((a, k) => (a == null ? a : a[k]), o); }
+  function fmtV(v, f) {
+    if (v == null) return "–";
+    if (f === "h") return v >= 60 ? (v / 60).toFixed(1) + " hours" : v.toFixed(0) + " minutes";
+    if (f === "pct") return pct(v);
+    if (typeof v === "number") return f ? v.toFixed(+f) : (Number.isInteger(v) ? v.toLocaleString("en") : v.toFixed(3));
+    return v;
+  }
+
+  async function fillCommon() {
+    const [occ, val] = await Promise.all([get("occupations.json"), get("validation.json")]);
+    $$("[data-meta]").forEach((el) => { el.textContent = occ.meta[el.dataset.meta]; });
+    $$("[data-v]").forEach((el) => { el.textContent = fmtV(deep(val, el.dataset.v), el.dataset.fmt); });
+    return { occ, val };
+  }
+
+  /* ---------------- timeline chart ---------------- */
+  function timeline(o, meta) {
+    const W = 560, H = 250, L = 40, R = 16, T = 14, B = 30;
+    const yrs = [2024, ...meta.years];
+    const x = (y) => L + ((y - 2024) / (2035 - 2024)) * (W - L - R);
+    const y = (v) => T + (1 - v) * (H - T - B);
+    const series = (s) => yrs.map((yr) => [yr, yr === 2024 ? o.ilo_mean : o.exposure[s][String(yr)]]);
+    const c = series("central"), lo = series("slower"), hi = series("faster");
+    const line = (pts) => pts.map((p, i) => (i ? "L" : "M") + x(p[0]).toFixed(1) + "," + y(p[1]).toFixed(1)).join("");
+    const band = line(hi) + lo.slice().reverse().map((p) => "L" + x(p[0]).toFixed(1) + "," + y(p[1]).toFixed(1)).join("") + "Z";
+    let g = "";
+    [0, 0.25, 0.5, 0.75, 1].forEach((v) => { g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/>`; });
+    let ax = [0, 0.5, 1].map((v) => `<text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v * 100}%</text>`).join("");
+    ax += [2024, 2026, 2028, 2030, 2035].map((yr) => `<text x="${x(yr)}" y="${H - 8}" text-anchor="middle">${yr}</text>`).join("");
+    const obs = o.aei_observed != null ? `<circle cx="${x(2025.75)}" cy="${y(o.aei_observed)}" r="5" fill="#172033" stroke="#fff" stroke-width="2"/><text class="lab" x="${x(2025.75) + 9}" y="${y(o.aei_observed) + 4}">used today ${pct(o.aei_observed)}</text>` : "";
+    const dots = c.map((p) => `<circle cx="${x(p[0])}" cy="${y(p[1])}" r="4" fill="#2a4fd6" stroke="#fff" stroke-width="2"/>`).join("");
+    const hits = yrs.map((yr, i) => `<rect data-i="${i}" x="${x(yr) - 18}" y="${T}" width="36" height="${H - T - B}" fill="transparent"/>`).join("");
+    const last = c[c.length - 1];
+    return {
+      svg: `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Share of ${esc(o.title)} tasks AI could do, 2024 to 2035, three scenarios">
+        <g class="grid">${g}</g><g class="axis">${ax}</g>
+        <path d="${band}" fill="#e7ecfc"/>
+        <path d="${line(c)}" fill="none" stroke="#2a4fd6" stroke-width="2"/>
+        <line class="base" x1="${L}" x2="${W - R}" y1="${y(0.5)}" y2="${y(0.5)}" stroke-dasharray="3 4"/>
+        <text class="lab" x="${W - R}" y="${y(0.5) - 6}" text-anchor="end">half the tasks</text>
+        ${dots}${obs}
+        <text class="lab" x="${x(last[0]) - 4}" y="${y(last[1]) - 10}" text-anchor="end">central ${pct(last[1])}</text>
+        <g class="hits">${hits}</g></svg>`,
+      tipFor: (i) => {
+        const yr = yrs[i];
+        if (yr === 2024) return `End of 2024 (ILO score): ${pct(o.ilo_mean)}`;
+        const k = String(yr);
+        return `${yr}: ${pct(o.exposure.central[k])} central · range ${pct(o.exposure.slower[k])}–${pct(o.exposure.faster[k])}`;
+      },
+      xs: yrs.map(x), W,
+    };
+  }
+
+  function attachTip(container, chart) {
+    const tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true;
+    container.style.position = "relative"; container.appendChild(tip);
+    const svg = $("svg", container);
+    $$(".hits rect", container).forEach((r) => {
+      const show = () => {
+        const i = +r.dataset.i, box = svg.getBoundingClientRect(), cb = container.getBoundingClientRect();
+        tip.textContent = chart.tipFor(i); tip.hidden = false;
+        tip.style.left = (box.left - cb.left + (chart.xs[i] / chart.W) * box.width) + "px";
+        tip.style.top = (box.top - cb.top + 18) + "px";
+      };
+      r.addEventListener("mouseenter", show); r.addEventListener("mouseleave", () => (tip.hidden = true));
+      r.setAttribute("tabindex", "0"); r.addEventListener("focus", show); r.addEventListener("blur", () => (tip.hidden = true));
+    });
+  }
+
+  /* ---------------- job result ---------------- */
+  function renderJob(o, meta, byCode) {
+    const e = o.exposure, c30 = e.central["2030"], c26 = e.central["2026"];
+    const cross = o.cross50.central;
+    const crossTxt = cross == null ? "AI does not reach half of this job's tasks by 2045 in any of the three speeds, mostly because so much of it is hands-on."
+      : cross <= 2025 ? "AI could already do at least half of this job's tasks."
+      : `AI could do half of this job's tasks by about ${cross} (central speed; ${o.cross50.faster ?? "after 2045"} if faster, ${o.cross50.slower ?? "after 2045"} if slower).`;
+    const ch = timeline(o, meta);
+    const tasks = o.tasks.map((t) => `<li class="k-${t.kind}"><div><span class="tt">${esc(t.t)}</span><span class="kind">${KIND[t.kind]}</span></div>
+      <div><div class="bar" aria-hidden="true"><i class="fut" style="width:${(t.p["2030"] * 100).toFixed(0)}%"></i><i class="now" style="width:${(t.p["2026"] * 100).toFixed(0)}%"></i></div>
+      <div class="barv">${pct(t.p["2026"])} now · ${pct(t.p["2030"])} by 2030</div></div></li>`).join("");
+    const wef = o.wef.length ? `<div class="chips">${o.wef.map((w) => `<span class="chip ${w.direction}">${esc(w.role)}: employers expect it to ${w.direction === "growing" ? "grow" : "shrink"}</span>`).join("")}</div>`
+      : `<p class="muted small">Not among the roles WEF employers singled out as growing or shrinking fastest.</p>`;
+    const moves = o.moves.length ? `<ul class="moves">${o.moves.map((m) => `<li><a class="mt" href="#${m.isco}" data-go="${m.isco}">${esc(m.title)}</a><span class="path ${m.path}">${m.path}</span>
+        <div class="mm">AI could do ${pct(m.e2030)} by 2030 · task overlap ${pct(m.similarity)}${m.wef_growing ? " · employers expect growth" : ""}</div></li>`).join("")}</ul>`
+      : `<p class="muted small">No nearby job has a clearly lower share. This job is already among those AI changes least.</p>`;
+    $("#result").innerHTML = `
+      <div class="result-head"><h2>${esc(o.title)}</h2><span class="code">ISCO-08 ${o.isco} · ${esc(o.submajor)}</span></div>
+      <p class="headline">By 2030, AI could do about <b>${pct(c30)}</b> of this job's tasks, in a range of ${pct(e.slower["2030"])} to ${pct(e.faster["2030"])}.</p>
+      <p class="muted">${crossTxt}</p>
+      <div class="grid2">
+        <div class="card chart" id="tl">
+          <div class="kpis">
+            <div class="kpi"><div class="v">${pct(c26)}</div><div class="l">AI could do today (end 2026)</div></div>
+            <div class="kpi"><div class="v">${pct(o.aei_observed)}</div><div class="l">of tasks already seen in real AI use${o.aei_observed == null ? " (no US match)" : ""}</div></div>
+            <div class="kpi"><div class="v">${pct(c30)}</div><div class="l">AI could do by 2030</div></div>
+          </div>
+          ${ch.svg}
+          <div class="legend"><span><i class="sw"></i>Central speed</span><span><i class="sw band"></i>Slower to faster</span>${o.aei_observed != null ? '<span><i class="sw dot"></i>Used today</span>' : ""}</div>
+        </div>
+        <div class="card">
+          <h3>What happens to the job</h3>
+          <p><span class="type-tag" data-t="${esc(o.typology)}">${esc(o.typology)}</span></p>
+          <p class="small">${TYPE_TEXT[o.typology]}</p>
+          <h3>What employers expect</h3>${wef}
+          <h3>Where to go next</h3>${moves}
+        </div>
+      </div>
+      <h3>Task by task</h3>
+      <p class="small muted">Dark bar: share AI could do now. Coloured bar: by 2030 (central). Sorted by how soon AI can do the task.</p>
+      <ul class="tasks">${tasks}</ul>
+      <p class="small muted">${o.n_tasks} ILO tasks · ${pct(o.human_share)} human-led · ${pct(o.phys_share)} hands-on${o.n_soc ? ` · usage from ${o.n_soc} matched US occupation${o.n_soc > 1 ? "s" : ""}` : ""}. <a href="method.html">How this is worked out</a>.</p>`;
+    attachTip($("#tl"), ch);
+    $$("[data-go]", $("#result")).forEach((a) => a.addEventListener("click", (ev) => { ev.preventDefault(); show(a.dataset.go, byCode, meta, true); }));
+  }
+
+  function show(code, byCode, meta, scroll) {
+    const o = byCode[code]; if (!o) return;
+    renderJob(o, meta, byCode);
+    if (location.hash !== "#" + code) history.replaceState(null, "", "#" + code);
+    document.title = `${o.title} | Task by Task`;
+    if (scroll) $("#result").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  }
+
+  async function home() {
+    const { occ } = await fillCommon();
+    const byCode = Object.fromEntries(occ.occupations.map((o) => [o.isco, o]));
+    const meta = occ.meta;
+    const picks = [["2411", "Accountant"], ["2512", "Software developer"], ["2221", "Nurse"], ["2611", "Lawyer"], ["4222", "Call-centre agent"], ["2341", "Primary teacher"], ["8332", "Truck driver"], ["7411", "Electrician"]];
+    $("#picks").insertAdjacentHTML("beforeend", picks.map(([c, l]) => `<button type="button" data-c="${c}">${l}</button>`).join(""));
+    $$("#picks button").forEach((b) => b.addEventListener("click", () => { $("#q").value = b.textContent; $("#suggest").innerHTML = ""; show(b.dataset.c, byCode, meta, true); }));
+
+    const titles = await get("search.json");
+    const norm = (s) => s.toLowerCase().normalize("NFKD").replace(/[^\w\s]/g, " ").replace(/\s+/g, " ").trim();
+    const idx = titles.map(([t, cs]) => [t, norm(t), cs.split("|")]);
+    const input = $("#q"), list = $("#suggest");
+    let active = -1, items = [];
+    const render = () => {
+      list.innerHTML = items.map((it, i) => `<li><button type="button" role="option" aria-selected="${i === active}" data-c="${it[2][0]}"><span>${esc(it[0])}</span><span class="occ">${esc(byCode[it[2][0]].title)}</span></button></li>`).join("");
+      $$("button", list).forEach((b) => b.addEventListener("click", () => { input.value = b.firstElementChild.textContent; list.innerHTML = ""; show(b.dataset.c, byCode, meta, true); }));
+    };
+    input.addEventListener("input", () => {
+      const q = norm(input.value); active = -1;
+      if (q.length < 2) { items = []; return render(); }
+      const words = q.split(" ");
+      const scored = [];
+      for (const it of idx) {
+        if (!words.every((w) => it[1].includes(w))) continue;
+        const s = (it[1] === q ? 0 : it[1].startsWith(q) ? 1 : it[1].includes(" " + q) ? 2 : 3) + it[1].length / 200;
+        scored.push([s, it]);
+      }
+      scored.sort((a, b) => a[0] - b[0]);
+      const seen = new Set(); items = [];
+      for (const [, it] of scored) { const k = it[2][0] + "|" + it[1]; if (seen.has(k)) continue; seen.add(k); items.push(it); if (items.length >= 8) break; }
+      render();
+    });
+    input.addEventListener("keydown", (ev) => {
+      if (!items.length) return;
+      if (ev.key === "ArrowDown") { active = Math.min(active + 1, items.length - 1); render(); ev.preventDefault(); }
+      else if (ev.key === "ArrowUp") { active = Math.max(active - 1, 0); render(); ev.preventDefault(); }
+      else if (ev.key === "Enter") { const it = items[Math.max(active, 0)]; input.value = it[0]; list.innerHTML = ""; items = []; show(it[2][0], byCode, meta, true); ev.preventDefault(); }
+      else if (ev.key === "Escape") { list.innerHTML = ""; items = []; }
+    });
+    const h = location.hash.slice(1);
+    if (byCode[h]) show(h, byCode, meta, false);
+    window.addEventListener("hashchange", () => { const c = location.hash.slice(1); if (byCode[c]) show(c, byCode, meta, true); });
+  }
+
+  /* ---------------- sortable table helper ---------------- */
+  function table(el, cols, rows, initial) {
+    let key = initial.key, dir = initial.dir;
+    const head = `<tr>${cols.map((c) => `<th class="${c.n ? "n" : ""}" aria-sort="none"><button type="button" data-k="${c.k}">${c.label}</button></th>`).join("")}</tr>`;
+    $("thead", el).innerHTML = head;
+    const draw = (data) => {
+      const sorted = data.slice().sort((a, b) => { const x = a[key], y = b[key]; if (x == null) return 1; if (y == null) return -1; return (x > y ? 1 : x < y ? -1 : 0) * dir; });
+      $("tbody", el).innerHTML = sorted.map((r) => `<tr>${cols.map((c) => `<td class="${c.n ? "n" : ""}">${c.f ? c.f(r) : esc(r[c.k])}</td>`).join("")}</tr>`).join("");
+      $$("th", el).forEach((th, i) => th.setAttribute("aria-sort", cols[i].k === key ? (dir > 0 ? "ascending" : "descending") : "none"));
+    };
+    let current = rows;
+    $$("th button", el).forEach((b) => b.addEventListener("click", () => { if (key === b.dataset.k) dir = -dir; else { key = b.dataset.k; dir = -1; } draw(current); }));
+    draw(rows);
+    return (data) => { current = data; draw(data); };
+  }
+  const bar = (v) => v == null ? "–" : `${pct(v)}<span class="mini" aria-hidden="true"><i style="width:${(v * 100).toFixed(0)}%"></i></span>`;
+
+  async function jobs() {
+    const { occ } = await fillCommon();
+    const rows = occ.occupations.map((o) => ({ isco: o.isco, title: o.title, major: o.major, typology: o.typology, now: o.exposure.central["2026"], y30: o.exposure.central["2030"], used: o.aei_observed, cross: o.cross50.central }));
+    const majors = [...new Set(rows.map((r) => r.major))].sort();
+    $("#f-major").insertAdjacentHTML("beforeend", majors.map((m) => `<option>${esc(m)}</option>`).join(""));
+    $("#f-type").insertAdjacentHTML("beforeend", Object.keys(TYPE_TEXT).map((m) => `<option>${esc(m)}</option>`).join(""));
+    const redraw = table($("#t-jobs"), [
+      { k: "title", label: "Job", f: (r) => `<a href="./#${r.isco}">${esc(r.title)}</a><div class="small muted">${esc(r.major)}</div>` },
+      { k: "now", label: "AI could do today", n: 1, f: (r) => bar(r.now) },
+      { k: "y30", label: "By 2030", n: 1, f: (r) => bar(r.y30) },
+      { k: "used", label: "Used today", n: 1, f: (r) => pct(r.used) },
+      { k: "cross", label: "Half the tasks by", n: 1, f: (r) => r.cross == null ? "after 2045" : r.cross <= 2025 ? "already" : r.cross },
+      { k: "typology", label: "What happens" },
+    ], rows, { key: "y30", dir: -1 });
+    const apply = () => {
+      const m = $("#f-major").value, t = $("#f-type").value, q = $("#f-q").value.toLowerCase();
+      redraw(rows.filter((r) => (!m || r.major === m) && (!t || r.typology === t) && (!q || r.title.toLowerCase().includes(q))));
+    };
+    ["#f-major", "#f-type", "#f-q"].forEach((s) => $(s).addEventListener("input", apply));
+  }
+
+  async function growing() {
+    await fillCommon();
+    const em = await get("emerging.json");
+    $("#t-grow tbody").innerHTML = em.wef_growing.map((g) => `<tr><td><b>${esc(g.wef_role)}</b></td>
+      <td class="small">${g.list.split(";").map((l) => l === "fastest_pct" ? "fastest growth (%)" : "largest growth (jobs)").join(", ")}</td>
+      <td>${g.occupations.map((o) => `<a href="./#${o.isco}">${esc(o.title)}</a> <span class="muted small">(AI ${pct(o.e2030)} by 2030)</span>`).join("<br>")}</td></tr>`).join("");
+    $("#newtasks").innerHTML = em.evidence.new_tasks.map((t) => `<li><div><span class="tt">${esc(t.text)}</span><span class="kind"><a href="${esc(t.url)}">${esc(t.source)}</a></span></div><div></div></li>`).join("");
+    $("#t-onet tbody").innerHTML = em.onet_new_tasks.map((t) => `<tr><td>${t.isco ? `<a href="./#${t.isco}">${esc(t.occupation)}</a>` : esc(t.occupation)}</td><td>${esc(t.task)}</td><td class="n">${esc(t.date)}</td></tr>`).join("");
+    $("#facts").innerHTML = em.evidence.facts.map((f) => `<div class="fact"><div class="fig">${esc(f.figure)}</div><p>${esc(f.text)}</p><div class="src"><a href="${esc(f.url)}">${esc(f.source)}</a></div></div>`).join("");
+    const h = em.evidence.hybrid_roles; $("#hybrid").innerHTML = `${esc(h.text)}. <a href="${esc(h.url)}">${esc(h.source)}</a>`;
+  }
+
+  async function countries() {
+    await fillCommon();
+    const rows = await get("countries.json");
+    const redraw = table($("#t-cty"), [
+      { k: "country", label: "Country" },
+      { k: "year", label: "Data year", n: 1 },
+      { k: "exposure_2026", label: "AI could do today", n: 1, f: (r) => bar(r.exposure_2026) },
+      { k: "exposure_2030", label: "By 2030 (central)", n: 1, f: (r) => bar(r.exposure_2030) },
+      { k: "exposure_2030_slower", label: "2030 range", n: 1, f: (r) => `${pct(r.exposure_2030_slower)}–${pct(r.exposure_2030_faster)}` },
+      { k: "share_majority_2030", label: "Workers in jobs where AI could do half or more by 2030", n: 1, f: (r) => pct(r.share_majority_2030) },
+    ], rows, { key: "exposure_2030", dir: -1 });
+    $("#c-q").addEventListener("input", (e) => { const q = e.target.value.toLowerCase(); redraw(rows.filter((r) => r.country.toLowerCase().includes(q))); });
+  }
+
+  async function method() {
+    const { val } = await fillCommon();
+    $("#scen").innerHTML = Object.values(val.scenarios).map((s) => `<li><b>${esc(s.label)}</b>: ${s.dpy.toFixed(2)} doublings a year. ${esc(s.why)}.</li>`).join("");
+  }
+
+  async function validation() {
+    const { val } = await fillCommon();
+    const w = val.wef_agreement, m = val.mgi_level_check;
+    const items = [
+      { s: val.ilo_vs_aei.spearman.toFixed(2), v: "Strong agreement", h: "Do jobs that score high actually see more AI use?", p: `Rank correlation between the ILO task scores we start from and the share of each job's tasks seen in real Claude conversations, across ${val.ilo_vs_aei.n} occupations (Anthropic Economic Index, Aug and Nov 2025). Separate data, collected after the scores were set.` },
+      { s: `${w.declining_in_top_fifth} of ${w.declining_n}`, v: "Well above chance", h: "Do jobs employers expect to shrink score high here?", p: `Of the ${w.declining_n} occupations matched to WEF's fastest-shrinking roles, ${w.declining_in_top_fifth} are in our top fifth for 2030 (chance would be about ${Math.round(w.declining_n / 5)}). Of ${w.growing_n} growing ones, only ${w.growing_in_top_fifth} are (chance about ${Math.round(w.growing_n / 5)}). Average share AI could do by 2030: ${pct(w.declining_mean_exposure_2030)} for shrinking, ${pct(w.growing_mean_exposure_2030)} for growing roles.` },
+      { s: m ? pct(m.model_us_weighted_2025.central) : "–", v: "Close; partly dependent", warn: true, h: "Does the overall level match an outside estimate?", p: m ? `Weighted by US employment, the central model says AI could do ${pct(m.model_us_weighted_2025.central)} of task work at the end of 2025 (range ${pct(m.model_us_weighted_2025.slower)}–${pct(m.model_us_weighted_2025.faster)}). McKinsey Global Institute estimates agents could do tasks taking ${pct(m.mgi_agents_share)} of US work hours. The model was not fitted to this number, but it does use McKinsey's one-third share for social work, so the two are not fully independent.` : "" },
+      { s: val.physical_flag_vs_onet.spearman.toFixed(2), v: "Good agreement", h: "Are hands-on tasks flagged correctly?", p: `Rank correlation between our share of hands-on tasks per job (from ILO task wording) and O*NET's importance of physical work activities, across ${val.physical_flag_vs_onet.n} occupations.` },
+      { s: val.human_flag_vs_onet.spearman.toFixed(2), v: "Moderate agreement", warn: true, h: "Are human-led tasks flagged correctly?", p: `Rank correlation between our human-led share per job and O*NET's importance of interpersonal, caring and leading activities, across ${val.human_flag_vs_onet.n} occupations. The share is scaled from O*NET, so this checks how tasks were picked, not an independent source.` },
+      { s: `${val.coverage.with_aei} / ${val.coverage.isco_occupations}`, v: "Coverage", h: "How many jobs have real usage data?", p: `All ${val.coverage.isco_occupations} occupations have ILO task scores. ${val.coverage.with_aei} also match a US occupation with Anthropic usage data; the rest show capability only. The task scores we use differ from the ILO's own published occupation means by at most ${val.coverage.a1_mean_max_abs_diff}.` },
+    ];
+    $("#checks").innerHTML = items.map((i) => `<li><div><div class="score">${esc(i.s)}</div><div class="verdict${i.warn ? " warn" : ""}">${esc(i.v)}</div></div><div><h3>${esc(i.h)}</h3><p>${esc(i.p)}</p></div></li>`).join("");
+    // METR frontier chart (log scale)
+    const pts = val.metr.frontier.map((f) => ({ m: f.model, d: new Date(f.release), h: f.h50_min }));
+    const W = 640, H = 300, L = 56, R = 20, T = 16, B = 34;
+    const t0 = new Date("2023-01-01"), t1 = new Date("2026-06-01");
+    const x = (d) => L + ((d - t0) / (t1 - t0)) * (W - L - R);
+    const lo = Math.log2(2), hi = Math.log2(1440);
+    const y = (h) => T + (1 - (Math.log2(h) - lo) / (hi - lo)) * (H - T - B);
+    const ticks = [[2, "2 min"], [8, "8 min"], [30, "30 min"], [120, "2 h"], [480, "8 h"], [1440, "24 h"]];
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="METR 50% time horizon by model release date, log scale">`;
+    s += `<g class="grid">${ticks.map(([v]) => `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/>`).join("")}</g>`;
+    s += `<g class="axis">${ticks.map(([v, l]) => `<text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${l}</text>`).join("")}${[2023, 2024, 2025, 2026].map((yr) => `<text x="${x(new Date(yr + "-01-01"))}" y="${H - 10}" text-anchor="middle">${yr}</text>`).join("")}</g>`;
+    const tr = val.metr.trend;
+    const fy = (d) => d.getFullYear() + (d - new Date(d.getFullYear() + "-01-01")) / 3.15576e10;
+    const lineY = (d) => Math.pow(2, tr.intercept + tr.doublings_per_year * fy(d));
+    s += `<path d="M${x(t0)},${y(lineY(t0))}L${x(t1)},${y(lineY(t1))}" stroke="#2a4fd6" stroke-width="2" stroke-dasharray="5 4" fill="none"/>`;
+    s += pts.map((p) => `<circle cx="${x(p.d)}" cy="${y(p.h)}" r="5" fill="#2a4fd6" stroke="#fff" stroke-width="2"><title>${esc(p.m)}: ${fmtV(p.h, "h")}</title></circle>`).join("");
+    const lp = pts[pts.length - 1];
+    s += `<text class="lab" x="${x(lp.d) - 8}" y="${y(lp.h) - 10}" text-anchor="end">${esc(lp.m)}: ${fmtV(lp.h, "h")}</text>`;
+    s += `<text class="lab" x="${x(pts[0].d) + 8}" y="${y(pts[0].h) + 16}">${esc(pts[0].m)}: ${fmtV(pts[0].h, "h")}</text></svg>`;
+    $("#metr-chart").innerHTML = s + `<p class="small muted">Dashed line: fitted trend, one doubling every ${tr.doubling_months.toFixed(1)} months (bootstrap 10th–90th percentile ${tr.doubling_months_p10.toFixed(1)}–${tr.doubling_months_p90.toFixed(1)}). Log scale.</p>`;
+  }
+
+  const run = { index: home, jobs, growing, countries, method, validation }[page] || fillCommon;
+  run().catch((err) => { console.error(err); const m = $("main"); m && m.insertAdjacentHTML("afterbegin", `<p class="note">The data did not load (${esc(err.message)}). Refresh the page; if it keeps failing, the data files may be missing.</p>`); });
+})();

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Written by scripts/build_pages.py: edit there, then run it. -->
+<title>Sources | Task by Task</title>
+<meta name="description" content="Which parts of your job AI can do, by when, and where to go next. An open outlook for 427 occupations worldwide, built from ILO task scores, measured AI progress and real AI use, and checked against employers&#x27; plans.">
+<meta name="theme-color" content="#172033">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://ankitmishra01.github.io/task-by-task/sources.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sources | Task by Task">
+<meta property="og:description" content="Which parts of your job AI can do, by when, and where to go next. An open outlook for 427 occupations worldwide, built from ILO task scores, measured AI progress and real AI use, and checked against employers&#x27; plans.">
+<meta property="og:url" content="https://ankitmishra01.github.io/task-by-task/sources.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="sources">
+<a class="skip" href="#main">Skip to content</a>
+<header class="rail">
+  <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Task by Task</a>
+  <p class="rail-tag">Which parts of your job AI can do, by when, and where to go next.</p>
+  <nav aria-label="Pages">
+    <a href="index.html">Check a job</a>
+    <a href="jobs.html">All jobs ranked</a>
+    <a href="growing.html">Where work is growing</a>
+    <a href="countries.html">Countries</a>
+    <span class="rail-group" aria-hidden="true">Method</span>
+    <a href="method.html">How it works</a>
+    <a href="validation.html">How we checked it</a>
+    <a href="sources.html" aria-current="page">Sources</a>
+  </nav>
+  <p class="rail-foot">Open data and code, MIT licence.<br><a href="https://github.com/ankitmishra01/task-by-task">GitHub</a> · Built by <a href="https://www.ankitmishra.ca/">Ankit Mishra</a></p>
+</header>
+<main id="main">
+
+<div class="wrap read">
+<h1>Sources</h1>
+<p class="lede">Every number on this site comes from these public sources, through code in the open repository.</p>
+<h2>Model inputs</h2>
+<ul>
+<li><a href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure">ILO, Generative AI and Jobs: A Refined Global Index of Occupational Exposure</a> (Working Paper 140, May 2025), with task scores from the <a href="https://pgmyrek.github.io/2025_GenAI_scores_ISCO08/">authors' published dataset</a>.</li>
+<li><a href="https://huggingface.co/datasets/Anthropic/EconomicIndex">Anthropic Economic Index</a>: observed exposure by occupation (Dec 2026 update), automation and augmentation by occupation (Apr–May 2026), and task lengths (Nov 2025 to May 2026).</li>
+<li><a href="https://github.com/METR/eval-analysis-public">METR time-horizon 1.1</a> runs and release dates.</li>
+<li><a href="https://www.onetcenter.org/database.html">O*NET 31.1</a>: work activities, job titles and emerging tasks (US Department of Labor, CC BY 4.0).</li>
+<li><a href="https://www.bls.gov/soc/ISCO_SOC_Crosswalk.xls">BLS ISCO-08 to SOC crosswalk</a>.</li>
+<li><a href="https://ilostat.ilo.org">ILOSTAT</a>: employment by occupation (ISCO-08, 2-digit).</li>
+<li><a href="https://reports.weforum.org/docs/WEF_Future_of_Jobs_Report_2027.pdf">World Economic Forum, Future of Jobs Report 2027</a> (Dec 2026): roles expected to grow and decline.</li>
+</ul>
+<h2>Benchmarks and context</h2>
+<ul>
+<li><a href="https://www.mckinsey.com/mgi/our-research/agents-robots-and-us-skill-partnerships-in-the-age-of-ai">McKinsey Global Institute, Agents, robots, and us</a> (Nov 2025): used for the level check and the social-skills share.</li>
+<li><a href="https://www.mckinsey.com/mgi/our-research/workforce-in-motion-skills-and-pathways-to-future-jobs-in-the-united-states">McKinsey Global Institute, Workforce in motion</a> (Sep 2026): typology and pathways.</li>
+<li><a href="https://www.pwc.com/gx/en/1/services/ai/ai-jobs-barometer.html">PwC, 2026 AI Jobs Barometer</a> (Jun 2026).</li>
+<li><a href="https://www.oecd.org/en/topics/policy-issues/future-of-work.html">OECD, Future of work</a>.</li>
+<li><a href="https://www.hks.harvard.edu/more/hks-magazine/future-work-human-advantage">Harvard Kennedy School, The future of work: the human advantage</a> (2026).</li>
+<li><a href="https://www.esade.edu/beyond/en/future-professions/">Esade, Jobs of the future</a> (Sep 2026).</li>
+</ul>
+<h2>Data files</h2>
+<p>Download what the site uses: <a href="data/occupations.json">occupations.json</a>, <a href="data/countries.json">countries.json</a>, <a href="data/emerging.json">emerging.json</a>, <a href="data/validation.json">validation.json</a>.</p>
+</div>
+
+<footer class="site">Data as of <span data-meta="as_of"></span>. Sources: ILO, Anthropic Economic Index, METR, O*NET, ILOSTAT, WEF Future of Jobs 2027. <a href="sources.html">Full list</a>. This is an outlook built from public data, not a prediction about any one person's job.</footer>
+</main>
+<script src="js/app.js" defer></script>
+</body>
+</html>

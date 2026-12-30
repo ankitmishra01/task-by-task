@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Written by scripts/build_pages.py: edit there, then run it. -->
+<title>How it works | Task by Task</title>
+<meta name="description" content="Which parts of your job AI can do, by when, and where to go next. An open outlook for 427 occupations worldwide, built from ILO task scores, measured AI progress and real AI use, and checked against employers&#x27; plans.">
+<meta name="theme-color" content="#172033">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://ankitmishra01.github.io/task-by-task/method.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How it works | Task by Task">
+<meta property="og:description" content="Which parts of your job AI can do, by when, and where to go next. An open outlook for 427 occupations worldwide, built from ILO task scores, measured AI progress and real AI use, and checked against employers&#x27; plans.">
+<meta property="og:url" content="https://ankitmishra01.github.io/task-by-task/method.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-page="method">
+<a class="skip" href="#main">Skip to content</a>
+<header class="rail">
+  <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Task by Task</a>
+  <p class="rail-tag">Which parts of your job AI can do, by when, and where to go next.</p>
+  <nav aria-label="Pages">
+    <a href="index.html">Check a job</a>
+    <a href="jobs.html">All jobs ranked</a>
+    <a href="growing.html">Where work is growing</a>
+    <a href="countries.html">Countries</a>
+    <span class="rail-group" aria-hidden="true">Method</span>
+    <a href="method.html" aria-current="page">How it works</a>
+    <a href="validation.html">How we checked it</a>
+    <a href="sources.html">Sources</a>
+  </nav>
+  <p class="rail-foot">Open data and code, MIT licence.<br><a href="https://github.com/ankitmishra01/task-by-task">GitHub</a> · Built by <a href="https://www.ankitmishra.ca/">Ankit Mishra</a></p>
+</header>
+<main id="main">
+
+<div class="wrap read">
+<h1>How it works</h1>
+<p class="lede">Jobs are bundles of tasks. We score each task for how much of it AI can do, move that score forward with measured AI progress, and add the share up for each job.</p>
+<h2>1. Start from tasks, not job titles</h2>
+<p>The International Labour Organization (ILO) scored every task in the global occupation list, ISCO-08, for how much of it generative AI could do. They used models on the market at the end of 2024, checked against a survey of workers and experts (<a href="https://www.ilo.org/publications/generative-ai-and-jobs-refined-global-index-occupational-exposure">ILO Working Paper 140</a>, May 2025). That gives <span data-v="coverage.tasks"></span> tasks across <span data-v="coverage.isco_occupations"></span> occupations.</p>
+<h2>2. Sort each task into one of three kinds</h2>
+<ul>
+<li><b style="color:var(--ai)">Information work</b>, such as analysing, drafting, calculating and checking. This moves with AI progress.</li>
+<li><b style="color:var(--human)">Human-led work</b>, such as teaching, counselling, negotiating, caring and leading people. AI can prepare and assist, but we cap it at half of the task. McKinsey Global Institute finds about a third of non-physical work draws on social and emotional skills that "mostly remain beyond AI's reach". We set each job's share from O*NET's measures of interpersonal work, scaled to that third.</li>
+<li><b style="color:var(--hands)">Hands-on work</b>, such as driving, building, repairing, cleaning and cooking. This needs robots, not software, so we hold it at today's score and do not forecast it.</li>
+</ul>
+<h2>3. Move each task forward with measured AI progress</h2>
+<p>METR measures how long a task (timed for a skilled human) the best AI models can finish half the time. In its data that length has doubled every <span data-v="metr.trend.doubling_months" data-fmt="1"></span> months since 2023, reaching <span data-v="metr.trend.latest_h50_min" data-fmt="h"></span> with <span data-v="metr.trend.latest_model"></span>. Each doubling raises the odds that a model succeeds at a task of fixed length by a factor tied to METR's fitted slope (<span data-v="k_logit_per_doubling"></span> on the log-odds scale). We apply the same step to each task's ILO score:</p>
+<pre class="formula">AI share of task (year) = logistic( logit(ILO score) + <span data-v="k_logit_per_doubling"></span> × doublings since end-2024 )
+human-led tasks: same, but capped at 0.5
+hands-on tasks:  held at the ILO score
+job share       = average over the job's tasks</pre>
+<h2>4. Three speeds, because nobody knows the pace</h2>
+<ul id="scen"></ul>
+<p>Lab benchmarks overstate real work. In real Claude use, success barely falls as tasks get longer, because people bring tasks they expect to work, so we cannot read a real-world curve straight from usage. The central speed instead uses how fast the length of tasks people hand to AI is growing. It has the fewest data points of any input, so treat the band, not the line, as the answer.</p>
+<h2>5. Capability is not job loss</h2>
+<p>A task AI can do is not a job lost. Adoption takes years, and firms often use the time saved to do more. McKinsey estimates that automation adoption could cover 54% of US work hours by 2035, but cuts net labour demand by only 21%. We show two things next to capability so you can judge for yourself:</p>
+<ul>
+<li><b>Used today</b>: the share of the job's tasks already seen in real Claude conversations (<a href="https://huggingface.co/datasets/Anthropic/EconomicIndex">Anthropic Economic Index</a>, Aug and Nov 2025).</li>
+<li><b>Employers' plans</b>: whether employers in the WEF Future of Jobs survey expect the role to grow or shrink by 2032.</li>
+</ul>
+<h2>6. What happens to the job</h2>
+<p>We group jobs by what our measures show, after McKinsey Global Institute's 2026 typology:</p>
+<ul>
+<li><b>AI can take over much of it</b>: AI could do at least 70% of the tasks by 2030, people mostly hand work to AI to finish, and less than a third of the work is human-led.</li>
+<li><b>AI works alongside</b>: AI could do at least 70% by 2030, but people mostly work with it rather than hand off, or much of the job is human-led.</li>
+<li><b>Hands-on, later change</b>: at least 40% hands-on tasks. Change waits on robots.</li>
+<li><b>Changes least</b>: everything else.</li>
+</ul>
+<h2>7. Where to go next</h2>
+<p>For each job we suggest three others that share the most task language and where AI could do at least 10 points less of the work by 2030. We skip roles employers expect to shrink and favour roles they expect to grow. The path is <b>Direct</b> when the tasks overlap strongly at the same or a lower skill level, <b>Winding</b> when it takes one step up or more new skills, and <b>Unpaved</b> otherwise. Pay is not compared, because no global pay data exists at this level of detail.</p>
+<h2>Limits</h2>
+<ul>
+<li>ILO task scores and O*NET task data come from expert and worker judgement, and every task in a job counts equally because time shares are not published globally.</li>
+<li>Observed use comes from one AI product. It tells you about direction, not totals.</li>
+<li>Matching US occupations to ISCO is many-to-many, so we average all matches. US codes renamed in 2018 are bridged by a table we built (in the repository). <span data-v="coverage.no_aei"></span> ISCO occupations still have no US usage data.</li>
+<li>Country figures assume a job's tasks are the same everywhere. They are not, especially between formal and informal work.</li>
+</ul>
+</div>
+
+<footer class="site">Data as of <span data-meta="as_of"></span>. Sources: ILO, Anthropic Economic Index, METR, O*NET, ILOSTAT, WEF Future of Jobs 2027. <a href="sources.html">Full list</a>. This is an outlook built from public data, not a prediction about any one person's job.</footer>
+</main>
+<script src="js/app.js" defer></script>
+</body>
+</html>

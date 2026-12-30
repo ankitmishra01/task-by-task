@@ -1,0 +1,1002 @@
+{
+"evidence": {
+"new_tasks": [
+{
+"text": "Interpreting AI-generated insights",
+"source": "WEF Future of Jobs Report 2027, p. 8",
+"url": "https://reports.weforum.org/docs/WEF_Future_of_Jobs_Report_2027.pdf"
+},
+{
+"text": "Orchestrating human-AI teams",
+"source": "WEF Future of Jobs Report 2027, p. 8",
+"url": "https://reports.weforum.org/docs/WEF_Future_of_Jobs_Report_2027.pdf"
+},
+{
+"text": "Verifying and governing AI outputs",
+"source": "WEF Future of Jobs Report 2027, p. 8",
+"url": "https://reports.weforum.org/docs/WEF_Future_of_Jobs_Report_2027.pdf"
+},
+{
+"text": "Reviewing AI-generated outputs, handling exceptions and assuring quality",
+"source": "McKinsey Global Institute, Workforce in motion (Sep 2026)",
+"url": "https://www.mckinsey.com/mgi/our-research/workforce-in-motion-skills-and-pathways-to-future-jobs-in-the-united-states"
+},
+{
+"text": "Coordinating AI-enabled workflows and supervising intelligent systems",
+"source": "McKinsey Global Institute, Workforce in motion (Sep 2026)",
+"url": "https://www.mckinsey.com/mgi/our-research/workforce-in-motion-skills-and-pathways-to-future-jobs-in-the-united-states"
+},
+{
+"text": "Framing questions and interpreting results, rather than preparing documents and basic research",
+"source": "McKinsey Global Institute, Agents, robots, and us (Nov 2025)",
+"url": "https://www.mckinsey.com/mgi/our-research/agents-robots-and-us-skill-partnerships-in-the-age-of-ai"
+}
+],
+"facts": [
+{
+"figure": "+89 million",
+"text": "net jobs by 2032 expected by employers: 217 million created, 128 million displaced",
+"source": "WEF Future of Jobs Report 2027 (survey of 1,500+ employers, 55 economies)",
+"url": "https://reports.weforum.org/docs/WEF_Future_of_Jobs_Report_2027.pdf"
+},
+{
+"figure": "+0.4 million",
+"text": "net effect of AI alone on jobs to 2032: the largest single driver of both creation and displacement",
+"source": "WEF Future of Jobs Report 2027",
+"url": "https://reports.weforum.org/docs/WEF_Future_of_Jobs_Report_2027.pdf"
+},
+{
+"figure": "57%",
+"text": "of US work hours could in theory be automated by technology demonstrated today (agents 44%, robots 13%); not a forecast of job losses",
+"source": "McKinsey Global Institute, Agents, robots, and us (Nov 2025)",
+"url": "https://www.mckinsey.com/mgi/our-research/agents-robots-and-us-skill-partnerships-in-the-age-of-ai"
+},
+{
+"figure": "54% \u2192 21%",
+"text": "of US work hours affected by automation adoption by 2035, but only a 21% net cut in labour demand once offsets are counted",
+"source": "McKinsey Global Institute, Workforce in motion (Sep 2026)",
+"url": "https://www.mckinsey.com/mgi/our-research/workforce-in-motion-skills-and-pathways-to-future-jobs-in-the-united-states"
+},
+{
+"figure": "1 in 7",
+"text": "US workers in shrinking jobs has a direct pathway into a growing one; 85% of growing jobs need credentials",
+"source": "McKinsey Global Institute, Workforce in motion (Sep 2026)",
+"url": "https://www.mckinsey.com/mgi/our-research/workforce-in-motion-skills-and-pathways-to-future-jobs-in-the-united-states"
+},
+{
+"figure": "2x",
+"text": "faster growth in jobs AI 'professionalises' than in jobs it 'democratises', with 42% faster wage growth since 2021",
+"source": "PwC 2026 AI Jobs Barometer (Jun 2026)",
+"url": "https://www.pwc.com/gx/en/1/services/ai/ai-jobs-barometer.html"
+},
+{
+"figure": "7x",
+"text": "more likely that AI-exposed junior roles ask for senior skills such as leadership",
+"source": "PwC 2026 AI Jobs Barometer (Jun 2026)",
+"url": "https://www.pwc.com/gx/en/1/services/ai/ai-jobs-barometer.html"
+},
+{
+"figure": "11x",
+"text": "growth in demand for AI fluency in US job postings since 2022",
+"source": "McKinsey Global Institute, Workforce in motion (Sep 2026)",
+"url": "https://www.mckinsey.com/mgi/our-research/workforce-in-motion-skills-and-pathways-to-future-jobs-in-the-united-states"
+},
+{
+"figure": "40.5%",
+"text": "of US adults use generative AI for work; users spend 5.3% of work hours with it (Aug 2026)",
+"source": "Harvard Kennedy School, Generative AI Adoption Tracker",
+"url": "https://www.hks.harvard.edu/more/hks-magazine/future-work-human-advantage"
+},
+{
+"figure": "28%",
+"text": "of jobs across OECD countries are in occupations at the highest risk of automation",
+"source": "OECD, Future of work",
+"url": "https://www.oecd.org/en/topics/policy-issues/future-of-work.html"
+}
+],
+"hybrid_roles": {
+"text": "AI mostly creates hybrid roles rather than new professions: advanced analytics, applied AI, cybersecurity, customer experience and sustainability",
+"source": "Esade, Jobs of the future (Sep 2026)",
+"url": "https://www.esade.edu/beyond/en/future-professions/"
+}
+},
+"wef_growing": [
+{
+"wef_role": "Security management specialists",
+"list": "fastest_pct",
+"isco4": "2529",
+"source": "WEF FoJ 2027 Fig 2.1",
+"occupations": [
+{
+"isco": "2529",
+"title": "Database and network professionals not elsewhere classified",
+"e2030": 0.793
+}
+]
+},
+{
+"wef_role": "Process automation specialists",
+"list": "fastest_pct",
+"isco4": "2149",
+"source": "WEF FoJ 2027 Fig 2.1",
+"occupations": [
+{
+"isco": "2149",
+"title": "Engineering professionals not elsewhere classified",
+"e2030": 0.813
+}
+]
+},
+{
+"wef_role": "AI and machine learning specialists",
+"list": "fastest_pct",
+"isco4": "2511",
+"source": "WEF FoJ 2027 Fig 2.1",
+"occupations": [
+{
+"isco": "2511",
+"title": "Systems analysts",
+"e2030": 0.847
+}
+]
+},
+{
+"wef_role": "Internet of things specialists",
+"list": "fastest_pct",
+"isco4": "2523",
+"source": "WEF FoJ 2027 Fig 2.1",
+"occupations": [
+{
+"isco": "2523",
+"title": "Computer network professionals",
+"e2030": 0.857
+}
+]
+},
+{
+"wef_role": "Data warehousing specialists",
+"list": "fastest_pct",
+"isco4": "2521",
+"source": "WEF FoJ 2027 Fig 2.1",
+"occupations": [
+{
+"isco": "2521",
+"title": "Database designers and administrators",
+"e2030": 0.909
+}
+]
+},
+{
+"wef_role": "Information security analysts",
+"list": "fastest_pct",
+"isco4": "2529",
+"source": "WEF FoJ 2027 Fig 2.1",
+"occupations": [
+{
+"isco": "2529",
+"title": "Database and network professionals not elsewhere classified",
+"e2030": 0.793
+}
+]
+},
+{
+"wef_role": "Mathematicians, actuaries and statisticians",
+"list": "fastest_pct",
+"isco4": "2120",
+"source": "WEF FoJ 2027 Fig 2.1",
+"occupations": [
+{
+"isco": "2120",
+"title": "Mathematicians, actuaries and statisticians",
+"e2030": 0.85
+}
+]
+},
+{
+"wef_role": "Nurses",
+"list": "fastest_pct;largest_abs",
+"isco4": "2221",
+"source": "WEF FoJ 2027 Fig 2.1 and 2.3",
+"occupations": [
+{
+"isco": "2221",
+"title": "Nursing professionals",
+"e2030": 0.647
+}
+]
+},
+{
+"wef_role": "Full stack engineers",
+"list": "fastest_pct",
+"isco4": "2512",
+"source": "WEF FoJ 2027 Fig 2.1",
+"occupations": [
+{
+"isco": "2512",
+"title": "Software developers",
+"e2030": 0.866
+}
+]
+},
+{
+"wef_role": "Big data specialists",
+"list": "fastest_pct",
+"isco4": "2521",
+"source": "WEF FoJ 2027 Fig 2.1",
+"occupations": [
+{
+"isco": "2521",
+"title": "Database designers and administrators",
+"e2030": 0.909
+}
+]
+},
+{
+"wef_role": "Broadcasting technicians",
+"list": "fastest_pct",
+"isco4": "3521",
+"source": "WEF FoJ 2027 Fig 2.1",
+"occupations": [
+{
+"isco": "3521",
+"title": "Broadcasting and audio-visual technicians",
+"e2030": 0.726
+}
+]
+},
+{
+"wef_role": "Autonomous and electric vehicle specialists",
+"list": "fastest_pct",
+"isco4": "2144",
+"source": "WEF FoJ 2027 Fig 2.1",
+"occupations": [
+{
+"isco": "2144",
+"title": "Mechanical engineers",
+"e2030": 0.746
+}
+]
+},
+{
+"wef_role": "Solar energy installation and system engineers",
+"list": "fastest_pct",
+"isco4": "2151",
+"source": "WEF FoJ 2027 Fig 2.1",
+"occupations": [
+{
+"isco": "2151",
+"title": "Electrical engineers",
+"e2030": 0.766
+}
+]
+},
+{
+"wef_role": "Data analysts and scientists",
+"list": "fastest_pct",
+"isco4": "2120",
+"source": "WEF FoJ 2027 Fig 2.1",
+"occupations": [
+{
+"isco": "2120",
+"title": "Mathematicians, actuaries and statisticians",
+"e2030": 0.85
+}
+]
+},
+{
+"wef_role": "Environmental engineers",
+"list": "fastest_pct",
+"isco4": "2143",
+"source": "WEF FoJ 2027 Fig 2.1",
+"occupations": [
+{
+"isco": "2143",
+"title": "Environmental engineers",
+"e2030": 0.75
+}
+]
+},
+{
+"wef_role": "Agricultural workers",
+"list": "largest_abs",
+"isco4": "6111;9211",
+"source": "WEF FoJ 2027 Fig 2.3 (+12M)",
+"occupations": [
+{
+"isco": "6111",
+"title": "Field crop and vegetable growers",
+"e2030": 0.479
+},
+{
+"isco": "9211",
+"title": "Crop farm labourers",
+"e2030": 0.337
+}
+]
+},
+{
+"wef_role": "Construction trades workers",
+"list": "largest_abs",
+"isco4": "7111;7112;7114;7115;7119;7121;7122;7123;7124;7125;7126",
+"source": "WEF FoJ 2027 Fig 2.3 (+10M)",
+"occupations": [
+{
+"isco": "7111",
+"title": "House builders",
+"e2030": 0.67
+},
+{
+"isco": "7112",
+"title": "Bricklayers and related workers",
+"e2030": 0.35
+},
+{
+"isco": "7114",
+"title": "Concrete placers, concrete finishers and related workers",
+"e2030": 0.653
+},
+{
+"isco": "7115",
+"title": "Carpenters and joiners",
+"e2030": 0.363
+},
+{
+"isco": "7119",
+"title": "Building frame and related trades workers not elsewhere classified",
+"e2030": 0.749
+},
+{
+"isco": "7121",
+"title": "Roofers",
+"e2030": 0.632
+},
+{
+"isco": "7122",
+"title": "Floor layers and tile setters",
+"e2030": 0.789
+},
+{
+"isco": "7123",
+"title": "Plasterers",
+"e2030": 0.783
+},
+{
+"isco": "7124",
+"title": "Insulation workers",
+"e2030": 0.772
+},
+{
+"isco": "7125",
+"title": "Glaziers",
+"e2030": 0.418
+},
+{
+"isco": "7126",
+"title": "Plumbers and pipe fitters",
+"e2030": 0.349
+}
+]
+},
+{
+"wef_role": "Gardeners, horticultural and nursery workers",
+"list": "largest_abs",
+"isco4": "6113",
+"source": "WEF FoJ 2027 Fig 2.3 (+8M)",
+"occupations": [
+{
+"isco": "6113",
+"title": "Gardeners, horticultural and nursery growers",
+"e2030": 0.623
+}
+]
+},
+{
+"wef_role": "Food and beverage serving workers",
+"list": "largest_abs",
+"isco4": "5131;5132",
+"source": "WEF FoJ 2027 Fig 2.3 (+7M)",
+"occupations": [
+{
+"isco": "5131",
+"title": "Waiters",
+"e2030": 0.601
+},
+{
+"isco": "5132",
+"title": "Bartenders",
+"e2030": 0.74
+}
+]
+},
+{
+"wef_role": "Heavy truck and bus drivers",
+"list": "largest_abs",
+"isco4": "8331;8332",
+"source": "WEF FoJ 2027 Fig 2.3",
+"occupations": [
+{
+"isco": "8331",
+"title": "Bus and tram drivers",
+"e2030": 0.81
+},
+{
+"isco": "8332",
+"title": "Heavy truck and lorry drivers",
+"e2030": 0.608
+}
+]
+},
+{
+"wef_role": "Social work and counselling professionals",
+"list": "largest_abs",
+"isco4": "2635",
+"source": "WEF FoJ 2027 Fig 2.3 (+5M)",
+"occupations": [
+{
+"isco": "2635",
+"title": "Social work and counselling professionals",
+"e2030": 0.796
+}
+]
+},
+{
+"wef_role": "Health technologists and technicians",
+"list": "largest_abs",
+"isco4": "3211;3212;3213;3214",
+"source": "WEF FoJ 2027 Fig 2.3 (+4M)",
+"occupations": [
+{
+"isco": "3211",
+"title": "Medical imaging and therapeutic equipment technicians",
+"e2030": 0.78
+},
+{
+"isco": "3212",
+"title": "Medical and pathology laboratory technicians",
+"e2030": 0.719
+},
+{
+"isco": "3213",
+"title": "Pharmaceutical technicians and assistants",
+"e2030": 0.723
+},
+{
+"isco": "3214",
+"title": "Medical and dental prosthetic technicians",
+"e2030": 0.723
+}
+]
+},
+{
+"wef_role": "Food processing workers",
+"list": "largest_abs",
+"isco4": "7511;7512;7513;7514;7515;7516",
+"source": "WEF FoJ 2027 Fig 2.3 (+4M)",
+"occupations": [
+{
+"isco": "7511",
+"title": "Butchers, fishmongers and related food preparers",
+"e2030": 0.563
+},
+{
+"isco": "7512",
+"title": "Bakers, pastry-cooks and confectionery makers",
+"e2030": 0.488
+},
+{
+"isco": "7513",
+"title": "Dairy-products makers",
+"e2030": 0.389
+},
+{
+"isco": "7514",
+"title": "Fruit, vegetable and related preservers",
+"e2030": 0.683
+},
+{
+"isco": "7515",
+"title": "Food and beverage tasters and graders",
+"e2030": 0.872
+},
+{
+"isco": "7516",
+"title": "Tobacco preparers and tobacco products makers",
+"e2030": 0.677
+}
+]
+},
+{
+"wef_role": "Personal care workers",
+"list": "largest_abs",
+"isco4": "5321;5322",
+"source": "WEF FoJ 2027 Fig 2.3 (+4M)",
+"occupations": [
+{
+"isco": "5321",
+"title": "Health care assistants",
+"e2030": 0.58
+},
+{
+"isco": "5322",
+"title": "Home-based personal care workers",
+"e2030": 0.62
+}
+]
+},
+{
+"wef_role": "Fishing and hunting workers",
+"list": "largest_abs",
+"isco4": "6221;6222;6223;6224",
+"source": "WEF FoJ 2027 Fig 2.3 (+3M)",
+"occupations": [
+{
+"isco": "6221",
+"title": "Aquaculture workers",
+"e2030": 0.688
+},
+{
+"isco": "6222",
+"title": "Inland and coastal waters fishery workers",
+"e2030": 0.289
+},
+{
+"isco": "6223",
+"title": "Deep-sea fishery workers",
+"e2030": 0.259
+},
+{
+"isco": "6224",
+"title": "Hunters and trappers",
+"e2030": 0.637
+}
+]
+},
+{
+"wef_role": "Janitors and other building cleaners",
+"list": "largest_abs",
+"isco4": "5151;9112",
+"source": "WEF FoJ 2027 Fig 2.3",
+"occupations": [
+{
+"isco": "5151",
+"title": "Cleaning and housekeeping supervisors in offices, hotels and other establishments",
+"e2030": 0.443
+},
+{
+"isco": "9112",
+"title": "Cleaners and helpers in offices, hotels and other establishments",
+"e2030": 0.315
+}
+]
+}
+],
+"onet_new_tasks": [
+{
+"occupation": "Transportation, Storage, and Distribution Managers",
+"task": "Direct the use of drones and autonomous vehicles for efficient and cost-effective delivery of goods and inventory management.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "1324"
+},
+{
+"occupation": "Construction Managers",
+"task": "Direct how drone technology is used for site inspections and progress monitoring, ensuring accurate and timely project completion.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "1323"
+},
+{
+"occupation": "Government Property Inspectors and Investigators",
+"task": "Use emerging technologies, such as drones, for remote or automated inspections.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "3351"
+},
+{
+"occupation": "Customs Brokers",
+"task": "Submit data for reporting to government agencies.",
+"date": "08/2026",
+"source": "Occupational Expert",
+"isco": "3351"
+},
+{
+"occupation": "Cost Estimators",
+"task": "Use remote sensing technologies or drones to evaluate site conditions when in-person visits are not feasible.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "3339"
+},
+{
+"occupation": "Data Scientists",
+"task": "Interview stakeholders to identify questions or problems to address through data analysis.",
+"date": "08/2026",
+"source": "Occupational Expert",
+"isco": ""
+},
+{
+"occupation": "Landscape Architects",
+"task": "Use drone technology to survey large areas and gather accurate topographical data.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "2162"
+},
+{
+"occupation": "Cartographers and Photogrammetrists",
+"task": "Use drone technology to capture high-resolution images and data for map creation and updating.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "2165"
+},
+{
+"occupation": "Aerospace Engineers",
+"task": "Develop and test autonomous systems for uncrewed aerospace vehicles.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "2144"
+},
+{
+"occupation": "Agricultural Engineers",
+"task": "Use agricultural drones for crop monitoring, irrigation management, and pest control.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "2144"
+},
+{
+"occupation": "Civil Engineers",
+"task": "Use drone technology for site surveying, inspection, and monitoring of infrastructure projects.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "2142"
+},
+{
+"occupation": "Transportation Engineers",
+"task": "Develop plans for integration of drone technology into transportation systems for purposes such as delivery of goods or traffic monitoring.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "2142"
+},
+{
+"occupation": "Mining and Geological Engineers, Including Mining Safety Engineers",
+"task": "Use drone technology for aerial surveys and inspections of mining sites to enhance safety and efficiency.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "2146"
+},
+{
+"occupation": "Petroleum Engineers",
+"task": "Use drone technology for aerial surveying and monitoring of drilling sites.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "2146"
+},
+{
+"occupation": "Wind Energy Engineers",
+"task": "Analyze meteorological data.",
+"date": "07/2012",
+"source": "Incumbent",
+"isco": "2149"
+},
+{
+"occupation": "Wind Energy Engineers",
+"task": "Estimate energy production by analyzing wind data.",
+"date": "07/2012",
+"source": "Incumbent",
+"isco": "2149"
+},
+{
+"occupation": "Architectural and Civil Drafters",
+"task": "Use drone technology to capture aerial views and topographical data for civil engineering projects.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "3118"
+},
+{
+"occupation": "Aerospace Engineering and Operations Technologists and Technicians",
+"task": "Operate, test, and troubleshoot uncrewed aerial systems, commonly known as drones, to ensure optimal performance.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "3115"
+},
+{
+"occupation": "Civil Engineering Technologists and Technicians",
+"task": "Operate drones for site surveying and inspection, providing detailed aerial views of project sites.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "3112"
+},
+{
+"occupation": "Electro-Mechanical and Mechatronics Technologists and Technicians",
+"task": "Program and calibrate drones for specific missions or tasks, ensuring proper functionality and performance.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "3113"
+},
+{
+"occupation": "Non-Destructive Testing Specialists",
+"task": "Operate drones for remote inspection of large or hard-to-reach structures, such as wind turbines, bridges, or tall buildings.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "3115"
+},
+{
+"occupation": "Surveying and Mapping Technicians",
+"task": "Use drone technology to capture aerial images or videos for creating detailed and accurate maps.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "3112"
+},
+{
+"occupation": "Biochemists and Biophysicists",
+"task": "Analyze biochemical or biophysical data.",
+"date": "08/2020",
+"source": "Occupational Expert",
+"isco": "2131"
+},
+{
+"occupation": "Zoologists and Wildlife Biologists",
+"task": "Use advanced technologies, such as GIS, remote sensing, and drone technology, for wildlife tracking, habitat mapping, and population studies.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "2131"
+},
+{
+"occupation": "Remote Sensing Scientists and Technologists",
+"task": "Develop protocols and procedures for planning and executing drone-based remote sensing missions to ensure they comply with standards and requirements.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": ""
+},
+{
+"occupation": "Economists",
+"task": "Construct and manage economic datasets.",
+"date": "08/2024",
+"source": "Occupational Expert",
+"isco": "2631"
+},
+{
+"occupation": "Precision Agriculture Technicians",
+"task": "Operate drone technology to capture aerial imagery and data for crop monitoring and analysis.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "3142"
+},
+{
+"occupation": "Forest and Conservation Technicians",
+"task": "Operate and manage drone technology for aerial surveys and mapping, wildlife monitoring, and forest health assessments.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "3143"
+},
+{
+"occupation": "Forensic Science Technicians",
+"task": "Enter data into databases.",
+"date": "08/2023",
+"source": "Incumbent",
+"isco": "3119"
+},
+{
+"occupation": "Forensic Science Technicians",
+"task": "Operate drones to capture aerial footage or photographs of crime scenes for further analysis.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "3119"
+},
+{
+"occupation": "Remote Sensing Technicians",
+"task": "Operate remote sensing equipment on drones to collect data in areas that are difficult to access or require high-resolution imagery.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "3111"
+},
+{
+"occupation": "Media Technical Directors/Managers",
+"task": "Coordinate the use of drone technology for aerial filming and photography.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "2654"
+},
+{
+"occupation": "Audio and Video Technicians",
+"task": "Operate drones for aerial videography and photography during live events or for pre-recorded material.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "3521"
+},
+{
+"occupation": "Photographers",
+"task": "Operate drones to capture aerial photographs and videos, following all regulatory guidelines.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "3431"
+},
+{
+"occupation": "Camera Operators, Television, Video, and Film",
+"task": "Operate drones to capture aerial or unique angle footage for film, television, or video productions.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "3521"
+},
+{
+"occupation": "First-Line Supervisors of Firefighting and Prevention Workers",
+"task": "Deploy and monitor drones for aerial surveillance and assessment of fire situations.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "3112"
+},
+{
+"occupation": "Forest Fire Inspectors and Prevention Specialists",
+"task": "Operate drones to monitor and assess fire conditions, track fire progress, and identify safe access points for firefighters.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "3119"
+},
+{
+"occupation": "Detectives and Criminal Investigators",
+"task": "Operate drones for aerial surveillance or to gather evidence from difficult to reach locations.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "3355"
+},
+{
+"occupation": "Police Identification and Records Officers",
+"task": "Use drone technology for aerial photography and videography of crime scenes.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "3355"
+},
+{
+"occupation": "Fish and Game Wardens",
+"task": "Operate drones for surveillance of large areas and tracking of wildlife.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "5419"
+},
+{
+"occupation": "Private Detectives and Investigators",
+"task": "Use advanced technology, such as drones, GPS trackers, and surveillance cameras, to facilitate investigations.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "3411"
+},
+{
+"occupation": "Retail Loss Prevention Specialists",
+"task": "Use drone technology for surveillance and loss prevention.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "5419"
+},
+{
+"occupation": "Pesticide Handlers, Sprayers, and Applicators, Vegetation",
+"task": "Use new technology and equipment, such as drones or GPS systems, to apply pesticides more accurately and efficiently.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "7544"
+},
+{
+"occupation": "Receptionists and Information Clerks",
+"task": "Enter and update databases of contact information, such as names, addresses, and phone numbers.",
+"date": "08/2023",
+"source": "Incumbent",
+"isco": "4222"
+},
+{
+"occupation": "Agricultural Equipment Operators",
+"task": "Operate drones to monitor crop health, growth and pest infestations, and apply targeted treatments.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "6111"
+},
+{
+"occupation": "Fishing and Hunting Workers",
+"task": "Operate and maintain drone technology for aerial surveillance of hunting and fishing areas.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "6222"
+},
+{
+"occupation": "Logging Equipment Operators",
+"task": "Operate remote-controlled logging machines and drones for dangerous or hard-to-reach tasks.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "6210"
+},
+{
+"occupation": "Brickmasons and Blockmasons",
+"task": "Use drone technology to inspect and assess the condition of tall structures.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "7112"
+},
+{
+"occupation": "Carpenters",
+"task": "Use drones for site surveying and to inspect hard-to-reach areas of a structure.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "7115"
+},
+{
+"occupation": "Explosives Workers, Ordnance Handling Experts, and Blasters",
+"task": "Operate drones for aerial survey of blast sites and for post-blast damage assessment.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "7542"
+},
+{
+"occupation": "Radio, Cellular, and Tower Equipment Installers and Repairers",
+"task": "Use drone technology to inspect towers and antennas for damage or maintenance needs.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "7422"
+},
+{
+"occupation": "Avionics Technicians",
+"task": "Perform installation, testing, adjustment, and repair of avionics equipment in uncrewed aerial vehicles, such as drones.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "7421"
+},
+{
+"occupation": "Electrical and Electronics Repairers, Powerhouse, Substation, and Relay",
+"task": "Use drones for inspection of high-voltage lines and other hard-to-reach equipment.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "7412"
+},
+{
+"occupation": "Camera and Photographic Equipment Repairers",
+"task": "Repair and calibrate drone cameras and equipment for aerial photography and videography.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "7311"
+},
+{
+"occupation": "Maintenance and Repair Workers, General",
+"task": "Use drones for inspecting roofs, gutters, and other hard-to-reach areas of buildings.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "9622"
+},
+{
+"occupation": "Commercial Pilots",
+"task": "Operate large scale uncrewed aerial vehicles (UAVs) or drones for various commercial purposes, such as aerial photography, surveying land and structures, or monitoring wildlife.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "3153"
+},
+{
+"occupation": "Airfield Operations Specialists",
+"task": "Monitor and manage the operation of drones within the airport airspace to ensure safe aircraft operations.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": ""
+},
+{
+"occupation": "Captains, Mates, and Pilots of Water Vessels",
+"task": "Oversee the use of drones for inspection and maintenance of hard-to-reach parts of the vessel.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "3152"
+},
+{
+"occupation": "Ship Engineers",
+"task": "Use drone technology for ship inspections, maintenance, or other tasks.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "3151"
+},
+{
+"occupation": "Aviation Inspectors",
+"task": "Inspect uncrewed aircraft systems, such as drones, to ensure compliance with safety and operation regulations.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "3257"
+},
+{
+"occupation": "Wellhead Pumpers",
+"task": "Conduct regular inspections of equipment using drones or other advanced technology.",
+"date": "05/2025",
+"source": "AI/SME",
+"isco": "8113"
+}
+]
+}

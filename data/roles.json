@@ -61,6 +61,35 @@
    "from_source": "CNBC International interviewees (NiCE, Interprefy, recruiters)",
    "from_url": "https://www.youtube.com/watch?v=XrdT5fABZto",
    "note": "Interviewees call orchestration a job, a skill and a capability at once, and expect it to become part of most office jobs as people manage several agents each.",
+   "signal": "measured",
+   "routes": [
+    {
+     "title": "From software, solutions or pre-sales work",
+     "detail": "The people CNBC interviewed moved in from pre-sales, software engineering and systems integration: jobs that already mix building with understanding a client's process.",
+     "basis": "published",
+     "source": "CNBC International interviewees (NiCE, Interprefy, recruiters)",
+     "url": "https://www.youtube.com/watch?v=XrdT5fABZto"
+    },
+    {
+     "title": "Automate one real process in your current job",
+     "detail": "Pick a recurring workflow, split it between agents and people, and run it with checks and a person signing off. Most of the role is that judgement, and an internal win is the easiest first evidence.",
+     "basis": "practice"
+    },
+    {
+     "title": "From operations or process roles",
+     "detail": "In this model, policy and planning managers and ICT service managers sit close to the role's tasks; they bring the process mapping and need the agent-building half.",
+     "basis": "model"
+    }
+   ],
+   "proof": [
+    "A public repository with two or more agents handing work to each other, with tests, guardrails and a written account of what still goes to a person",
+    "A before-and-after measure on one process: hours, errors or cost per output"
+   ],
+   "where": [
+    "Banks and insurers (Draup counts agent orchestration in bank postings)",
+    "AI platform vendors' solutions teams",
+    "Consultancies building agent practices"
+   ],
    "feeders": [
     {
      "isco": "2512",
@@ -167,6 +196,37 @@
    "from_source": "Revelio Labs, profiles of people who moved into FDE jobs",
    "from_url": "https://www.reveliolabs.com/news/tech/forward-deployed-engineer-jobs-salary",
    "note": "10% of new FDEs came from AI engineering, itself a new role.",
+   "signal": "measured",
+   "routes": [
+    {
+     "title": "From software engineering",
+     "detail": "Revelio Labs finds software engineers are the largest single source of new FDEs (17% of moves), with about nine years' experience on average.",
+     "basis": "published",
+     "source": "Revelio Labs, profiles of people who moved into FDE jobs",
+     "url": "https://www.reveliolabs.com/news/tech/forward-deployed-engineer-jobs-salary"
+    },
+    {
+     "title": "From solutions architecture or AI engineering",
+     "detail": "Solutions architects (3%) and AI engineers (10%) are the next sources: people already deploying systems for clients.",
+     "basis": "published",
+     "source": "Revelio Labs, profiles of people who moved into FDE jobs",
+     "url": "https://www.reveliolabs.com/news/tech/forward-deployed-engineer-jobs-salary"
+    },
+    {
+     "title": "Show you can ship inside someone else's mess",
+     "detail": "FDEs work in the client's systems and politics. A deployment you did for a real outside user counts for more than a demo.",
+     "basis": "practice"
+    }
+   ],
+   "proof": [
+    "A shipped integration for a real user, with the problem, constraints and result written up",
+    "Code samples that connect a model to an existing system (data, auth, logging)"
+   ],
+   "where": [
+    "AI labs and AI-first software firms (OpenAI pays the most in Revelio's data)",
+    "Data and AI platform companies",
+    "Consultancies with engineering arms"
+   ],
    "feeders": [
     {
      "isco": "2512",
@@ -277,6 +337,34 @@
    "from_source": "LinkedIn Jobs on the Rise 2026 (median 3.7 years' prior experience)",
    "from_url": "https://www.linkedin.com/pulse/linkedin-jobs-rise-2026-25-fastest-growing-roles-us-linkedin-news-dlb1c/",
    "note": null,
+   "signal": "measured",
+   "routes": [
+    {
+     "title": "From software engineering, data science or full-stack work",
+     "detail": "These are the top prior jobs in LinkedIn's data, with a median of 3.7 years' prior experience.",
+     "basis": "published",
+     "source": "LinkedIn Jobs on the Rise 2026 (median 3.7 years' prior experience)",
+     "url": "https://www.linkedin.com/pulse/linkedin-jobs-rise-2026-25-fastest-growing-roles-us-linkedin-news-dlb1c/"
+    },
+    {
+     "title": "Add retrieval, evaluation and deployment to what you build",
+     "detail": "The skills LinkedIn lists (LangChain, RAG, PyTorch) sit on top of normal engineering; the gap is usually evaluation and running models in production.",
+     "basis": "practice"
+    },
+    {
+     "title": "From quantitative science",
+     "detail": "In this model mathematicians, actuaries and physicists are among the closest occupations; they need software practice more than maths.",
+     "basis": "model"
+    }
+   ],
+   "proof": [
+    "An application in production or public use with retrieval and an evaluation set",
+    "Open-source contributions to model tooling"
+   ],
+   "where": [
+    "Tech companies of every size",
+    "AI teams inside banks, insurers and retailers"
+   ],
    "feeders": [
     {
      "isco": "2512",
@@ -386,6 +474,37 @@
    "from_source": "LinkedIn Jobs on the Rise 2026",
    "from_url": "https://www.linkedin.com/pulse/linkedin-jobs-rise-2026-25-fastest-growing-roles-us-linkedin-news-dlb1c/",
    "note": null,
+   "signal": "measured",
+   "routes": [
+    {
+     "title": "From founding a company, software or product management",
+     "detail": "LinkedIn's most common prior jobs; people average 8.2 years' experience, so this is a mid-career move.",
+     "basis": "published",
+     "source": "LinkedIn Jobs on the Rise 2026",
+     "url": "https://www.linkedin.com/pulse/linkedin-jobs-rise-2026-25-fastest-growing-roles-us-linkedin-news-dlb1c/"
+    },
+    {
+     "title": "Lead one AI change inside your organisation",
+     "detail": "Indeed finds 63% of these postings are outside tech, so an adoption you led in a hospital, bank or retailer is directly relevant.",
+     "basis": "source",
+     "source": "Indeed Hiring Lab, Jul 2026",
+     "url": "https://hiringlab.indeed.com/2026/07/08/ai-is-no-longer-just-a-tech-occupation-story/"
+    },
+    {
+     "title": "Go independent or fractional",
+     "detail": "Many small firms buy this as a few days a month; a narrow sector focus and two client results get you started.",
+     "basis": "practice"
+    }
+   ],
+   "proof": [
+    "Two client or internal cases with the problem, what changed, and a measured result",
+    "A short public note on AI in one sector"
+   ],
+   "where": [
+    "Consultancies and Big Four advisory",
+    "In-house strategy or transformation teams outside tech",
+    "Fractional and interim marketplaces"
+   ],
    "feeders": [
     {
      "isco": "1213",
@@ -474,6 +593,33 @@
    "from_source": null,
    "from_url": null,
    "note": "No published data yet on where these hires come from; the matches below are this model's task-text estimate only.",
+   "signal": "measured",
+   "routes": [
+    {
+     "title": "From risk, compliance, audit or privacy",
+     "detail": "In this model accountants, tax officials and senior government officials sit close to the role's tasks; they bring control frameworks and need AI fluency.",
+     "basis": "model"
+    },
+    {
+     "title": "Learn the rules your sector must meet",
+     "detail": "The EU AI Act, ISO/IEC 42001 and NIST's AI Risk Management Framework are what employers ask about; pair one with hands-on testing of a model.",
+     "basis": "practice"
+    },
+    {
+     "title": "Own AI risk where you already are",
+     "detail": "Draft your team's AI use policy or model inventory. It is the work of the role, and few organisations have anyone doing it yet.",
+     "basis": "practice"
+    }
+   ],
+   "proof": [
+    "An AI risk assessment or model inventory for a real system",
+    "A written policy, with how it is checked"
+   ],
+   "where": [
+    "Banks and insurers (Draup: responsible AI references up 657%)",
+    "Regulators and government",
+    "Large firms' risk and compliance teams"
+   ],
    "feeders": [
     {
      "isco": "2411",
@@ -584,6 +730,34 @@
    "from_source": "LinkedIn Jobs on the Rise 2026",
    "from_url": "https://www.linkedin.com/pulse/linkedin-jobs-rise-2026-25-fastest-growing-roles-us-linkedin-news-dlb1c/",
    "note": "Much of this work is paid per task rather than salaried, and the work AI can check for itself will shrink, so treat it as a bridge more than a destination.",
+   "signal": "measured",
+   "routes": [
+    {
+     "title": "From writing, editing or analysis",
+     "detail": "LinkedIn's top prior jobs are content manager, editor and data analyst.",
+     "basis": "published",
+     "source": "LinkedIn Jobs on the Rise 2026",
+     "url": "https://www.linkedin.com/pulse/linkedin-jobs-rise-2026-25-fastest-growing-roles-us-linkedin-news-dlb1c/"
+    },
+    {
+     "title": "Use subject expertise",
+     "detail": "Evaluation of medical, legal, coding or finance answers pays more than general labelling; specialist platforms test you on your field.",
+     "basis": "practice"
+    },
+    {
+     "title": "Treat it as a bridge",
+     "detail": "The work AI can check for itself will shrink; use it to move toward evaluation design or quality lead roles.",
+     "basis": "practice"
+    }
+   ],
+   "proof": [
+    "Passed qualification tests on an evaluation platform",
+    "A small, careful evaluation set for one task"
+   ],
+   "where": [
+    "AI data and evaluation platforms",
+    "AI labs' evaluation teams"
+   ],
    "feeders": [
     {
      "isco": "2641",
@@ -671,6 +845,28 @@
    "from_source": null,
    "from_url": null,
    "note": "Indeed gives no counts for this cluster.",
+   "signal": "measured",
+   "routes": [
+    {
+     "title": "From teaching, training or coaching",
+     "detail": "In this model training and staff development professionals, IT trainers and teachers are the closest occupations.",
+     "basis": "model"
+    },
+    {
+     "title": "Teach one tool to one team first",
+     "detail": "Run a short course inside your organisation and measure what people do differently afterwards; that record is what hiring teams look for.",
+     "basis": "practice"
+    }
+   ],
+   "proof": [
+    "A course or workshop you ran, with participant results",
+    "Public teaching material"
+   ],
+   "where": [
+    "Corporate learning and HR teams",
+    "Universities and business schools",
+    "AI vendors' customer-education teams"
+   ],
    "feeders": [
     {
      "isco": "2424",
@@ -758,6 +954,32 @@
    "from_source": null,
    "from_url": null,
    "note": "Robots do little of this yet: the Stanford AI Index 2026 puts robots at 12% success on real household tasks.",
+   "signal": "measured",
+   "routes": [
+    {
+     "title": "From electrical, mechanical or electronics trades",
+     "detail": "In this model electronics and electrical mechanics are the closest occupations.",
+     "basis": "model"
+    },
+    {
+     "title": "From IT support and networking",
+     "detail": "Network and systems technicians add the hardware and facilities side.",
+     "basis": "model"
+    },
+    {
+     "title": "Use vendor and trade certificates",
+     "detail": "Employers ask for electrical licences and hardware certificates more than degrees.",
+     "basis": "practice"
+    }
+   ],
+   "proof": [
+    "A trade licence or hardware certificate",
+    "Shift or facilities experience"
+   ],
+   "where": [
+    "Hyperscalers and colocation operators",
+    "Electrical and facilities contractors"
+   ],
    "feeders": [
     {
      "isco": "7421",
@@ -816,11 +1038,751 @@
      "human_left_agi": 0.561
     }
    ]
+  },
+  {
+   "slug": "ai-ops-lead",
+   "name": "AI operations lead",
+   "signal": "early",
+   "also": "AI chief of staff, head of AI operations, agent operations lead",
+   "what": "Runs a business's initiatives through AI agents: launches new work, keeps many activities moving at once, and uses agents the way an executive uses a chief of staff, to prepare, follow up, draft and report. Part manager, part builder: the person sets priorities and signs off, the agents do the legwork.",
+   "tasks": [
+    "Planning, directing and coordinating several business initiatives and projects at the same time",
+    "Identifying operational bottlenecks and redesigning workflows so that routine steps are performed by software agents",
+    "Building and configuring automated workflows and internal tools that connect business applications and data",
+    "Monitoring progress, reviewing outputs and reporting results and risks to senior management",
+    "Training and coaching staff in other departments to use AI tools in their work"
+   ],
+   "evidence": [
+    {
+     "figure": null,
+     "text": "GC AI hired an AI chief of staff to build agentic infrastructure, set AI tooling strategy and ship internal apps for the whole company.",
+     "source": "Built In Chicago, GC AI posting (closed 2026)",
+     "url": "https://www.builtinchicago.org/job/head-agent-ops/8923358"
+    },
+    {
+     "figure": null,
+     "text": "Geordie AI's agent operations lead finds bottlenecks across teams and builds multi-agent workflows to remove them.",
+     "source": "General Catalyst job board, Geordie AI posting (closed)",
+     "url": "https://jobs.generalcatalyst.com/companies/geordie-ai-2/jobs/84468288-agent-operations-lead"
+    },
+    {
+     "figure": "8.3%",
+     "text": "of US job titles on Indeed now mention AI; operations and account managers are among the jobs moving into AI work. Context, not a count for this role.",
+     "source": "Indeed Hiring Lab, Jul 2026",
+     "url": "https://hiringlab.indeed.com/2026/07/08/ai-is-no-longer-just-a-tech-occupation-story/"
+    }
+   ],
+   "pay": "One posting: $175,000 to $275,000 plus equity (GC AI, via Built In Chicago). No market data yet.",
+   "skills": [
+    "Running several initiatives and teams at once",
+    "Building agent workflows (MCP, Claude Code, n8n, Zapier or LangGraph are named in postings)",
+    "Coaching other teams to use AI"
+   ],
+   "from_titles": [],
+   "from_source": null,
+   "from_url": null,
+   "note": "No labour-market source counts this title yet. It mostly appears at AI-native startups, and the same work is spreading inside operations, chief-of-staff and business-operations jobs under their old names.",
+   "routes": [
+    {
+     "title": "Automate your own operating rhythm first",
+     "detail": "Both postings ask for shipped automation, not plans: build agents that run your own reporting, follow-ups and planning, and show the hours they save.",
+     "basis": "source",
+     "source": "Geordie AI and GC AI postings",
+     "url": "https://jobs.generalcatalyst.com/companies/geordie-ai-2/jobs/84468288-agent-operations-lead"
+    },
+    {
+     "title": "From chief of staff, business operations or revenue operations",
+     "detail": "These jobs already coordinate many workstreams; adding agent-building turns them into this role. No published data yet on who gets hired.",
+     "basis": "practice"
+    },
+    {
+     "title": "Become the person who teaches others",
+     "detail": "Both postings include coaching other teams on AI tools, so running internal AI training is direct evidence.",
+     "basis": "source",
+     "source": "Geordie AI and GC AI postings",
+     "url": "https://www.builtinchicago.org/job/head-agent-ops/8923358"
+    },
+    {
+     "title": "Join an AI-native startup as a generalist",
+     "detail": "Most early postings are at small AI companies, where one person covers operations across teams.",
+     "basis": "practice"
+    }
+   ],
+   "proof": [
+    "A written account of a multi-agent workflow you run, with what it does, what a person still decides, and time saved",
+    "Internal tools other teams actually use"
+   ],
+   "where": [
+    "VC portfolio job boards (General Catalyst, Accel)",
+    "Built In and Wellfound",
+    "AI-native startups' own careers pages"
+   ],
+   "feeders": [
+    {
+     "isco": "1219",
+     "title": "Business services and administration managers not elsewhere classified",
+     "similarity": 0.172,
+     "e2030": 0.789,
+     "human_left_agi": 0.2
+    },
+    {
+     "isco": "1213",
+     "title": "Policy and planning managers",
+     "similarity": 0.163,
+     "e2030": 0.817,
+     "human_left_agi": 0.167
+    },
+    {
+     "isco": "1120",
+     "title": "Managing directors and chief executives",
+     "similarity": 0.162,
+     "e2030": 0.76,
+     "human_left_agi": 0.227
+    },
+    {
+     "isco": "1212",
+     "title": "Human resource managers",
+     "similarity": 0.161,
+     "e2030": 0.801,
+     "human_left_agi": 0.182
+    },
+    {
+     "isco": "1211",
+     "title": "Finance managers",
+     "similarity": 0.137,
+     "e2030": 0.797,
+     "human_left_agi": 0.188
+    },
+    {
+     "isco": "2519",
+     "title": "Software and applications developers and analysts not elsewhere classified",
+     "similarity": 0.136,
+     "e2030": 0.891,
+     "human_left_agi": 0.1
+    },
+    {
+     "isco": "1323",
+     "title": "Construction managers",
+     "similarity": 0.135,
+     "e2030": 0.802,
+     "human_left_agi": 0.182
+    },
+    {
+     "isco": "2512",
+     "title": "Software developers",
+     "similarity": 0.13,
+     "e2030": 0.866,
+     "human_left_agi": 0.125
+    }
+   ]
+  },
+  {
+   "slug": "gtm-engineer",
+   "name": "GTM engineer (AI growth and revenue)",
+   "signal": "measured",
+   "also": "growth engineer, AI revenue operations, go-to-market engineer",
+   "what": "Builds the automated machinery behind sales and marketing: data enrichment, lead scoring, AI-written outreach and the workflows that connect them. Revenue work done as engineering rather than headcount.",
+   "tasks": [
+    "Building automated workflows that find, research and score sales prospects using data and AI tools",
+    "Designing and testing marketing and sales outreach campaigns and measuring their results",
+    "Integrating customer relationship management systems with data sources and applications",
+    "Analysing sales and marketing data to identify opportunities for revenue growth",
+    "Writing scripts and queries to clean, enrich and manage customer and market data"
+   ],
+   "evidence": [
+    {
+     "figure": "+205%",
+     "text": "new GTM engineer and revenue operations postings, Jan-Sep 2025 against a year earlier (the two are counted together); median posted salary $127,500.",
+     "source": "Bloomberry, analysis of 1,000 GTM engineering jobs (vendor data), Nov 2026",
+     "url": "https://bloomberry.com/blog/i-analyzed-1000-gtm-engineering-jobs/"
+    },
+    {
+     "figure": "$170,000",
+     "text": "median posted base pay midpoint across 69 US GTM engineer roles at 59 companies; 33 of them reached $200,000 or more.",
+     "source": "AI Eating The World, Dec 2026 (self-published)",
+     "url": "https://www.aieatingtheworld.com/articles/gtm-engineer-salary"
+    },
+    {
+     "figure": "290 to 2,930",
+     "text": "GTM engineer openings counted between June and November 2025 across LinkedIn, Slack and Upwork.",
+     "source": "Clay Community post, Nov 2025 (self-reported, no method)",
+     "url": "https://community.clay.com/x/content-and-events/msg_iI3K8n3m1QVY/comprehensive-gtm-engineer-market-analysis-2930-jo"
+    }
+   ],
+   "pay": "Posted base pay ranges from about $86,000 (ZoomInfo, low end) to $405,000 (Anthropic, high end); median $127,500 (Bloomberry) to $170,000 (AI Eating The World).",
+   "skills": [
+    "Clay (named in over 90% of GTM engineer profiles)",
+    "SQL and Python (each in 38% of postings)",
+    "Sales and marketing process knowledge"
+   ],
+   "from_titles": [
+    {
+     "title": "Sales or business development representative",
+     "isco": "3322",
+     "model_rank": 231
+    },
+    {
+     "title": "Sales, marketing or revenue operations",
+     "isco": "2431",
+     "model_rank": 1
+    },
+    {
+     "title": "Early-stage startup generalist",
+     "isco": null
+    },
+    {
+     "title": "Software engineer or data analyst (rarest)",
+     "isco": null
+    }
+   ],
+   "from_source": "Bloomberry, 100 LinkedIn profiles of current GTM engineers",
+   "from_url": "https://bloomberry.com/blog/i-analyzed-1000-gtm-engineering-jobs/",
+   "note": "All demand figures come from vendors and practitioners, not statistical agencies, and the fastest growth figure mixes in revenue operations.",
+   "routes": [
+    {
+     "title": "From sales development",
+     "detail": "Bloomberry finds the most common prior job is sales or business development representative.",
+     "basis": "published",
+     "source": "Bloomberry, 100 LinkedIn profiles of current GTM engineers",
+     "url": "https://bloomberry.com/blog/i-analyzed-1000-gtm-engineering-jobs/"
+    },
+    {
+     "title": "From sales, marketing or revenue operations",
+     "detail": "The second most common background: people who already ran the tools and data behind a sales team.",
+     "basis": "published",
+     "source": "Bloomberry, 100 LinkedIn profiles of current GTM engineers",
+     "url": "https://bloomberry.com/blog/i-analyzed-1000-gtm-engineering-jobs/"
+    },
+    {
+     "title": "Learn the stack postings name",
+     "detail": "Clay appears in over 90% of profiles; SQL and Python each in 38% of postings.",
+     "basis": "source",
+     "source": "Bloomberry",
+     "url": "https://bloomberry.com/blog/i-analyzed-1000-gtm-engineering-jobs/"
+    },
+    {
+     "title": "Freelance first",
+     "detail": "Clay's community shows a large freelance and remote market; a few paid client builds make a portfolio.",
+     "basis": "practice"
+    }
+   ],
+   "proof": [
+    "A working outbound or enrichment workflow with its reply or conversion rate",
+    "Before-and-after pipeline numbers from a campaign you built"
+   ],
+   "where": [
+    "SaaS and AI startups' Greenhouse, Ashby and Lever boards",
+    "Clay community and Slack groups",
+    "Upwork for freelance work"
+   ],
+   "feeders": [
+    {
+     "isco": "2431",
+     "title": "Advertising and marketing professionals",
+     "similarity": 0.322,
+     "e2030": 0.881,
+     "human_left_agi": 0.111
+    },
+    {
+     "isco": "1221",
+     "title": "Sales and marketing managers",
+     "similarity": 0.266,
+     "e2030": 0.801,
+     "human_left_agi": 0.188
+    },
+    {
+     "isco": "2521",
+     "title": "Database designers and administrators",
+     "similarity": 0.178,
+     "e2030": 0.854,
+     "human_left_agi": 0.139
+    },
+    {
+     "isco": "5244",
+     "title": "Contact centre salespersons",
+     "similarity": 0.177,
+     "e2030": 0.846,
+     "human_left_agi": 0.148
+    },
+    {
+     "isco": "2433",
+     "title": "Technical and medical sales professionals (excluding ICT)",
+     "similarity": 0.155,
+     "e2030": 0.825,
+     "human_left_agi": 0.167
+    },
+    {
+     "isco": "5223",
+     "title": "Shop sales assistants",
+     "similarity": 0.137,
+     "e2030": 0.722,
+     "human_left_agi": 0.268
+    },
+    {
+     "isco": "2519",
+     "title": "Software and applications developers and analysts not elsewhere classified",
+     "similarity": 0.116,
+     "e2030": 0.891,
+     "human_left_agi": 0.1
+    },
+    {
+     "isco": "7543",
+     "title": "Product graders and testers (excluding foods and beverages)",
+     "similarity": 0.115,
+     "e2030": 0.67,
+     "human_left_agi": 0.315
+    }
+   ]
+  },
+  {
+   "slug": "ai-product-manager",
+   "name": "AI product manager and builder",
+   "signal": "measured",
+   "also": "AI builder, product engineer (AI), AI product lead",
+   "what": "Decides what an AI product should do and gets it built, often building working versions personally. Newer \"AI builder\" titles sit between product management and engineering.",
+   "tasks": [
+    "Determining software product requirements and functional specifications in consultation with business managers and users",
+    "Designing, prototyping and testing software applications and features that use artificial intelligence models",
+    "Planning and directing the development of software products and coordinating programmers, designers and data specialists",
+    "Evaluating software performance and quality and deciding on modifications and improvements",
+    "Researching markets and competing products to define product development strategy"
+   ],
+   "evidence": [
+    {
+     "figure": "+89.7%",
+     "text": "growth in AI product manager postings, the sixth fastest-growing AI title, May 2024 to April 2025, across more than 4 million postings in design, engineering and manufacturing industries.",
+     "source": "Autodesk AI Jobs Report 2026 (GlobalData data), Jun 2026",
+     "url": "https://adsknews.autodesk.com/app/uploads/2026/06/AI-jobs-report-2026.pdf"
+    },
+    {
+     "figure": "688",
+     "text": "open AI product manager roles out of more than 6,000 open product roles, counted by TrueUp.",
+     "source": "Lenny's Newsletter, May 2025",
+     "url": "https://www.lennysnewsletter.com/i/162496793/2-ai-roles-are-exploding"
+    },
+    {
+     "figure": "7,300+",
+     "text": "open product manager roles in early 2026, about 75% above the 2023 low and the most since 2022.",
+     "source": "Lenny's Newsletter, State of product jobs 2026, Mar 2026",
+     "url": "https://www.lennysnewsletter.com/p/state-of-product-jobs-2026"
+    }
+   ],
+   "pay": null,
+   "skills": [
+    "Working with large language models (the most-named skill in product job descriptions)",
+    "Prototyping working versions yourself",
+    "Evaluating AI output quality"
+   ],
+   "from_titles": [],
+   "from_source": null,
+   "from_url": null,
+   "note": "No published data yet on where AI product managers come from, and no posted pay was verified.",
+   "routes": [
+    {
+     "title": "From product management",
+     "detail": "Product managers who add hands-on AI building move into AI product roles at the same companies.",
+     "basis": "practice"
+    },
+    {
+     "title": "From software or data work",
+     "detail": "In this model, software developers and analysts sit close to the role's tasks; they need the customer and strategy side.",
+     "basis": "model"
+    },
+    {
+     "title": "Ship small AI products in public",
+     "detail": "\"AI builder\" postings ask for things you built; a few working apps with users count for more than certificates.",
+     "basis": "practice"
+    }
+   ],
+   "proof": [
+    "Two or three AI products or prototypes with real users",
+    "A written evaluation of where your product's AI is right and wrong"
+   ],
+   "where": [
+    "AI-native companies (about a third of AI roles are in the Bay Area, per Lenny's Newsletter)",
+    "VC portfolio job boards",
+    "Greenhouse and Ashby boards"
+   ],
+   "feeders": [
+    {
+     "isco": "2512",
+     "title": "Software developers",
+     "similarity": 0.309,
+     "e2030": 0.866,
+     "human_left_agi": 0.125
+    },
+    {
+     "isco": "2523",
+     "title": "Computer network professionals",
+     "similarity": 0.204,
+     "e2030": 0.857,
+     "human_left_agi": 0.134
+    },
+    {
+     "isco": "3513",
+     "title": "Computer network and systems technicians",
+     "similarity": 0.187,
+     "e2030": 0.902,
+     "human_left_agi": 0.083
+    },
+    {
+     "isco": "2522",
+     "title": "Systems administrators",
+     "similarity": 0.181,
+     "e2030": 0.892,
+     "human_left_agi": 0.1
+    },
+    {
+     "isco": "2519",
+     "title": "Software and applications developers and analysts not elsewhere classified",
+     "similarity": 0.18,
+     "e2030": 0.891,
+     "human_left_agi": 0.1
+    },
+    {
+     "isco": "3512",
+     "title": "Information and communications technology user support technicians",
+     "similarity": 0.179,
+     "e2030": 0.786,
+     "human_left_agi": 0.206
+    },
+    {
+     "isco": "5221",
+     "title": "Shop keepers",
+     "similarity": 0.172,
+     "e2030": 0.776,
+     "human_left_agi": 0.214
+    },
+    {
+     "isco": "1330",
+     "title": "Information and communications technology service managers",
+     "similarity": 0.171,
+     "e2030": 0.808,
+     "human_left_agi": 0.182
+    }
+   ]
+  },
+  {
+   "slug": "venture-builder",
+   "name": "Venture builder",
+   "signal": "early",
+   "also": "entrepreneur in residence, venture studio partner, founder in residence",
+   "what": "Starts and grows new companies inside a venture studio, a corporate venturing unit or a fund: finds the problem, builds the first product and team, and hands over or stays as founder. AI lets one person get much further before hiring.",
+   "tasks": [
+    "Identifying new business opportunities and researching markets, competitors and demand for new enterprises",
+    "Developing business plans, financial forecasts and models for new enterprises",
+    "Developing and testing first versions of products and services with prospective clients",
+    "Recruiting founding staff and raising capital from investors",
+    "Planning, directing and coordinating the operations of new enterprises until permanent management is appointed"
+   ],
+   "evidence": [
+    {
+     "figure": "#9",
+     "text": "Founder is the ninth fastest-growing job title in the US in LinkedIn's 2026 list.",
+     "source": "LinkedIn Jobs on the Rise 2026, as reported by Allwork.Space, Jan 2026",
+     "url": "https://allwork.space/2026/01/linkedin-reveals-25-fastest-growing-jobs-for-2026"
+    },
+    {
+     "figure": "#12",
+     "text": "Venture partner ranks twelfth on the same list, with a median 6.3 years' prior experience.",
+     "source": "LinkedIn Jobs on the Rise 2026, as reported by Allwork.Space, Jan 2026",
+     "url": "https://allwork.space/2026/01/linkedin-reveals-25-fastest-growing-jobs-for-2026"
+    },
+    {
+     "figure": null,
+     "text": "Human Agency's studio asks entrepreneur-in-residence applicants for proof of something they built, generalist range plus one hard skill, and AI-native building experience.",
+     "source": "Human Agency posting on Greenhouse",
+     "url": "https://job-boards.greenhouse.io/humanagency/jobs/7657869003"
+    }
+   ],
+   "pay": null,
+   "skills": [
+    "Generalist range across strategy, product and sales",
+    "One hard skill: code, design or selling",
+    "Building with AI tools"
+   ],
+   "from_titles": [],
+   "from_source": null,
+   "from_url": null,
+   "note": "Counts of venture studios vary widely between sources, and many entrepreneur-in-residence roles pay mostly in equity.",
+   "routes": [
+    {
+     "title": "Bring proof of something you built",
+     "detail": "Studios ask for a repository, a live product or a case study before they talk to you.",
+     "basis": "source",
+     "source": "Human Agency posting",
+     "url": "https://job-boards.greenhouse.io/humanagency/jobs/7657869003"
+    },
+    {
+     "title": "From founding or early-stage operating roles",
+     "detail": "Founders and startup operators are the obvious pool; LinkedIn ranks both founder and venture partner among the fastest-growing titles.",
+     "basis": "source",
+     "source": "LinkedIn Jobs on the Rise 2026, via Allwork.Space",
+     "url": "https://allwork.space/2026/01/linkedin-reveals-25-fastest-growing-jobs-for-2026"
+    },
+    {
+     "title": "Start part-time: scout, mentor or entrepreneur in residence",
+     "detail": "Accelerator mentoring and school EIR roles build the network that studio and venture-partner seats are filled from.",
+     "basis": "practice"
+    },
+    {
+     "title": "Expect equity-heavy pay",
+     "detail": "Many studio co-founder roles pay mainly in equity; know your cash floor before you start.",
+     "basis": "practice"
+    }
+   ],
+   "proof": [
+    "A company or product you started, with customers or revenue",
+    "A venture memo: market size, model and first test for a new idea"
+   ],
+   "where": [
+    "Venture studios' Greenhouse and Workable boards",
+    "Built In and Wellfound",
+    "VC job boards and accelerator networks"
+   ],
+   "feeders": [
+    {
+     "isco": "2431",
+     "title": "Advertising and marketing professionals",
+     "similarity": 0.196,
+     "e2030": 0.881,
+     "human_left_agi": 0.111
+    },
+    {
+     "isco": "2511",
+     "title": "Systems analysts",
+     "similarity": 0.171,
+     "e2030": 0.847,
+     "human_left_agi": 0.143
+    },
+    {
+     "isco": "1321",
+     "title": "Manufacturing managers",
+     "similarity": 0.159,
+     "e2030": 0.818,
+     "human_left_agi": 0.167
+    },
+    {
+     "isco": "1219",
+     "title": "Business services and administration managers not elsewhere classified",
+     "similarity": 0.159,
+     "e2030": 0.789,
+     "human_left_agi": 0.2
+    },
+    {
+     "isco": "2433",
+     "title": "Technical and medical sales professionals (excluding ICT)",
+     "similarity": 0.155,
+     "e2030": 0.825,
+     "human_left_agi": 0.167
+    },
+    {
+     "isco": "2411",
+     "title": "Accountants",
+     "similarity": 0.151,
+     "e2030": 0.866,
+     "human_left_agi": 0.125
+    },
+    {
+     "isco": "5243",
+     "title": "Door to door salespersons",
+     "similarity": 0.15,
+     "e2030": 0.777,
+     "human_left_agi": 0.214
+    },
+    {
+     "isco": "2512",
+     "title": "Software developers",
+     "similarity": 0.147,
+     "e2030": 0.866,
+     "human_left_agi": 0.125
+    }
+   ]
+  },
+  {
+   "slug": "pe-ai-value",
+   "name": "AI value creation lead (private equity)",
+   "signal": "early",
+   "also": "AI operating partner, head of AI, portfolio AI lead",
+   "what": "Works for an investment firm to raise the value of the companies it owns using AI: picks where AI cuts cost or adds revenue across the portfolio, runs the programmes and measures the result, and checks AI claims in new deals.",
+   "tasks": [
+    "Assessing the operations of portfolio companies to identify where artificial intelligence can reduce costs or increase revenue",
+    "Planning and directing improvement programmes across several companies and reporting financial results to partners and boards",
+    "Evaluating the technology and data of companies considered for investment",
+    "Advising company executives on strategy, organisation and technology investment",
+    "Coordinating engineers, consultants and vendors who deliver the programmes"
+   ],
+   "evidence": [
+    {
+     "figure": "84%",
+     "text": "of private equity firms report having appointed a chief AI officer (82% across private companies).",
+     "source": "EY, US private equity AI insights (Q4 2025 survey wave)",
+     "url": "https://ey.com/en_us/insights/private-equity/us-private-equity-ai-insights"
+    },
+    {
+     "figure": "Nearly 20%",
+     "text": "of portfolio companies had put generative AI into operation with concrete results; Vista runs a central team for 85+ companies.",
+     "source": "Bain, Global Private Equity Report 2025",
+     "url": "https://www.bain.com/insights/field-notes-from-generative-ai-insurgency-global-private-equity-report-2025/"
+    },
+    {
+     "figure": null,
+     "text": "Large firms now place forward-deployed engineers under the AI operating partner, and most offer carried interest to AI hires.",
+     "source": "Heidrick & Struggles, Nov 2026",
+     "url": "https://www.heidrick.com/en/insights/private-equity/private-equity-focus_how-evolving-operating-models-are-changing-ai-leadership"
+    }
+   ],
+   "pay": null,
+   "skills": [
+    "Operating or consulting experience with measurable results",
+    "Judging AI in due diligence",
+    "Running programmes across several companies"
+   ],
+   "from_titles": [
+    {
+     "title": "AI founder or business leader",
+     "isco": "1120",
+     "model_rank": 6
+    },
+    {
+     "title": "Technical product leader",
+     "isco": null
+    },
+    {
+     "title": "Former IT executive",
+     "isco": "1330",
+     "model_rank": 4
+    }
+   ],
+   "from_source": "Korn Ferry, The AI operating partner (three hiring profiles, no counts)",
+   "from_url": "https://kornferry.com/institute/the-ai-operating-partner-the-latest-pe-portfolio-value-creation-role",
+   "note": "Few of these jobs are posted; most are filled through executive search and announced by press release.",
+   "routes": [
+    {
+     "title": "From consulting data and AI practices",
+     "detail": "Named 2026 hires came from Bain, BCG X and LTM.",
+     "basis": "source",
+     "source": "ION Analytics / Mergermarket, Jul 2026",
+     "url": "https://ionanalytics.com/insights/mergermarket/private-equity-seeks-to-institutionalise-internal-ai-capabilities/"
+    },
+    {
+     "title": "From founding or leading an AI company",
+     "detail": "One of Korn Ferry's three hiring profiles.",
+     "basis": "published",
+     "source": "Korn Ferry, The AI operating partner",
+     "url": "https://kornferry.com/institute/the-ai-operating-partner-the-latest-pe-portfolio-value-creation-role"
+    },
+    {
+     "title": "Start as an advisor",
+     "detail": "Korn Ferry notes the role can be part-time or advisory, so an advisory seat with one firm is a way in.",
+     "basis": "published",
+     "source": "Korn Ferry, The AI operating partner",
+     "url": "https://kornferry.com/institute/the-ai-operating-partner-the-latest-pe-portfolio-value-creation-role"
+    },
+    {
+     "title": "Get to know the executive recruiters",
+     "detail": "Search firms fill most of these roles, so a relationship with the PE practice at one firm matters more than job boards.",
+     "basis": "practice"
+    }
+   ],
+   "proof": [
+    "Measured results from AI work across several companies (cost, revenue, time)",
+    "An AI due-diligence memo on a real company"
+   ],
+   "where": [
+    "Executive search firms' private equity practices (Korn Ferry, Heidrick, Egon Zehnder)",
+    "Press releases announcing appointments",
+    "Mid-market PE firms building their first AI team"
+   ],
+   "feeders": [
+    {
+     "isco": "2413",
+     "title": "Financial analysts",
+     "similarity": 0.293,
+     "e2030": 0.898,
+     "human_left_agi": 0.096
+    },
+    {
+     "isco": "2412",
+     "title": "Financial and investment advisers",
+     "similarity": 0.181,
+     "e2030": 0.849,
+     "human_left_agi": 0.144
+    },
+    {
+     "isco": "1211",
+     "title": "Finance managers",
+     "similarity": 0.141,
+     "e2030": 0.797,
+     "human_left_agi": 0.188
+    },
+    {
+     "isco": "1330",
+     "title": "Information and communications technology service managers",
+     "similarity": 0.135,
+     "e2030": 0.808,
+     "human_left_agi": 0.182
+    },
+    {
+     "isco": "2164",
+     "title": "Town and traffic planners",
+     "similarity": 0.133,
+     "e2030": 0.801,
+     "human_left_agi": 0.188
+    },
+    {
+     "isco": "1120",
+     "title": "Managing directors and chief executives",
+     "similarity": 0.133,
+     "e2030": 0.76,
+     "human_left_agi": 0.227
+    },
+    {
+     "isco": "2631",
+     "title": "Economists",
+     "similarity": 0.131,
+     "e2030": 0.87,
+     "human_left_agi": 0.122
+    },
+    {
+     "isco": "1114",
+     "title": "Senior officials of special-interest organizations",
+     "similarity": 0.122,
+     "e2030": 0.818,
+     "human_left_agi": 0.167
+    }
+   ]
   }
  ],
  "context": {
   "text": "Gartner predicted 40% of enterprise applications would include task-specific AI agents by the end of 2026, up from under 5% in late 2025 (as cited by CNBC International). The Stanford AI Index 2026 finds agents deployed in single-digit shares of most business functions, so the demand above is early.",
   "source": "CNBC International, Nov 2026; Stanford HAI AI Index 2026",
   "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report/economy"
+ },
+ "watching": {
+  "text": "Also growing fast, from one source each and within specific industries, so not profiled yet:",
+  "items": [
+   {
+    "name": "AI UX designer",
+    "figure": "+145%",
+    "scope": "design, engineering and manufacturing postings",
+    "source": "Autodesk AI Jobs Report 2026",
+    "url": "https://adsknews.autodesk.com/app/uploads/2026/06/AI-jobs-report-2026.pdf"
+   },
+   {
+    "name": "AI personalisation manager",
+    "figure": "+133%",
+    "scope": "marketing and advertising postings",
+    "source": "Autodesk AI Jobs Report 2026",
+    "url": "https://adsknews.autodesk.com/app/uploads/2026/06/AI-jobs-report-2026.pdf"
+   },
+   {
+    "name": "Multimodal content creator",
+    "figure": "+154%",
+    "scope": "media and entertainment postings",
+    "source": "Autodesk AI Jobs Report 2026",
+    "url": "https://adsknews.autodesk.com/app/uploads/2026/06/AI-jobs-report-2026.pdf"
+   }
+  ]
  }
 }

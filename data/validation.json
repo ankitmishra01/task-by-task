@@ -88,10 +88,10 @@
  ],
  "role_feeders_check": {
   "what": "Where people actually come from (LinkedIn, Revelio, CNBC interviews), mapped to ISCO: does the model rank that occupation among the 10 closest to the new role, out of 427?",
-  "n": 12,
-  "in_top10": 7,
-  "in_top25": 9,
-  "median_rank": 6.5,
+  "n": 16,
+  "in_top10": 10,
+  "in_top25": 12,
+  "median_rank": 5.0,
   "chance_top10": 0.023,
   "items": [
    {
@@ -165,6 +165,30 @@
     "title": "Data analyst",
     "isco": "2120",
     "rank": 137
+   },
+   {
+    "role": "GTM engineer (AI growth and revenue)",
+    "title": "Sales or business development representative",
+    "isco": "3322",
+    "rank": 231
+   },
+   {
+    "role": "GTM engineer (AI growth and revenue)",
+    "title": "Sales, marketing or revenue operations",
+    "isco": "2431",
+    "rank": 1
+   },
+   {
+    "role": "AI value creation lead (private equity)",
+    "title": "AI founder or business leader",
+    "isco": "1120",
+    "rank": 6
+   },
+   {
+    "role": "AI value creation lead (private equity)",
+    "title": "Former IT executive",
+    "isco": "1330",
+    "rank": 4
    }
   ]
  },

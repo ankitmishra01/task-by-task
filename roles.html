@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=d991df72">
+<link rel="stylesheet" href="css/site.css?v=049c3e39">
 </head>
 <body data-page="roles">
 <a class="skip" href="#main">Skip to content</a>
@@ -40,8 +40,8 @@
 <main id="main">
 
 <div class="wrap">
-<h1>New roles: who builds and runs the agents</h1>
-<p class="lede">The jobs growing fastest around AI are about deploying it, running it and answering for it. For each one: what the work is, the evidence for demand, and which of today's jobs lead into it, both as recorded by the people who moved and as this model's task match.</p>
+<h1>New roles, and how to get into them</h1>
+<p class="lede">The jobs growing fastest around AI are about deploying it, running it, selling with it, building ventures on it and answering for it. For each one: what the work is, the evidence for demand, which of today's jobs lead into it, and the routes in. Roles marked <span class="tag-early">Early signal</span> have real postings but no counts yet.</p>
 <div class="kpis">
 <div class="kpi"><div class="v">60x</div><div class="l">Forward-deployed engineer postings since Jan 2025 (Revelio Labs)</div></div>
 <div class="kpi"><div class="v">15x</div><div class="l">AI orchestration and governance postings in four years (Randstad, via CNBC)</div></div>
@@ -49,14 +49,15 @@
 </div>
 <nav class="chips" id="role-chips" aria-label="Roles on this page"></nav>
 <div id="roles"></div>
+<section class="watching" id="watching"></section>
 <h2>How the matches work</h2>
 <p>Each role's task list is written from the sources above in the same style as ILO task statements, then compared with the tasks of all 427 occupations by word overlap (TF-IDF cosine), the same method as "where to go next". It finds jobs whose work already looks like the new role; it does not know about pay, location or hiring.</p>
-<p>We tested it against where people actually came from. Of <b data-v="role_feeders_check.n"></b> published source jobs (LinkedIn, Revelio Labs, CNBC interviews) that map to an ISCO occupation, <b data-v="role_feeders_check.in_top10"></b> rank in the model's 10 closest to the role, out of 427; the median rank is <b data-v="role_feeders_check.median_rank" data-fmt="0"></b>. By chance about 2% would. The misses are telling: pre-sales consultants and founders move into these roles on client and business skills, which task wording does not capture.</p>
+<p>We tested it against where people actually came from. Of <b data-v="role_feeders_check.n"></b> published source jobs (LinkedIn, Revelio Labs, CNBC interviews) that map to an ISCO occupation, <b data-v="role_feeders_check.in_top10"></b> rank in the model's 10 closest to the role, out of 427; the median rank is <b data-v="role_feeders_check.median_rank" data-fmt="0"></b>. By chance about 2% would. The misses are telling: pre-sales consultants, sales development representatives and founders move into these roles on client and selling skills, which task wording does not capture. That is why each role also lists routes from published hiring data, not only the model's matches.</p>
 <p class="note" id="roles-context"></p>
 </div>
 
 <footer class="site">Data as of <span data-meta="as_of"></span>. Sources: ILO, Anthropic Economic Index, METR, O*NET, ILOSTAT, WEF Future of Jobs 2027. <a href="sources.html">Full list</a>. This is an outlook built from public data, not a prediction about any one person's job.</footer>
 </main>
-<script src="js/app.js?v=ca34753d" defer></script>
+<script src="js/app.js?v=dda0e6f6" defer></script>
 </body>
 </html>

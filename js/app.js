@@ -325,16 +325,22 @@
       const ev = r.evidence.map((f) => `<div class="fact"><div class="fig">${esc(f.figure)}</div><p>${esc(f.text)}</p><div class="src"><a href="${esc(f.url)}">${esc(f.source)}</a></div></div>`).join("");
       const from = r.from_titles.length ? `<ul class="plainlist">${r.from_titles.map((f) => `<li>${esc(f.title)}${f.model_rank ? ` <span class="small muted">· model rank ${f.model_rank} of 427</span>` : ""}</li>`).join("")}</ul><p class="small muted">Source: <a href="${esc(r.from_url)}">${esc(r.from_source)}</a></p>` : `<p class="small muted">No published data on where these hires come from yet.</p>`;
       const feed = `<div class="tablewrap"><table class="data"><thead><tr><th>Job today</th><th class="n">Overlap</th><th class="n">AI by 2030</th><th class="n">Human at AGI</th></tr></thead><tbody>${r.feeders.slice(0, 6).map((f) => `<tr><td>${occLink(f.isco, f.title)}</td><td class="n">${pct(f.similarity)}</td><td class="n">${pct(f.e2030)}</td><td class="n">${pct(f.human_left_agi)}</td></tr>`).join("")}</tbody></table></div>`;
+      const basis = (x) => x.basis === "published" ? `<a href="${esc(x.url)}">${esc(x.source)}</a>` : x.basis === "model" ? "Based on this model's closest jobs" : x.basis === "source" ? `<a href="${esc(x.url)}">${esc(x.source)}</a>` : "Common practice, not measured";
+      const how = r.routes ? `<div class="howto"><h3>How to get there</h3>
+          <ul class="routes n${r.routes.length}">${r.routes.map((x) => `<li><b>${esc(x.title)}</b><p>${esc(x.detail)}</p><span class="rsrc">${basis(x)}</span></li>`).join("")}</ul>
+          <div class="grid2 howto-2"><div><h4>Show it with</h4><ul class="plainlist">${r.proof.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>
+          <div><h4>Where to look</h4><ul class="plainlist">${r.where.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div></div></div>` : "";
       return `<section class="role" id="${esc(r.slug)}">
-        <h2>${esc(r.name)}</h2><p class="small muted">Also called: ${esc(r.also)}</p>
+        <h2>${esc(r.name)}${r.signal === "early" ? ` <span class="tag-early" title="Few postings or counts so far">Early signal</span>` : ""}</h2><p class="small muted">Also called: ${esc(r.also)}</p>
         <p>${esc(r.what)}</p>
         <div class="grid2"><div><h3>What the work involves</h3><ul class="plainlist">${r.tasks.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
           <h3>Skills asked for</h3><ul class="plainlist">${r.skills.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>${r.pay ? `<h3>Pay</h3><p class="small">${esc(r.pay)}</p>` : ""}</div>
         <div><h3>Evidence of demand</h3><div class="facts one">${ev}</div></div></div>
-        <h3>Where people come from</h3>${from}<h3>Closest jobs in this model</h3><p class="small muted">Today's occupations whose tasks most resemble this role. Several are jobs where AI could do most of the work by 2030, so the new role is a way up rather than out.</p>${feed}
+        <h3>Where people come from</h3>${from}${how}<h3>Closest jobs in this model</h3><p class="small muted">Today's occupations whose tasks most resemble this role. Several are jobs where AI could do most of the work by 2030, so the new role is a way up rather than out.</p>${feed}
         ${r.note ? `<p class="small">${esc(r.note)}</p>` : ""}
       </section>`;
     }).join("");
+    if (R.watching) $("#watching").innerHTML = `<h2>Also growing</h2><p class="small muted">${esc(R.watching.text)}</p><ul class="plainlist">${R.watching.items.map((w) => `<li><b>${esc(w.name)}</b>: ${esc(w.figure)} in ${esc(w.scope)} (<a href="${esc(w.url)}">${esc(w.source)}</a>)</li>`).join("")}</ul>`;
     const c = R.context; $("#roles-context").innerHTML = `${esc(c.text)} <a href="${esc(c.url)}">${esc(c.source)}</a>`;
     if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
   }

@@ -297,3 +297,16 @@ footer.site { margin-top: 60px; padding-top: 18px; border-top: 1px solid var(--r
 .rc-link p { color: #c9d1e3; }
 .rc-link .rsrc { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .rc-link:hover { background: #22304a; }
+
+/* ---------- roles: how to get there ---------- */
+.tag-early { display: inline-block; vertical-align: middle; font: 600 13px/1 var(--text); color: var(--human); background: var(--human-soft); border: 1px solid #ecd3a8; border-radius: 999px; padding: 5px 10px; margin-left: 8px; letter-spacing: 0; }
+.howto { margin-top: 22px; background: var(--panel); border: 1px solid var(--rule); border-left: 4px solid var(--hands); border-radius: 0 var(--radius-m) var(--radius-m) 0; padding: 6px 22px 18px; }
+.routes { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 22px; }
+.routes li { padding-top: 10px; border-top: 1px solid var(--rule); }
+.routes b { font-family: var(--display); font-weight: 650; font-size: 16.5px; }
+.routes p { margin: 4px 0 6px; font-size: 15.5px; color: var(--ink-2); }
+.howto-2 { margin-top: 10px; }
+.howto h4 { font: 650 15px/1.3 var(--display); margin: 10px 0 4px; }
+.howto .plainlist li { font-size: 15.5px; margin-bottom: .35rem; }
+.routes.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 960px) { .howto { padding: 4px 16px 14px; } .routes, .routes.n3 { grid-template-columns: 1fr; } }

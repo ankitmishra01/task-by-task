@@ -436,25 +436,46 @@
   async function roles() {
     await fillCommon();
     const R = await get("roles.json");
-    $("#role-chips").innerHTML = R.roles.map((r) => `<a class="chip" href="#${esc(r.slug)}">${esc(r.name)}</a>`).join("");
+    const N = 427;
+    const lead = (r) => r.evidence.find((e) => e.figure) || null;
+    const groups = R.groups || [{ name: "", text: "" }];
+    $("#role-index").innerHTML = groups.map((g) => `<div class="rgroup"><h2>${esc(g.name)}</h2><p class="small muted">${esc(g.text)}</p><ul>${R.roles.filter((r) => (r.group || "") === g.name).map((r) => {
+      const e = lead(r);
+      return `<li><a href="#${esc(r.slug)}"><span class="rn">${esc(r.name)}</span>${e ? `<span class="rf"><b>${esc(e.figure)}</b> ${esc(e.source.split(",")[0])}</span>` : `<span class="rf"><span class="tag-early">Early signal</span> postings, no counts yet</span>`}</a></li>`;
+    }).join("")}</ul></div>`).join("");
     const occLink = (c, t) => `<a href="index.html#${esc(c)}">${esc(t)}</a>`;
+    const basis = (x) => x.basis === "published" || x.basis === "source" ? `<a href="${esc(x.url)}">${esc(x.source)}</a>` : x.basis === "model" ? "Based on this model's closest jobs" : "Common practice, not measured";
+    let lastGroup = null;
     $("#roles").innerHTML = R.roles.map((r) => {
-      const ev = r.evidence.map((f) => `<div class="fact"><div class="fig">${esc(f.figure)}</div><p>${esc(f.text)}</p><div class="src"><a href="${esc(f.url)}">${esc(f.source)}</a></div></div>`).join("");
-      const from = r.from_titles.length ? `<ul class="plainlist">${r.from_titles.map((f) => `<li>${esc(f.title)}${f.model_rank ? ` <span class="small muted">· model rank ${f.model_rank} of 427</span>` : ""}</li>`).join("")}</ul><p class="small muted">Source: <a href="${esc(r.from_url)}">${esc(r.from_source)}</a></p>` : `<p class="small muted">No published data on where these hires come from yet.</p>`;
-      const feed = `<div class="tablewrap"><table class="data"><thead><tr><th>Job today</th><th class="n">Overlap</th><th class="n">AI by 2030</th><th class="n">Human at AGI</th></tr></thead><tbody>${r.feeders.slice(0, 6).map((f) => `<tr><td>${occLink(f.isco, f.title)}</td><td class="n">${pct(f.similarity)}</td><td class="n">${pct(f.e2030)}</td><td class="n">${pct(f.human_left_agi)}</td></tr>`).join("")}</tbody></table></div>`;
-      const basis = (x) => x.basis === "published" ? `<a href="${esc(x.url)}">${esc(x.source)}</a>` : x.basis === "model" ? "Based on this model's closest jobs" : x.basis === "source" ? `<a href="${esc(x.url)}">${esc(x.source)}</a>` : "Common practice, not measured";
-      const how = r.routes ? `<div class="howto"><h3>How to get there</h3>
+      const e = lead(r);
+      const ev = r.evidence.map((f) => `<div class="fact">${f.figure ? `<div class="fig">${esc(f.figure)}</div>` : ""}<p>${esc(f.text)}</p><div class="src"><a href="${esc(f.url)}">${esc(f.source)}</a></div></div>`).join("");
+      const from = r.from_titles.length ? `${r.from_titles.map((f) => esc(f.title)).join(", ")} <a class="src" href="${esc(r.from_url)}">${esc(r.from_source)}</a>` : `<span class="muted">No published data yet</span>`;
+      const hi = r.feeders.slice(0, 6).filter((f) => f.e2030 >= 0.5).length >= 4;
+      const feed = `<details class="feeders"><summary>Closest of today's jobs by tasks (model estimate)</summary>
+        <p class="small muted">Occupations whose ILO task lists read most like this role's tasks. The match score runs from 0 (no shared wording) to 1 (identical).${hi ? " Most of them are jobs where AI could do most of the work by 2030, so this role is a way up rather than out." : ""}</p>
+        <div class="tablewrap"><table class="data"><thead><tr><th>Job today</th><th class="n">Task match</th><th class="n">AI by 2030</th><th class="n">Human at AGI</th></tr></thead><tbody>${r.feeders.slice(0, 6).map((f) => `<tr><td>${occLink(f.isco, f.title)}</td><td class="n">${f.similarity.toFixed(2)}</td><td class="n">${pct(f.e2030)}</td><td class="n">${pct(f.human_left_agi)}</td></tr>`).join("")}</tbody></table></div>
+        ${r.from_titles.some((f) => f.model_rank) ? `<p class="small muted">Published source jobs in this model's ranking of 427: ${r.from_titles.filter((f) => f.model_rank).map((f) => `${esc(f.title)} ${f.model_rank}`).join(", ")}.</p>` : ""}</details>`;
+      const how = `<div class="howto"><h3>How to get there</h3>
           <ul class="routes n${r.routes.length}">${r.routes.map((x) => `<li><b>${esc(x.title)}</b><p>${esc(x.detail)}</p><span class="rsrc">${basis(x)}</span></li>`).join("")}</ul>
           <div class="grid2 howto-2"><div><h4>Show it with</h4><ul class="plainlist">${r.proof.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>
-          <div><h4>Where to look</h4><ul class="plainlist">${r.where.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div></div></div>` : "";
-      return `<section class="role" id="${esc(r.slug)}">
-        <h2>${esc(r.name)}${r.signal === "early" ? ` <span class="tag-early" title="Few postings or counts so far">Early signal</span>` : ""}</h2><p class="small muted">Also called: ${esc(r.also)}</p>
-        <p>${esc(r.what)}</p>
-        <div class="grid2"><div><h3>What the work involves</h3><ul class="plainlist">${r.tasks.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
-          <h3>Skills asked for</h3><ul class="plainlist">${r.skills.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>${r.pay ? `<h3>Pay</h3><p class="small">${esc(r.pay)}</p>` : ""}</div>
-        <div><h3>Evidence of demand</h3><div class="facts one">${ev}</div></div></div>
-        <h3>Where people come from</h3>${from}${how}<h3>Closest jobs in this model</h3><p class="small muted">Today's occupations whose tasks most resemble this role. Several are jobs where AI could do most of the work by 2030, so the new role is a way up rather than out.</p>${feed}
-        ${r.note ? `<p class="small">${esc(r.note)}</p>` : ""}
+          <div><h4>Where to look</h4><ul class="plainlist">${r.where.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div></div>
+          <p class="small"><a href="profile.html#role=${esc(r.slug)}">Build your profile for this role</a></p></div>`;
+      const gh = r.group && r.group !== lastGroup ? `<h2 class="gsep">${esc(r.group)}</h2>` : ""; lastGroup = r.group;
+      return `${gh}<section class="role" id="${esc(r.slug)}">
+        <h3 class="rname">${esc(r.name)}${r.signal === "early" ? ` <span class="tag-early" title="Real postings, no counts yet">Early signal</span>` : ""}</h3>
+        <p class="small muted">Also called: ${esc(r.also)}</p>
+        <p class="rwhat">${esc(r.what)}</p>
+        <dl class="rstrip">
+          <div><dt>Demand</dt><dd>${e ? `<b>${esc(e.figure)}</b> ${esc(e.text.length > 110 ? e.text.slice(0, e.text.lastIndexOf(" ", 108)) + "…" : e.text)}` : "Postings exist; no counts yet"}</dd></div>
+          <div><dt>Pay</dt><dd>${r.pay ? esc(r.pay) : "No published figure yet"}</dd></div>
+          <div><dt>People come from</dt><dd>${from}</dd></div>
+        </dl>
+        <div class="grid2"><div><h4>What the work involves</h4><ul class="plainlist">${r.tasks.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+          <h4>Skills asked for</h4><ul class="plainlist">${r.skills.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>
+        <div><h4>Evidence of demand</h4><div class="facts one">${ev}</div></div></div>
+        ${how}${feed}
+        ${r.note ? `<p class="small rnote">${esc(r.note)}</p>` : ""}
+        <p class="small"><a href="#role-index">Back to all roles</a></p>
       </section>`;
     }).join("");
     if (R.changing) $("#changing").innerHTML = `<h2>Jobs being reshaped</h2><p class="small muted">${esc(R.changing.text)}</p><ul class="plainlist">${R.changing.items.map((w) => `<li><b>${esc(w.name)}</b>: ${esc(w.change)} (<a href="${esc(w.url)}">${esc(w.source)}</a>)</li>`).join("")}</ul>`;

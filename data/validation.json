@@ -155,18 +155,6 @@
     "rank": 27
    },
    {
-    "role": "AI trainer, data annotator and evaluator",
-    "title": "Content manager",
-    "isco": "2641",
-    "rank": 1
-   },
-   {
-    "role": "AI trainer, data annotator and evaluator",
-    "title": "Data analyst",
-    "isco": "2120",
-    "rank": 137
-   },
-   {
     "role": "GTM engineer (AI growth and revenue)",
     "title": "Sales or business development representative",
     "isco": "3322",
@@ -189,6 +177,18 @@
     "title": "Former IT executive",
     "isco": "1330",
     "rank": 4
+   },
+   {
+    "role": "AI trainer, data annotator and evaluator",
+    "title": "Content manager",
+    "isco": "2641",
+    "rank": 1
+   },
+   {
+    "role": "AI trainer, data annotator and evaluator",
+    "title": "Data analyst",
+    "isco": "2120",
+    "rank": 137
    }
   ]
  },

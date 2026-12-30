@@ -111,7 +111,7 @@ p { max-width: 70ch; }
 .card { background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius-m); padding: 20px 22px; }
 .card h3 { margin-top: 0; }
 .type-tag { display: inline-block; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--ai-soft); color: #1d3aa6; font-size: 15px; }
-.type-tag[data-t="Changes least"] { background: #eceff4; color: #3b4458; }
+.type-tag[data-t="AI changes part of it"] { background: #eceff4; color: #3b4458; }
 .type-tag[data-t="Hands-on, later change"] { background: var(--hands-soft); color: #0f6b4f; }
 .type-tag[data-t="AI works alongside"] { background: var(--human-soft); color: #8a560b; }
 

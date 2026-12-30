@@ -162,7 +162,7 @@
 {
 "isco": "2521",
 "title": "Database designers and administrators",
-"e2030": 0.909
+"e2030": 0.854
 }
 ]
 },
@@ -227,7 +227,7 @@
 {
 "isco": "2521",
 "title": "Database designers and administrators",
-"e2030": 0.909
+"e2030": 0.854
 }
 ]
 },
@@ -253,7 +253,7 @@
 {
 "isco": "2144",
 "title": "Mechanical engineers",
-"e2030": 0.746
+"e2030": 0.837
 }
 ]
 },
@@ -266,7 +266,7 @@
 {
 "isco": "2151",
 "title": "Electrical engineers",
-"e2030": 0.766
+"e2030": 0.813
 }
 ]
 },
@@ -292,7 +292,7 @@
 {
 "isco": "2143",
 "title": "Environmental engineers",
-"e2030": 0.75
+"e2030": 0.819
 }
 ]
 },
@@ -305,12 +305,12 @@
 {
 "isco": "6111",
 "title": "Field crop and vegetable growers",
-"e2030": 0.479
+"e2030": 0.302
 },
 {
 "isco": "9211",
 "title": "Crop farm labourers",
-"e2030": 0.337
+"e2030": 0.091
 }
 ]
 },
@@ -323,52 +323,52 @@
 {
 "isco": "7111",
 "title": "House builders",
-"e2030": 0.67
+"e2030": 0.235
 },
 {
 "isco": "7112",
 "title": "Bricklayers and related workers",
-"e2030": 0.35
+"e2030": 0.089
 },
 {
 "isco": "7114",
 "title": "Concrete placers, concrete finishers and related workers",
-"e2030": 0.653
+"e2030": 0.104
 },
 {
 "isco": "7115",
 "title": "Carpenters and joiners",
-"e2030": 0.363
+"e2030": 0.13
 },
 {
 "isco": "7119",
 "title": "Building frame and related trades workers not elsewhere classified",
-"e2030": 0.749
+"e2030": 0.094
 },
 {
 "isco": "7121",
 "title": "Roofers",
-"e2030": 0.632
+"e2030": 0.241
 },
 {
 "isco": "7122",
 "title": "Floor layers and tile setters",
-"e2030": 0.789
+"e2030": 0.102
 },
 {
 "isco": "7123",
 "title": "Plasterers",
-"e2030": 0.783
+"e2030": 0.114
 },
 {
 "isco": "7124",
 "title": "Insulation workers",
-"e2030": 0.772
+"e2030": 0.127
 },
 {
 "isco": "7125",
 "title": "Glaziers",
-"e2030": 0.418
+"e2030": 0.137
 },
 {
 "isco": "7126",
@@ -386,7 +386,7 @@
 {
 "isco": "6113",
 "title": "Gardeners, horticultural and nursery growers",
-"e2030": 0.623
+"e2030": 0.299
 }
 ]
 },
@@ -399,12 +399,12 @@
 {
 "isco": "5131",
 "title": "Waiters",
-"e2030": 0.601
+"e2030": 0.546
 },
 {
 "isco": "5132",
 "title": "Bartenders",
-"e2030": 0.74
+"e2030": 0.577
 }
 ]
 },
@@ -417,12 +417,12 @@
 {
 "isco": "8331",
 "title": "Bus and tram drivers",
-"e2030": 0.81
+"e2030": 0.42
 },
 {
 "isco": "8332",
 "title": "Heavy truck and lorry drivers",
-"e2030": 0.608
+"e2030": 0.294
 }
 ]
 },
@@ -453,7 +453,7 @@
 {
 "isco": "3212",
 "title": "Medical and pathology laboratory technicians",
-"e2030": 0.719
+"e2030": 0.651
 },
 {
 "isco": "3213",
@@ -463,7 +463,7 @@
 {
 "isco": "3214",
 "title": "Medical and dental prosthetic technicians",
-"e2030": 0.723
+"e2030": 0.615
 }
 ]
 },
@@ -476,32 +476,32 @@
 {
 "isco": "7511",
 "title": "Butchers, fishmongers and related food preparers",
-"e2030": 0.563
+"e2030": 0.125
 },
 {
 "isco": "7512",
 "title": "Bakers, pastry-cooks and confectionery makers",
-"e2030": 0.488
+"e2030": 0.247
 },
 {
 "isco": "7513",
 "title": "Dairy-products makers",
-"e2030": 0.389
+"e2030": 0.263
 },
 {
 "isco": "7514",
 "title": "Fruit, vegetable and related preservers",
-"e2030": 0.683
+"e2030": 0.296
 },
 {
 "isco": "7515",
 "title": "Food and beverage tasters and graders",
-"e2030": 0.872
+"e2030": 0.564
 },
 {
 "isco": "7516",
 "title": "Tobacco preparers and tobacco products makers",
-"e2030": 0.677
+"e2030": 0.291
 }
 ]
 },
@@ -514,12 +514,12 @@
 {
 "isco": "5321",
 "title": "Health care assistants",
-"e2030": 0.58
+"e2030": 0.261
 },
 {
 "isco": "5322",
 "title": "Home-based personal care workers",
-"e2030": 0.62
+"e2030": 0.4
 }
 ]
 },
@@ -532,22 +532,22 @@
 {
 "isco": "6221",
 "title": "Aquaculture workers",
-"e2030": 0.688
+"e2030": 0.301
 },
 {
 "isco": "6222",
 "title": "Inland and coastal waters fishery workers",
-"e2030": 0.289
+"e2030": 0.257
 },
 {
 "isco": "6223",
 "title": "Deep-sea fishery workers",
-"e2030": 0.259
+"e2030": 0.175
 },
 {
 "isco": "6224",
 "title": "Hunters and trappers",
-"e2030": 0.637
+"e2030": 0.09
 }
 ]
 },
@@ -560,12 +560,12 @@
 {
 "isco": "5151",
 "title": "Cleaning and housekeeping supervisors in offices, hotels and other establishments",
-"e2030": 0.443
+"e2030": 0.405
 },
 {
 "isco": "9112",
 "title": "Cleaners and helpers in offices, hotels and other establishments",
-"e2030": 0.315
+"e2030": 0.119
 }
 ]
 }

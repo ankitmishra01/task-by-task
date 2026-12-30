@@ -46,7 +46,7 @@
 <ul>
 <li><b style="color:var(--ai)">Information work</b>, such as analysing, drafting, calculating and checking. This moves with AI progress.</li>
 <li><b style="color:var(--human)">Human-led work</b>, such as teaching, counselling, negotiating, caring and leading people. AI can prepare and assist, but we cap it at half of the task. McKinsey Global Institute finds about a third of non-physical work draws on social and emotional skills that "mostly remain beyond AI's reach". We set each job's share from O*NET's measures of interpersonal work, scaled to that third.</li>
-<li><b style="color:var(--hands)">Hands-on work</b>, such as driving, building, repairing, cleaning and cooking. This needs robots, not software, so we hold it at today's score and do not forecast it.</li>
+<li><b style="color:var(--hands)">Hands-on work</b>, such as driving, building, repairing, cleaning and cooking. This needs robots, not software, so we hold it at today's score and do not forecast it. We find it from the task wording, and in ISCO's manual groups (farm, trades, machine operators and drivers, elementary work) and its in-person service groups (personal services, personal care, protective services) we also count any task the ILO scored below 0.2.</li>
 </ul>
 <h2>3. Move each task forward with measured AI progress</h2>
 <p>METR measures how long a task (timed for a skilled human) the best AI models can finish half the time. In its data that length has doubled every <span data-v="metr.trend.doubling_months" data-fmt="1"></span> months since 2023, reaching <span data-v="metr.trend.latest_h50_min" data-fmt="h"></span> with <span data-v="metr.trend.latest_model"></span>. Each doubling raises the odds that a model succeeds at a task of fixed length by a factor tied to METR's fitted slope (<span data-v="k_logit_per_doubling"></span> on the log-odds scale). We apply the same step to each task's ILO score:</p>
@@ -69,7 +69,7 @@ job share       = average over the job's tasks</pre>
 <li><b>AI can take over much of it</b>: AI could do at least 70% of the tasks by 2030, people mostly hand work to AI to finish, and less than a third of the work is human-led.</li>
 <li><b>AI works alongside</b>: AI could do at least 70% by 2030, but people mostly work with it rather than hand off, or much of the job is human-led.</li>
 <li><b>Hands-on, later change</b>: at least 40% hands-on tasks. Change waits on robots.</li>
-<li><b>Changes least</b>: everything else.</li>
+<li><b>AI changes part of it</b>: everything else, meaning AI could do less than 70% by 2030 and the job is not mainly hands-on.</li>
 </ul>
 <h2>7. Where to go next</h2>
 <p>For each job we suggest three others that share the most task language and where AI could do at least 10 points less of the work by 2030. We skip roles employers expect to shrink and favour roles they expect to grow. The path is <b>Direct</b> when the tasks overlap strongly at the same or a lower skill level, <b>Winding</b> when it takes one step up or more new skills, and <b>Unpaved</b> otherwise. Pay is not compared, because no global pay data exists at this level of detail.</p>

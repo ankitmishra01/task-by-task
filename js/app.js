@@ -13,7 +13,7 @@
     "AI can take over much of it": "AI could do most of this job's tasks by 2030, and people already tend to hand this kind of work to AI to finish rather than work through it together.",
     "AI works alongside": "AI could do most of the tasks by 2030, but people mostly work with it rather than hand off, or much of the job rests on human contact. Expect the job to change more than it shrinks.",
     "Hands-on, later change": "Much of this job is hands-on. Software AI changes the paperwork; the core work waits on robotics, which this model does not forecast.",
-    "Changes least": "AI touches part of this job, but most of its tasks stay with people under all three speeds.",
+    "AI changes part of it": "AI could do less than 70% of this job's tasks by 2030 in the central case, and less than 40% of the job is hands-on. Read the task list for which parts change.
   };
   const KIND = { information: "Information work", "human-led": "Needs people or judgement: AI assists, capped at half", physical: "Hands-on: held at today's level" };
 

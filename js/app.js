@@ -13,7 +13,7 @@
     "AI can take over much of it": "AI could do most of this job's tasks by 2030, and people already tend to hand this kind of work to AI to finish rather than work through it together.",
     "AI works alongside": "AI could do most of the tasks by 2030, but people mostly work with it rather than hand off, or much of the job rests on human contact. Expect the job to change more than it shrinks.",
     "Hands-on, later change": "Much of this job is hands-on. Software AI changes the paperwork; the core work waits on robotics, which this model does not forecast.",
-    "AI changes part of it": "AI could do less than 70% of this job's tasks by 2030 in the central case, and less than 40% of the job is hands-on. Read the task list for which parts change.
+    "AI changes part of it": "AI could do less than 70% of this job's tasks by 2030 in the central case, and less than 40% of the job is hands-on. Read the task list for which parts change.",
   };
   const KIND = { information: "Information work", "human-led": "Needs people or judgement: AI assists, capped at half", physical: "Hands-on: held at today's level" };
 
@@ -286,7 +286,7 @@
     s += pts.map((p) => `<circle cx="${x(p.d)}" cy="${y(p.h)}" r="5" fill="#2a4fd6" stroke="#fff" stroke-width="2"><title>${esc(p.m)}: ${fmtV(p.h, "h")}</title></circle>`).join("");
     const lp = pts[pts.length - 1];
     s += `<text class="lab" x="${x(lp.d) - 8}" y="${y(lp.h) - 10}" text-anchor="end">${esc(lp.m)}: ${fmtV(lp.h, "h")}</text>`;
-    s += `<text class="lab" x="${x(pts[0].d) + 8}" y="${y(pts[0].h) + 16}">${esc(pts[0].m)}: ${fmtV(pts[0].h, "h")}</text></svg>`;
+    s += `<text class="lab" x="${x(pts[0].d) + 8}" y="${y(pts[0].h) - 12}">${esc(pts[0].m)}: ${fmtV(pts[0].h, "h")}</text></svg>`;
     $("#metr-chart").innerHTML = s + `<p class="small muted">Dashed line: fitted trend, one doubling every ${tr.doubling_months.toFixed(1)} months (bootstrap 10th–90th percentile ${tr.doubling_months_p10.toFixed(1)}–${tr.doubling_months_p90.toFixed(1)}). Log scale.</p>`;
   }
 

@@ -506,7 +506,7 @@ details.more[open] > summary { margin-bottom: 10px; }
 .pf-pub b { background: var(--ai-soft); color: var(--ai); }
 .pf-within b { background: #eef1f6; color: var(--ink-2); }
 .pf-long b { background: var(--fade-soft); color: var(--fade); }
-.near.n-long { background: var(--fade-soft); color: var(--fade); border-color: #ecc9c9; }
+.near.n-long { background: transparent; color: var(--ink-3); border-color: var(--rule); }
 
 /* jobs table: verdict summary + column key */
 .jsum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 8px; }
@@ -525,3 +525,36 @@ details.more[open] > summary { margin-bottom: 10px; }
 .jq h2 { font-size: 1.15rem; margin: 0 0 4px; }
 .jq dt { font-weight: 650; margin-top: 10px; }
 .jq dd { margin: 2px 0 0; }
+
+/* roles: family sections of cards, one open profile at a time */
+.rindex { display: block; margin: 26px 0 8px; }
+.rfam { display: grid; grid-template-columns: 220px 1fr; gap: 10px 28px; padding: 20px 0; border-top: 1px solid var(--rule); }
+.rfam-h h2 { font-size: 20px; line-height: 1.2; margin: 0 0 6px; }
+.rfam-h p { margin: 0; font-size: 14.5px; color: var(--ink-3); line-height: 1.4; }
+.rcards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.rcard { display: flex; flex-direction: column; gap: 8px; height: 100%; padding: 14px 16px 12px; background: var(--panel); border: 1px solid var(--rule); border-radius: var(--radius-m); color: var(--ink); text-decoration: none; transition: border-color .15s, box-shadow .15s; }
+.rcard:hover { border-color: var(--ai); }
+.rcard:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.rcard[aria-current="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.rc-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 0; }
+.rc-name { font: 650 17px/1.25 var(--display); margin-right: 2px; }
+.rc-top .near { margin-left: 0; vertical-align: 0; }
+.rc-name + .near { margin-left: 8px; }
+.rc-what { font-size: 14.5px; line-height: 1.4; color: var(--ink-2); flex: 1; }
+.rc-fig { display: flex; align-items: baseline; gap: 8px; padding-top: 8px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--ink-3); }
+.rc-fig b { font: 700 20px/1 var(--display); color: var(--ink); }
+.rc-fig .tag-early { margin-left: 0; padding: 3px 8px; font-size: 12px; }
+#roles { margin-top: 10px; }
+.rhint { padding: 18px 20px; background: var(--ai-soft); border-radius: var(--radius-m); color: var(--ink-2); }
+.role#role-open { border-top: 3px solid var(--ink); margin-top: 18px; padding-top: 14px; scroll-margin-top: 12px; }
+.role#role-open:focus { outline: none; }
+.rtop { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.rgrp { font-size: 14px; color: var(--ink-3); }
+.rpager { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 26px 0 4px; }
+.rpager a { display: flex; flex-direction: column; gap: 2px; padding: 12px 16px; border: 1px solid var(--rule); border-radius: var(--radius-m); background: var(--panel); font-weight: 600; color: var(--ink); text-decoration: none; }
+.rpager a:hover { border-color: var(--ai); }
+.rpager a.nx { text-align: right; grid-column: 2; }
+@media (max-width: 960px) { .rfam { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .rcards { grid-template-columns: 1fr; } }
+.rc-fig .tag-early { white-space: nowrap; }
+.v-close { font-size: 15px; line-height: 1.45; margin: 8px 0 6px; padding: 8px 12px; border-left: 3px solid var(--human); background: var(--human-soft); border-radius: 0 var(--radius-s) var(--radius-s) 0; max-width: 70ch; }

@@ -146,6 +146,17 @@
       hold: `At the AGI limit ${pct(H)} of this job's work stays with people, mostly ${o.phys_share >= o.human_share ? "hands-on work that waits on robots" : "work that rests on people and judgement"}.`,
     }[v.k];
     const robots = H - HR >= 0.05 ? ` If robots catch up, that falls to ${pct(HR)}.` : "";
+    // Close call: would classing one task differently change the verdict? (same AGI rule as build.py)
+    const agiP = (t, kind) => kind === "physical" ? t.s : kind === "human-led" ? Math.max(t.s, 0.5) : 1;
+    const bucketOf = (h) => h < 0.15 ? "Title at risk" : h < 0.4 ? "Smaller human core" : "Stays mostly human";
+    const base = o.tasks.reduce((a, t) => a + agiP(t, t.kind), 0);
+    const flips = o.tasks.filter((t) => t.kind !== "physical").map((t) => {
+      const to = t.kind === "human-led" ? "information" : "human-led";
+      const h = 1 - (base - agiP(t, t.kind) + agiP(t, to)) / o.tasks.length;
+      return { t, to, h, b: bucketOf(h) };
+    }).filter((f) => f.b !== o.agi.bucket).sort((a, b) => Math.abs(a.h - H) - Math.abs(b.h - H));
+    const close = flips.length ? (() => { const f = flips[0], nv = VERDICT[f.b];
+      return `<p class="v-close"><b>Close call.</b> This verdict rests on how one task is classed. If “${esc(f.t.t)}” counted as ${f.to === "information" ? "information work AI can take on" : "work led by people"} instead of ${f.t.kind === "human-led" ? "work led by people" : "information work"}, ${pct(f.h)} would stay human and the job would ${nv.word === "Fades" ? "fade" : nv.word === "Holds" ? "hold" : "transform"} instead.</p>`; })() : "";
     const yrs = ["2026", "2028", "2030", "2035"];
     const rows = yrs.map((y) => [y, e.central[y], `range ${pct(e.slower[y])}–${pct(e.faster[y])}`]).concat([["At AGI", 1 - H, `· ${pct(H)} stays human`]]);
     const strip = rows.map(([y, a, note], i) => `<li${i === rows.length - 1 ? ' class="agi"' : ""}><span class="sy">${y}</span><span class="sb" aria-hidden="true"><i style="width:${(a * 100).toFixed(1)}%"></i></span><span class="sv"><b>${pct(a)}</b> AI <span class="muted">${note}</span></span></li>`).join("");
@@ -164,6 +175,7 @@
           <h2>${esc(o.title)}</h2>
           <p class="v-word"><span aria-hidden="true">${v.icon}</span> ${v.word}</p>
           <p class="v-why"><b>At the AGI limit:</b> ${why.replace(/^At the AGI limit /, "")}${robots}</p>
+          ${close}
           <p class="small muted"><b>Until 2030:</b> ${TYPE_TEXT[o.typology]}</p>
         </div>
         <div class="v-strip"><p class="v-sh">How much of the work AI can do</p><ol class="strip">${strip}</ol>
@@ -515,14 +527,18 @@
     } else $("#role-you").innerHTML = `<a href="index.html">Pick your job</a> to see how close you are to each role.`;
     const lead = (r) => r.evidence.find((e) => e.figure) || null;
     const groups = R.groups || [{ name: "", text: "" }];
-    $("#role-index").innerHTML = groups.map((g) => `<div class="rgroup"><h2>${esc(g.name)}</h2><p class="small muted">${esc(g.text)}</p><ul>${R.roles.filter((r) => (r.group || "") === g.name).map((r) => {
+    const first = (t) => { const i = t.search(/\.\s/); return i > 0 ? t.slice(0, i + 1) : t; };
+    $("#role-index").innerHTML = groups.map((g) => `<section class="rfam"><div class="rfam-h"><h2>${esc(g.name)}</h2><p>${esc(g.text)}</p></div><ul class="rcards">${R.roles.filter((r) => (r.group || "") === g.name).map((r) => {
       const e = lead(r);
-      return `<li><a href="#${esc(r.slug)}"><span class="rn">${esc(r.name)}${badge(r)}</span>${e ? `<span class="rf"><b>${esc(e.figure)}</b> ${esc(e.source.split(",")[0])}</span>` : `<span class="rf"><span class="tag-early">Early signal</span> postings, no counts yet</span>`}</a></li>`;
-    }).join("")}</ul></div>`).join("");
+      return `<li><a class="rcard" href="#${esc(r.slug)}" data-slug="${esc(r.slug)}">
+        <span class="rc-top"><span class="rc-name">${esc(r.name)}</span>${badge(r)}</span>
+        <span class="rc-what">${esc(first(r.what))}</span>
+        <span class="rc-fig">${e ? `<b>${esc(e.figure)}</b><span>${esc(e.source.split(",")[0])}</span>` : `<span class="tag-early">Early signal</span><span>postings, no counts yet</span>`}</span></a></li>`;
+    }).join("")}</ul></section>`).join("");
     const occLink = (c, t) => `<a href="index.html#${esc(c)}">${esc(t)}</a>`;
     const basis = (x) => x.basis === "published" || x.basis === "source" ? `<a href="${esc(x.url)}">${esc(x.source)}</a>` : x.basis === "model" ? "Based on this model's closest jobs" : "Common practice, not measured";
-    let lastGroup = null;
-    $("#roles").innerHTML = R.roles.map((r) => {
+    const order = groups.flatMap((g) => R.roles.filter((r) => (r.group || "") === g.name));
+    const render = (r) => {
       const e = lead(r);
       const ev = r.evidence.map((f) => `<div class="fact">${f.figure ? `<div class="fig">${esc(f.figure)}</div>` : ""}<p>${esc(f.text)}</p><div class="src"><a href="${esc(f.url)}">${esc(f.source)}</a></div></div>`).join("");
       const from = r.from_titles.length ? `${r.from_titles.map((f) => esc(f.title)).join(", ")} <a class="src" href="${esc(r.from_url)}">${esc(r.from_source)}</a>` : `<span class="muted">No published data yet</span>`;
@@ -536,13 +552,14 @@
           <div class="grid2 howto-2"><div><h4>Show it with</h4><ul class="plainlist">${r.proof.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div>
           <div><h4>Where to look</h4><ul class="plainlist">${r.where.map((t) => `<li>${esc(t)}</li>`).join("")}</ul></div></div>
           <p class="next"><a class="btn" href="${routeHref(r.slug, me && me.isco)}">Plan your route into this role</a></p></div>`;
-      const gh = r.group && r.group !== lastGroup ? `<h2 class="gsep">${esc(r.group)}</h2>` : ""; lastGroup = r.group;
-      return `${gh}<section class="role" id="${esc(r.slug)}">
+      const i = order.indexOf(r), prev = order[i - 1], next = order[i + 1];
+      return `<section class="role" id="role-open" tabindex="-1" aria-label="${esc(r.name)}">
+        <div class="rtop"><span class="rgrp">${esc(r.group || "")}, role ${i + 1} of ${order.length}</span><a class="small" href="#role-index">All roles</a></div>
         <h3 class="rname">${esc(r.name)}${badge(r)}${r.signal === "early" ? ` <span class="tag-early" title="Real postings, no counts yet">Early signal</span>` : ""}</h3>
         <p class="small muted">Also called: ${esc(r.also)}</p>
         <p class="rwhat">${esc(r.what)}</p>
         <dl class="rstrip">
-          <div><dt>Demand</dt><dd>${e ? `<b>${esc(e.figure)}</b> ${esc(e.text.length > 110 ? e.text.slice(0, e.text.lastIndexOf(" ", 108)) + "…" : e.text)}` : "Postings exist; no counts yet"}</dd></div>
+          <div><dt>Demand</dt><dd>${e ? `<b>${esc(e.figure)}</b> ${esc(e.text)}` : "Postings exist; no counts yet"}</dd></div>
           <div><dt>Pay</dt><dd>${r.pay ? esc(r.pay) : "No published figure yet"}</dd></div>
           <div><dt>People come from</dt><dd>${from}</dd></div>
         </dl>
@@ -551,13 +568,22 @@
         <div><h4>Evidence of demand</h4><div class="facts one">${ev}</div></div></div>
         ${how}${feed}
         ${r.note ? `<p class="small rnote">${esc(r.note)}</p>` : ""}
-        <p class="small"><a href="#role-index">Back to all roles</a></p>
+        <nav class="rpager" aria-label="More roles">${prev ? `<a href="#${esc(prev.slug)}"><span class="small muted">Previous</span>${esc(prev.name)}</a>` : "<span></span>"}${next ? `<a class="nx" href="#${esc(next.slug)}"><span class="small muted">Next</span>${esc(next.name)}</a>` : ""}</nav>
       </section>`;
-    }).join("");
+    };
+    const open = (slug, scroll) => {
+      const r = R.roles.find((x) => x.slug === slug);
+      $$(".rcard").forEach((c) => c.setAttribute("aria-current", String(c.dataset.slug === slug)));
+      if (!r) { $("#roles").innerHTML = `<p class="rhint">Choose a role above to see the work, the evidence for demand, and the routes in.</p>`; return; }
+      $("#roles").innerHTML = render(r); setState("role", r.slug); drawJourney();
+      if (scroll) { const el = $("#role-open"); el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); el.focus({ preventScroll: true }); }
+    };
+    const fromHash = () => location.hash.slice(1).replace(/^role=/, "");
+    window.addEventListener("hashchange", () => { const h = fromHash(); if (h === "role-index") return; open(h, true); });
     if (R.changing) $("#changing").innerHTML = `<h2>Jobs being reshaped</h2><p class="small muted">${esc(R.changing.text)}</p><ul class="plainlist">${R.changing.items.map((w) => `<li><b>${esc(w.name)}</b>: ${esc(w.change)} (<a href="${esc(w.url)}">${esc(w.source)}</a>)</li>`).join("")}</ul>`;
     if (R.watching) $("#watching").innerHTML = `<h2>Also growing</h2><p class="small muted">${esc(R.watching.text)}</p><ul class="plainlist">${R.watching.items.map((w) => `<li><b>${esc(w.name)}</b>: ${esc(w.figure)} in ${esc(w.scope)} (<a href="${esc(w.url)}">${esc(w.source)}</a>)</li>`).join("")}</ul>`;
     const c = R.context; $("#roles-context").innerHTML = `${esc(c.text)} <a href="${esc(c.url)}">${esc(c.source)}</a>`;
-    if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    open(fromHash(), R.roles.some((x) => x.slug === fromHash()));
   }
 
   async function method() {

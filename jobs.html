@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=d5461970">
+<link rel="stylesheet" href="css/site.css?v=01db5af3">
 </head>
 <body data-page="jobs">
 <a class="skip" href="#main">Skip to content</a>
@@ -43,18 +43,29 @@
 
 <div class="wrap">
 <h1>All 427 jobs, ranked</h1>
-<p class="lede">Share of each job's tasks AI could do, today and in 2030, next to how much AI is already used for that work. Sort any column, or filter by field.</p>
+<p class="lede">Every occupation in the ILO's list of 427, with how much of its task work AI could do now and by 2030, how much of the job stays human at the AGI limit, and how much AI people already use for that work.</p>
+<div class="jsum" id="j-sum" aria-label="Jobs by what happens at the AGI limit"></div>
+<p class="small" id="j-insight"></p>
+<details class="jkey"><summary>What each column means</summary>
+<dl>
+<dt>At the AGI limit</dt><dd>Fades, Transforms or Holds, from the share of the job that stays human once AI can do all information work, while tasks led by people stay at least half human and hands-on tasks wait for robots: under 15% stays human, 15% to 40%, or 40% and more. <a href="agi.html">How it is worked out</a>.</dd>
+<dt>Stays human</dt><dd>That share of the job's work left to people at the AGI limit.</dd>
+<dt>AI share now, by 2030</dt><dd>The model's AI share of each task at year-end 2026 and 2030, averaged over the job's tasks, central speed. Hands-on tasks stay at their ILO score; tasks led by people are capped at half, unless the ILO already scores them higher.</dd>
+<dt>Used today</dt><dd>Anthropic's observed exposure for the matching US occupations: time-weighted coverage of the job's tasks in work-related Claude use, with automated use counted fully and assisted use at half (Anthropic Economic Index, usage from August and November 2025). Blank where no US occupation matches.</dd>
+<dt>Half the work by</dt><dd>First year-end when the AI share passes 50%, central speed. "Already" means by the end of 2025; "not by 2045" means it never gets there in the model's range, usually because much of the job is hands-on.</dd>
+</dl></details>
 <div class="filters">
   <label>Field <select id="f-major"><option value="">All fields</option></select></label>
-  <label>What happens <select id="f-type"><option value="">All</option></select></label>
+  <label>At the AGI limit <select id="f-v"><option value="">All</option></select></label>
   <label>Find <input id="f-q" type="search" placeholder="e.g. nurse"></label>
+  <p class="small muted" id="f-n" aria-live="polite"></p>
 </div>
 <div class="tablewrap"><table class="data" id="t-jobs"><thead></thead><tbody></tbody></table></div>
-<p class="small muted">"Today" and "2030" are the central scenario. "Used today" is the share of the job's tasks seen in real Claude conversations (Anthropic Economic Index, US occupations matched to ISCO; blank where no US match).</p>
+<p class="small muted">Sorted by AI share by 2030; select a column heading to sort by it. Open a job for its tasks, timeline and the new roles within reach.</p>
 </div>
 
 <footer class="site">Data as of <span data-meta="as_of"></span>. Sources: ILO, Anthropic Economic Index, METR, O*NET, ILOSTAT, WEF Future of Jobs 2027. <a href="sources.html">Full list</a>. This is an outlook built from public data, not a prediction about any one person's job.</footer>
 </main>
-<script src="js/app.js?v=85171493" defer></script>
+<script src="js/app.js?v=dd149d3c" defer></script>
 </body>
 </html>

@@ -204,7 +204,7 @@
         <div class="card chart" id="tl">
           <div class="kpis">
             <div class="kpi"><div class="v">${pct(c26)}</div><div class="l">AI could do today (end 2026)</div></div>
-            <div class="kpi"><div class="v">${pct(o.aei_observed)}</div><div class="l">of tasks already seen in real AI use${o.aei_observed == null ? " (no US match)" : ""}</div></div>
+            <div class="kpi"><div class="v">${pct(o.aei_observed)}</div><div class="l">of task time already covered by work-related AI use${o.aei_observed == null ? " (no US match)" : ""}</div></div>
             <div class="kpi"><div class="v">${pct(c30)}</div><div class="l">AI could do by 2030</div></div>
           </div>
           ${ch.svg}
@@ -271,23 +271,36 @@
 
   async function jobs() {
     const { occ } = await fillCommon();
-    const rows = occ.occupations.map((o) => ({ isco: o.isco, title: o.title, major: o.major, typology: o.typology, now: o.exposure.central["2026"], y30: o.exposure.central["2030"], used: o.aei_observed, cross: o.cross50.central }));
+    const O = occ.occupations;
+    const rows = O.map((o) => ({ isco: o.isco, title: o.title, major: o.major, o, v: verdict(o).word, left: o.agi.human_left, now: o.exposure.central["2026"], y30: o.exposure.central["2030"], used: o.aei_observed, cross: o.cross50.central ?? 2046 }));
     const majors = [...new Set(rows.map((r) => r.major))].sort();
     $("#f-major").insertAdjacentHTML("beforeend", majors.map((m) => `<option>${esc(m)}</option>`).join(""));
-    $("#f-type").insertAdjacentHTML("beforeend", Object.keys(TYPE_TEXT).map((m) => `<option>${esc(m)}</option>`).join(""));
+    $("#f-v").insertAdjacentHTML("beforeend", Object.values(VERDICT).map((v) => `<option value="${v.word}">${v.word}</option>`).join(""));
+    const med = (a) => { const s = a.filter((x) => x != null).sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+    const N = O.length;
+    $("#j-sum").innerHTML = Object.values(VERDICT).map((v) => { const n = rows.filter((r) => r.v === v.word).length;
+      return `<button type="button" class="jsum-b v-${v.k}" data-v="${v.word}" aria-pressed="false"><span class="jsum-w"><span aria-hidden="true">${v.icon}</span> ${v.word}</span><b>${n}</b> jobs<span class="small">${v.def}</span></button>`; }).join("");
+    const withUse = rows.filter((r) => r.used != null);
+    $("#j-insight").innerHTML = `Capability runs well ahead of use. Across the ${withUse.length} jobs with a US match, the median job's AI share is ${pct(med(withUse.map((r) => r.now)))} now and ${pct(med(withUse.map((r) => r.y30)))} by 2030, but only ${pct(med(withUse.map((r) => r.used)))} of its task time shows up in work-related Claude use so far.`;
     const redraw = table($("#t-jobs"), [
-      { k: "title", label: "Job", f: (r) => `<a href="./#${r.isco}">${esc(r.title)}</a><div class="small muted">${esc(r.major)}</div>` },
-      { k: "now", label: "AI could do today", n: 1, f: (r) => bar(r.now) },
+      { k: "title", label: "Job", f: (r) => `<a href="index.html#job=${r.isco}">${esc(r.title)}</a><div class="small muted">${esc(r.major)}</div>` },
+      { k: "left", label: "At the AGI limit", f: (r) => vtag(r.o) },
+      { k: "left", label: "Stays human", n: 1, f: (r) => pct(r.left) },
+      { k: "now", label: "AI share now", n: 1, f: (r) => bar(r.now) },
       { k: "y30", label: "By 2030", n: 1, f: (r) => bar(r.y30) },
       { k: "used", label: "Used today", n: 1, f: (r) => pct(r.used) },
-      { k: "cross", label: "Half the tasks by", n: 1, f: (r) => r.cross == null ? "after 2045" : r.cross <= 2025 ? "already" : r.cross },
-      { k: "typology", label: "What happens" },
+      { k: "cross", label: "Half the work by", n: 1, f: (r) => r.cross > 2045 ? "not by 2045" : r.cross <= 2025 ? "already" : r.cross },
     ], rows, { key: "y30", dir: -1 });
     const apply = () => {
-      const m = $("#f-major").value, t = $("#f-type").value, q = $("#f-q").value.toLowerCase();
-      redraw(rows.filter((r) => (!m || r.major === m) && (!t || r.typology === t) && (!q || r.title.toLowerCase().includes(q))));
+      const m = $("#f-major").value, t = $("#f-v").value, q = $("#f-q").value.trim().toLowerCase();
+      const out = rows.filter((r) => (!m || r.major === m) && (!t || r.v === t) && (!q || r.title.toLowerCase().includes(q)));
+      $$(".jsum-b").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === t)));
+      $("#f-n").textContent = out.length === N ? `All ${N} jobs` : `${out.length} of ${N} jobs`;
+      redraw(out);
     };
-    ["#f-major", "#f-type", "#f-q"].forEach((s) => $(s).addEventListener("input", apply));
+    $$(".jsum-b").forEach((b) => b.addEventListener("click", () => { $("#f-v").value = $("#f-v").value === b.dataset.v ? "" : b.dataset.v; apply(); }));
+    ["#f-major", "#f-v", "#f-q"].forEach((s) => $(s).addEventListener("input", apply));
+    apply();
   }
 
   /* ---------------- your route ---------------- */
@@ -551,7 +564,7 @@
     const { val } = await fillCommon();
     const w = val.wef_agreement, m = val.mgi_level_check;
     const items = [
-      { s: val.ilo_vs_aei.spearman.toFixed(2), v: "Strong agreement", h: "Do jobs that score high actually see more AI use?", p: `Rank correlation between the ILO task scores we start from and the share of each job's tasks seen in real Claude conversations, across ${val.ilo_vs_aei.n} occupations (Anthropic Economic Index, Aug and Nov 2025). Separate data, collected after the scores were set.` },
+      { s: val.ilo_vs_aei.spearman.toFixed(2), v: "Strong agreement", h: "Do jobs that score high actually see more AI use?", p: `Rank correlation between the ILO task scores we start from and Anthropic's observed exposure (time-weighted coverage of each job's tasks in work-related Claude use), across ${val.ilo_vs_aei.n} occupations (Anthropic Economic Index, Aug and Nov 2025). Separate data, collected after the scores were set.` },
       { s: `${w.declining_in_top_fifth} of ${w.declining_n}`, v: "Well above chance", h: "Do jobs employers expect to shrink score high here?", p: `Of the ${w.declining_n} occupations matched to WEF's fastest-shrinking roles, ${w.declining_in_top_fifth} are in our top fifth for 2030 (chance would be about ${Math.round(w.declining_n / 5)}). Of ${w.growing_n} growing ones, only ${w.growing_in_top_fifth} are (chance about ${Math.round(w.growing_n / 5)}). Average share AI could do by 2030: ${pct(w.declining_mean_exposure_2030)} for shrinking, ${pct(w.growing_mean_exposure_2030)} for growing roles.` },
       { s: m ? pct(m.model_us_weighted_2025.central) : "–", v: "Close; partly dependent", warn: true, h: "Does the overall level match an outside estimate?", p: m ? `Weighted by US employment, the central model says AI could do ${pct(m.model_us_weighted_2025.central)} of task work at the end of 2025 (range ${pct(m.model_us_weighted_2025.slower)}–${pct(m.model_us_weighted_2025.faster)}). McKinsey Global Institute estimates agents could do tasks taking ${pct(m.mgi_agents_share)} of US work hours. The model was not fitted to this number, but it does use McKinsey's one-third share for social work, so the two are not fully independent.` : "" },
       { s: val.physical_flag_vs_onet.spearman.toFixed(2), v: "Good agreement", h: "Are hands-on tasks flagged correctly?", p: `Rank correlation between our share of hands-on tasks per job (from ILO task wording) and O*NET's importance of physical work activities, across ${val.physical_flag_vs_onet.n} occupations.` },

@@ -507,3 +507,17 @@ details.more[open] > summary { margin-bottom: 10px; }
 .pf-within b { background: #eef1f6; color: var(--ink-2); }
 .pf-long b { background: var(--fade-soft); color: var(--fade); }
 .near.n-long { background: var(--fade-soft); color: var(--fade); border-color: #ecc9c9; }
+
+/* jobs table: verdict summary + column key */
+.jsum { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0 8px; }
+.jsum-b { text-align: left; font: inherit; color: var(--ink); background: var(--v-soft); border: 2px solid transparent; border-radius: 10px; padding: 10px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
+.jsum-b b { font: 700 26px/1.1 var(--display, inherit); }
+.jsum-w { font-weight: 650; color: var(--v); }
+.jsum-b[aria-pressed="true"] { border-color: var(--v); }
+.jsum-b:focus-visible { outline: 3px solid var(--ai); outline-offset: 2px; }
+.jkey { margin: 10px 0 6px; }
+.jkey summary { cursor: pointer; font-weight: 600; }
+.jkey dt { font-weight: 650; margin-top: 8px; }
+.jkey dd { margin: 2px 0 0; max-width: 72ch; }
+#f-n { margin: 0 0 6px; align-self: end; }
+@media (max-width: 640px) { .jsum { grid-template-columns: 1fr; } }

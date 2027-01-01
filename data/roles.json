@@ -122,8 +122,8 @@
      "isco": "1213",
      "title": "Policy and planning managers",
      "similarity": 0.165,
-     "e2030": 0.817,
-     "human_left_agi": 0.167
+     "e2030": 0.764,
+     "human_left_agi": 0.222
     },
     {
      "isco": "3512",
@@ -2950,8 +2950,8 @@
      "isco": "1213",
      "title": "Policy and planning managers",
      "similarity": 0.163,
-     "e2030": 0.817,
-     "human_left_agi": 0.167
+     "e2030": 0.764,
+     "human_left_agi": 0.222
     },
     {
      "isco": "1120",
@@ -3518,8 +3518,8 @@
      "isco": "1213",
      "title": "Policy and planning managers",
      "similarity": 0.262,
-     "e2030": 0.817,
-     "human_left_agi": 0.167
+     "e2030": 0.764,
+     "human_left_agi": 0.222
     },
     {
      "isco": "1330",
@@ -5851,8 +5851,8 @@
      "isco": "1213",
      "title": "Policy and planning managers",
      "similarity": 0.171,
-     "e2030": 0.817,
-     "human_left_agi": 0.167
+     "e2030": 0.764,
+     "human_left_agi": 0.222
     },
     {
      "isco": "1114",
@@ -5872,8 +5872,8 @@
      "isco": "1349",
      "title": "Professional services managers not elsewhere classified",
      "similarity": 0.139,
-     "e2030": 0.818,
-     "human_left_agi": 0.167
+     "e2030": 0.765,
+     "human_left_agi": 0.222
     },
     {
      "isco": "3422",
@@ -6429,8 +6429,8 @@
      "isco": "1213",
      "title": "Policy and planning managers",
      "similarity": 0.153,
-     "e2030": 0.817,
-     "human_left_agi": 0.167
+     "e2030": 0.764,
+     "human_left_agi": 0.222
     },
     {
      "isco": "1120",
@@ -10981,12 +10981,12 @@
     {
      "isco": "1312",
      "title": "Aquaculture and fisheries production managers",
-     "n": 11
+     "n": 13
     },
     {
-     "isco": "1120",
-     "title": "Managing directors and chief executives",
-     "n": 4
+     "isco": "1412",
+     "title": "Restaurant managers",
+     "n": 3
     }
    ]
   },
@@ -11016,7 +11016,7 @@
     {
      "isco": "2221",
      "title": "Nursing professionals",
-     "n": 10
+     "n": 9
     },
     {
      "isco": "2211",

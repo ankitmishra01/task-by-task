@@ -1,18 +1,18 @@
 {
  "ilo_vs_aei": {
-  "n": 411,
-  "spearman": 0.758,
+  "n": 412,
+  "spearman": 0.751,
   "what": "Rank agreement between ILO task-based exposure (end-2024 capability) and the share of each occupation's tasks seen in real Claude use (Aug and Nov 2025)"
  },
  "physical_flag_vs_onet": {
-  "n": 414,
-  "spearman": 0.712,
+  "n": 419,
+  "spearman": 0.708,
   "what": "Rank agreement between our physical-task share (from ILO task text) and O*NET's importance of physical work activities"
  },
  "human_flag_vs_onet": {
-  "n": 414,
-  "spearman": 0.591,
-  "scale": 0.595,
+  "n": 419,
+  "spearman": 0.573,
+  "scale": 0.593,
   "what": "Rank agreement between our human-led task share (O*NET-scaled; regex-flagged tasks first) and O*NET's importance of interpersonal, caring and leading work activities"
  },
  "mgi_level_check": {
@@ -204,7 +204,7 @@
    "Smaller human core": 179,
    "Title at risk": 69
   },
-  "mean_human_left": 0.411,
+  "mean_human_left": 0.412,
   "mean_human_left_robots": 0.1,
   "stays": [
    {
@@ -410,13 +410,6 @@
   ],
   "robots_proof": [
    {
-    "isco": "3222",
-    "title": "Midwifery associate professionals",
-    "human_left_agi": 0.25,
-    "human_left_robots": 0.25,
-    "human_share": 0.5
-   },
-   {
     "isco": "3254",
     "title": "Dispensing opticians",
     "human_left_agi": 0.25,
@@ -424,15 +417,22 @@
     "human_share": 0.5
    },
    {
-    "isco": "1345",
-    "title": "Education managers",
+    "isco": "3222",
+    "title": "Midwifery associate professionals",
+    "human_left_agi": 0.25,
+    "human_left_robots": 0.25,
+    "human_share": 0.5
+   },
+   {
+    "isco": "1120",
+    "title": "Managing directors and chief executives",
     "human_left_agi": 0.227,
     "human_left_robots": 0.227,
     "human_share": 0.455
    },
    {
-    "isco": "1120",
-    "title": "Managing directors and chief executives",
+    "isco": "1345",
+    "title": "Education managers",
     "human_left_agi": 0.227,
     "human_left_robots": 0.227,
     "human_share": 0.455
@@ -445,8 +445,15 @@
     "human_share": 0.444
    },
    {
-    "isco": "1341",
-    "title": "Child care services managers",
+    "isco": "1349",
+    "title": "Professional services managers not elsewhere classified",
+    "human_left_agi": 0.222,
+    "human_left_robots": 0.222,
+    "human_share": 0.444
+   },
+   {
+    "isco": "1213",
+    "title": "Policy and planning managers",
     "human_left_agi": 0.222,
     "human_left_robots": 0.222,
     "human_share": 0.444
@@ -459,8 +466,15 @@
     "human_share": 0.444
    },
    {
-    "isco": "3334",
-    "title": "Real estate agents and property managers",
+    "isco": "1341",
+    "title": "Child care services managers",
+    "human_left_agi": 0.222,
+    "human_left_robots": 0.222,
+    "human_share": 0.444
+   },
+   {
+    "isco": "2266",
+    "title": "Audiologists and speech therapists",
     "human_left_agi": 0.214,
     "human_left_robots": 0.214,
     "human_share": 0.429
@@ -473,13 +487,6 @@
     "human_share": 0.429
    },
    {
-    "isco": "2267",
-    "title": "Optometrists and ophthalmic opticians",
-    "human_left_agi": 0.336,
-    "human_left_robots": 0.214,
-    "human_share": 0.429
-   },
-   {
     "isco": "3332",
     "title": "Conference and event planners",
     "human_left_agi": 0.214,
@@ -487,15 +494,15 @@
     "human_share": 0.429
    },
    {
-    "isco": "2266",
-    "title": "Audiologists and speech therapists",
-    "human_left_agi": 0.214,
+    "isco": "2267",
+    "title": "Optometrists and ophthalmic opticians",
+    "human_left_agi": 0.336,
     "human_left_robots": 0.214,
     "human_share": 0.429
    },
    {
-    "isco": "2264",
-    "title": "Physiotherapists",
+    "isco": "3334",
+    "title": "Real estate agents and property managers",
     "human_left_agi": 0.214,
     "human_left_robots": 0.214,
     "human_share": 0.429
@@ -503,13 +510,6 @@
    {
     "isco": "5221",
     "title": "Shop keepers",
-    "human_left_agi": 0.214,
-    "human_left_robots": 0.214,
-    "human_share": 0.429
-   },
-   {
-    "isco": "5243",
-    "title": "Door to door salespersons",
     "human_left_agi": 0.214,
     "human_left_robots": 0.214,
     "human_share": 0.429
@@ -541,14 +541,14 @@
     "human_left_robots": 0.083
    },
    {
-    "isco": "3313",
-    "title": "Accounting associate professionals",
+    "isco": "3111",
+    "title": "Chemical and physical science technicians",
     "human_left_agi": 0.083,
     "human_left_robots": 0.083
    },
    {
-    "isco": "3111",
-    "title": "Chemical and physical science technicians",
+    "isco": "3313",
+    "title": "Accounting associate professionals",
     "human_left_agi": 0.083,
     "human_left_robots": 0.083
    },
@@ -577,8 +577,14 @@
     "human_left_robots": 0.098
    },
    {
-    "isco": "4225",
-    "title": "Enquiry clerks",
+    "isco": "2522",
+    "title": "Systems administrators",
+    "human_left_agi": 0.1,
+    "human_left_robots": 0.1
+   },
+   {
+    "isco": "2656",
+    "title": "Announcers on radio, television and other media",
     "human_left_agi": 0.1,
     "human_left_robots": 0.1
    },
@@ -595,26 +601,8 @@
     "human_left_robots": 0.1
    },
    {
-    "isco": "3315",
-    "title": "Valuers and loss assessors",
-    "human_left_agi": 0.1,
-    "human_left_robots": 0.1
-   },
-   {
-    "isco": "3522",
-    "title": "Telecommunications engineering technicians",
-    "human_left_agi": 0.1,
-    "human_left_robots": 0.1
-   },
-   {
-    "isco": "2522",
-    "title": "Systems administrators",
-    "human_left_agi": 0.1,
-    "human_left_robots": 0.1
-   },
-   {
-    "isco": "2519",
-    "title": "Software and applications developers and analysts not elsewhere classified",
+    "isco": "5241",
+    "title": "Fashion and other models",
     "human_left_agi": 0.1,
     "human_left_robots": 0.1
    },
@@ -625,20 +613,26 @@
     "human_left_robots": 0.1
    },
    {
-    "isco": "5241",
-    "title": "Fashion and other models",
-    "human_left_agi": 0.1,
-    "human_left_robots": 0.1
-   },
-   {
     "isco": "4322",
     "title": "Production clerks",
     "human_left_agi": 0.1,
     "human_left_robots": 0.1
    },
    {
-    "isco": "3116",
-    "title": "Chemical engineering technicians",
+    "isco": "3315",
+    "title": "Valuers and loss assessors",
+    "human_left_agi": 0.1,
+    "human_left_robots": 0.1
+   },
+   {
+    "isco": "2519",
+    "title": "Software and applications developers and analysts not elsewhere classified",
+    "human_left_agi": 0.1,
+    "human_left_robots": 0.1
+   },
+   {
+    "isco": "4225",
+    "title": "Enquiry clerks",
     "human_left_agi": 0.1,
     "human_left_robots": 0.1
    },
@@ -649,8 +643,8 @@
     "human_left_robots": 0.1
    },
    {
-    "isco": "2656",
-    "title": "Announcers on radio, television and other media",
+    "isco": "3522",
+    "title": "Telecommunications engineering technicians",
     "human_left_agi": 0.1,
     "human_left_robots": 0.1
    },
@@ -661,8 +655,14 @@
     "human_left_robots": 0.1
    },
    {
-    "isco": "3155",
-    "title": "Air traffic safety electronics technicians",
+    "isco": "3116",
+    "title": "Chemical engineering technicians",
+    "human_left_agi": 0.1,
+    "human_left_robots": 0.1
+   },
+   {
+    "isco": "2112",
+    "title": "Meteorologists",
     "human_left_agi": 0.111,
     "human_left_robots": 0.111
    }
@@ -682,7 +682,7 @@
     "isco": "2514",
     "title": "Applications programmers",
     "e2030": 0.806,
-    "percentile": 72
+    "percentile": 73
    },
    {
     "isco": "4222",
@@ -994,8 +994,8 @@
   ],
   "spearman_now": 0.882,
   "spearman_agi": 0.813,
-  "spearman_llm_vs_observed": 0.771,
-  "spearman_ours_vs_observed_same_jobs": 0.784,
+  "spearman_llm_vs_observed": 0.761,
+  "spearman_ours_vs_observed_same_jobs": 0.773,
   "n_observed": 304,
   "big_gaps": 1,
   "gaps_30": 11,
@@ -1069,11 +1069,13 @@
   "isco_occupations": 427,
   "with_table_a1": 427,
   "with_us_crosswalk": 427,
-  "with_aei": 411,
-  "no_aei": 16,
+  "with_aei": 412,
+  "no_aei": 15,
   "tasks": 3264,
   "physical_tasks": 1157,
-  "a1_mean_max_abs_diff": 0.036
+  "a1_mean_max_abs_diff": 0.036,
+  "soc_bridge": "data/manual/bls_soc_2010_to_2018.csv",
+  "soc_bridge_pairs": 1414
  },
  "metr": {
   "trend": {
@@ -1211,7 +1213,7 @@
   "moves": 16012,
   "moves_unmapped": 0,
   "rule": "A move is counted when a worker matched in two consecutive months reports a new employer or a changed job and their occupation code changes.",
-  "origins_with_moves": 414,
-  "origins_with_onet": 416
+  "origins_with_moves": 415,
+  "origins_with_onet": 421
  }
 }

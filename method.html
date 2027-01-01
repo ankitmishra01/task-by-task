@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=b8aac953">
+<link rel="stylesheet" href="css/site.css?v=117b61de">
 </head>
 <body data-page="method">
 <a class="skip" href="#main">Skip to content</a>
@@ -76,7 +76,7 @@ job share       = average over the job's tasks</pre>
 <li><b>AI changes part of it</b>: everything else, meaning AI could do less than 70% by 2030 and the job is not mainly hands-on.</li>
 </ul>
 <h2>7. Where to go next</h2>
-<p>For each job we suggest three others that share the most task language and where AI could do at least 10 points less of the work by 2030. We skip roles employers expect to shrink and favour roles they expect to grow. The path is <b>Direct</b> when the tasks overlap strongly at the same or a lower skill level, <b>Winding</b> when it takes one step up or more new skills, and <b>Unpaved</b> otherwise. Pay is not compared, because no global pay data exists at this level of detail.</p>
+<p>For each job we suggest three others that share the most task language and where AI could do at least 10 points less of the work by 2030. We skip roles employers expect to shrink and favour roles they expect to grow. The path is <b>Direct</b> when the tasks overlap strongly at the same or a lower skill level, <b>Winding</b> when it takes one step up or more new skills, and <b>Unpaved</b> otherwise. Pay is not compared, because no global pay data exists at this level of detail (US pay is shown on each job page, below, but not used here).</p>
 <h2 id="routes">8. Planning a route from your job to a new role</h2>
 <p>The route page lays out steps that someone could actually take, with time ranges. It follows four rules.</p>
 <ul>
@@ -88,6 +88,17 @@ job share       = average over the job's tasks</pre>
 <li><b>Time ranges are planning assumptions, not measurements.</b> A level up: 1 to 3 years. A bridge job: 1 to 2 years. A first step inside your job: 3 to 6 months. Leading before a senior role: 2 to 4 years. The final move: 3 to 6 months if you are close or on a published route, 6 to 12 if within reach, 1 to 2 years if still a long way. AI fluency: 1 to 3 months to reach Capable, 3 to 6 more for Adoptive and 6 to 12 more for Transformative. <a href="https://www.bcg.com/publications/2025/ai-at-work-momentum-builds-but-gaps-remain">BCG</a> found regular AI use rises sharply after at least 5 hours of training, and <a href="https://anthropic.com/research/economic-index-march-2026-report">Anthropic</a> finds people get better with months of use, but no source gives time per level.</li>
 </ul>
 <p>The same planner runs on every pair of the 427 jobs and every new role in an automated check, which fails if any route skips a skill level, steps into management, passes through a fading job, repeats a job, ends below the level the role needs or rests a step on word overlap alone.</p>
+<h2 id="us">9. US jobs, pay and outlook (BLS)</h2>
+<p>Each job page shows what the US Bureau of Labor Statistics publishes for the matching US occupations: jobs in 2025, median pay in May 2025, projected change in jobs from 2025 to 2035 with the BLS word for it, and the education typically needed to enter. The source is <a href="https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm">BLS Employment Projections, Table 1.2</a> (<span data-v="us_bls.ep_rows"></span> detailed occupations), and each occupation links to its page in the <a href="https://www.bls.gov/ooh/">Occupational Outlook Handbook</a>. The pay there is the national median from BLS wage statistics (OEWS).</p>
+<ul>
+<li><b>Matching.</b> We go from ISCO-08 to US SOC codes with the official <a href="https://www.bls.gov/soc/ISCO_SOC_Crosswalk.xls">BLS ISCO-08 to 2010 SOC crosswalk</a>, then to 2018 SOC codes with the official <a href="https://www.bls.gov/soc/2018/soc_2010_to_2018_crosswalk.xlsx">BLS 2010 to 2018 SOC crosswalk</a>. BLS publishes no direct ISCO-08 to 2018 SOC file. A US occupation that maps to this job only is a close match. One that also maps to two other jobs here is a partial match, and the page says so. US occupations that map to four or more jobs here, and "all other" groups, are too broad to describe one job, so a job with only those shows "no close US match". When a job has close matches, shared and broad ones are left out, and the page says how many.</li>
+<li><b>Several US occupations.</b> Jobs and 2035 jobs are summed, so the change is for the group. Pay is the job-weighted median of the occupations' medians, which is an approximation: BLS does not publish a median for a group it did not define. Entry education is that of the largest occupation.</li>
+<li><b>The change word</b> follows the BLS scale for 2025–35: 7% or more is much faster than average, 5% to 6% faster, 3% to 4% as fast, 1% to 2% slower, under 1% either way little or no change, and a fall of 1% or more a decline.</li>
+<li><b>Coverage.</b> <b data-v="us_bls.counts.close"></b> jobs have a close US match and <b data-v="us_bls.counts.partial"></b> a partial one; <b data-v="us_bls.counts.none"></b> have none, mostly farm, fishing, street trade and craft jobs that the US groups together, plus the armed forces.</li>
+<li><b>Checks.</b> BLS blocks scripted downloads, so the table was read from the BLS page into the repository. Every row's change matches its own job numbers, <span data-v="us_bls.api_check.n_match"></span> of <span data-v="us_bls.api_check.n_checked"></span> medians checked match the BLS public data API exactly, and 11 occupations match their Handbook pages on jobs, pay, change and education.</li>
+</ul>
+<p>We also compare our scores with an independent LLM rating of whole US occupations, Andrej Karpathy's <a href="https://karpathy.ai/jobs/">US Job Market Visualizer</a>, matched through the same crosswalks. It is a check only and is not used in the model. <a href="validation.html">See how we checked it</a>.</p>
+<p>This fills the missing pay data for the US only. Pay for other countries is still not shown, because no global source publishes it by detailed occupation.</p>
 <h2>Limits</h2>
 <ul>
 <li>ILO task scores and O*NET task data come from expert and worker judgement, and every task in a job counts equally because time shares are not published globally.</li>
@@ -97,8 +108,8 @@ job share       = average over the job's tasks</pre>
 </ul>
 </div>
 
-<footer class="site">Data as of <span data-meta="as_of"></span>. Sources: ILO, Anthropic Economic Index, METR, O*NET, ILOSTAT, WEF Future of Jobs 2027. <a href="sources.html">Full list</a>. This is an outlook built from public data, not a prediction about any one person's job.</footer>
+<footer class="site">Data as of <span data-meta="as_of"></span>. Sources: ILO, Anthropic Economic Index, METR, O*NET, ILOSTAT, BLS, WEF Future of Jobs 2027. <a href="sources.html">Full list</a>. This is an outlook built from public data, not a prediction about any one person's job.</footer>
 </main>
-<script src="js/route.js?v=b49551d9" defer></script><script src="js/app.js?v=80ff3735" defer></script>
+<script src="js/route.js?v=b49551d9" defer></script><script src="js/app.js?v=4e646adb" defer></script>
 </body>
 </html>

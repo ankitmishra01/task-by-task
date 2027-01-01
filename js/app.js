@@ -168,6 +168,7 @@
     const mv = o.moves.filter((m) => byCode[m.isco] && (m.similarity >= 0.24 || (m.similarity >= 0.15 && m.isco.slice(0, 2) === o.isco.slice(0, 2)))).slice(0, 4);
     const moves = mv.map((m) => `<li><a href="#${m.isco}" data-go="${m.isco}"><b>${esc(m.title)}</b><span class="gb">${vtag(byCode[m.isco])} AI ${pct(m.e2030)} by 2030${m.wef_growing ? " · employers expect growth" : ""}</span></a></li>`).join("");
     const det = detail(o, meta);
+    const usB = usBlock(o, meta);
     $("#result").innerHTML = `
       <article class="verdict v-${v.k}">
         <div class="v-head">
@@ -185,6 +186,7 @@
         <div><h3>What goes to AI first</h3>${goesL}</div>
         <div><h3>What stays with you</h3>${staysL}</div>
       </section>
+      ${usB}
       <section class="go">
         <h3>Where you could go</h3>
         <div class="go2">
@@ -196,6 +198,29 @@
       <details class="more"><summary>Full detail: year-by-year chart, every task, what employers expect</summary>${det.html}</details>`;
     attachTip($("#tl"), det.ch);
     $$("[data-go]", $("#result")).forEach((a) => a.addEventListener("click", (ev) => { ev.preventDefault(); $("#q").value = byCode[a.dataset.go].title; show(a.dataset.go, byCode, meta, true, R); }));
+  }
+
+  /* US labour-market facts from BLS (Employment Projections 2025-35); see src/ajo/us_bls.py */
+  const num = (n) => n.toLocaleString("en-US");
+  const money = (n) => n == null ? "not published" : "$" + num(n);
+  const sgn = (g) => (g > 0 ? "+" : g < 0 ? "−" : "") + Math.abs(g).toFixed(1) + "%";
+  function usBlock(o, meta) {
+    const u = o.us, M = meta.us_bls;
+    const src = `Source: <a href="${M.url}">BLS Employment Projections ${M.period.replace("-", "–")}</a> (jobs ${M.jobs_year}; pay is the May ${M.pay_year} median from BLS wage statistics), matched to this job through the BLS ISCO-08 to SOC crosswalk. US figures only.`;
+    if (!u || !u.match) return `<section class="us" aria-labelledby="us-h"><h3 id="us-h">In the US (BLS)</h3>
+      <p class="small"><b>No close US match.</b> ${esc(u ? u.why : "")}</p><p class="small muted">${src}</p></section>`;
+    const many = u.occs.length > 1;
+    const occs = u.occs.map((x) => `<li>${x.url ? `<a href="${x.url}">${esc(x.title)}</a>` : `${esc(x.title)} <span class="muted">(no Handbook profile)</span>`}<span class="muted"> · ${num(x.jobs)} jobs · ${money(x.pay)} · ${sgn(x.growth)}</span></li>`).join("");
+    return `<section class="us" aria-labelledby="us-h"><h3 id="us-h">In the US (BLS)</h3>
+      <dl class="us-f">
+        <div><dt>US jobs, ${M.jobs_year}</dt><dd>${num(u.jobs)}</dd></div>
+        <div><dt>Median pay, May ${M.pay_year}</dt><dd>${money(u.pay)}<span class="small"> a year</span></dd></div>
+        <div><dt>Projected change, ${M.period.replace("-", "–")}</dt><dd>${sgn(u.growth)} <span class="small">${esc(u.outlook.toLowerCase())}</span></dd></div>
+        <div><dt>Typical entry education</dt><dd class="us-edu">${esc(u.edu)}</dd></div>
+      </dl>
+      <p class="small">${many ? `Matched US occupations, largest first:` : `Matched US occupation:`}</p><ul class="us-o small">${occs}</ul>
+      <p class="small muted">${u.match === "partial" ? "These US occupations also map to other jobs on this site, so the figures describe a wider group than this job. " : ""}${u.n_left_out ? `${u.n_left_out} more US occupation${u.n_left_out > 1 ? "s map" : " maps"} here but ${u.n_left_out > 1 ? "are" : "is"} shared with other jobs or ${u.n_left_out > 1 ? "are 'all other' groups" : "is an 'all other' group"}, so ${u.n_left_out > 1 ? "they are" : "it is"} left out. ` : ""}${many ? `Jobs and change are totals across the ${u.occs.length} occupations; pay is their job-weighted median of medians, an approximation; entry education is that of the largest. ` : ""}The change word uses the BLS scale for ${M.period.replace("-", "–")}. ${src}</p>
+    </section>`;
   }
 
   function detail(o, meta) {
@@ -284,7 +309,7 @@
   async function jobs() {
     const { occ } = await fillCommon();
     const O = occ.occupations;
-    const rows = O.map((o) => ({ isco: o.isco, title: o.title, major: o.major, o, v: verdict(o).word, left: o.agi.human_left, now: o.exposure.central["2026"], y30: o.exposure.central["2030"], used: o.aei_observed, cross: o.cross50.central ?? 2046 }));
+    const rows = O.map((o) => ({ isco: o.isco, title: o.title, major: o.major, o, v: verdict(o).word, left: o.agi.human_left, now: o.exposure.central["2026"], y30: o.exposure.central["2030"], used: o.aei_observed, cross: o.cross50.central ?? 2046, usJobs: o.us && o.us.match ? o.us.jobs : null, usPay: o.us && o.us.match ? o.us.pay : null }));
     const majors = [...new Set(rows.map((r) => r.major))].sort();
     $("#f-major").insertAdjacentHTML("beforeend", majors.map((m) => `<option>${esc(m)}</option>`).join(""));
     $("#f-v").insertAdjacentHTML("beforeend", Object.values(VERDICT).map((v) => `<option value="${v.word}">${v.word}</option>`).join(""));
@@ -307,6 +332,8 @@
       { k: "y30", label: "By 2030", n: 1, f: (r) => bar(r.y30) },
       { k: "used", label: "Used today", n: 1, f: (r) => pct(r.used) },
       { k: "cross", label: "Half the work by", n: 1, f: (r) => r.cross > 2045 ? "not by 2045" : r.cross <= 2025 ? "already" : r.cross },
+      { k: "usJobs", label: "US jobs (BLS)", n: 1, f: (r) => r.usJobs == null ? "–" : r.usJobs >= 1e6 ? (r.usJobs / 1e6).toFixed(1) + "M" : Math.round(r.usJobs / 1e3) + "K" },
+      { k: "usPay", label: "US median pay", n: 1, f: (r) => r.usPay == null ? "–" : "$" + Math.round(r.usPay / 1e3) + "K" },
     ], rows, { key: "y30", dir: -1 });
     const apply = () => {
       const m = $("#f-major").value, t = $("#f-v").value, q = $("#f-q").value.trim().toLowerCase();
@@ -642,8 +669,16 @@
       { s: val.human_flag_vs_onet.spearman.toFixed(2), v: "Moderate agreement", warn: true, h: "Are human-led tasks flagged correctly?", p: `Rank correlation between our human-led share per job and O*NET's importance of interpersonal, caring and leading activities, across ${val.human_flag_vs_onet.n} occupations. The share is scaled from O*NET, so this checks how tasks were picked, not an independent source.` },
       ...(val.ai_index_canaries ? [{ s: val.ai_index_canaries.occupations.map((o) => o.percentile).join(" · "), v: "Agrees", h: "Do jobs where young workers are already losing ground score high?", p: `The Stanford AI Index 2026 reports early-career employment falling in software development and customer support. Their percentile on our 2030 ranking: ${val.ai_index_canaries.occupations.map((o) => `${o.title} ${o.percentile}th`).join(", ")}. The model has no age dimension, so this checks direction only.` }] : []),
       ...(val.role_feeders_check ? [{ s: `${val.role_feeders_check.in_top10} of ${val.role_feeders_check.n}`, v: "Good agreement", h: "Do our routes into new AI roles match where people actually came from?", p: `For new roles such as forward-deployed engineer, AI engineer and AI trainer, LinkedIn and Revelio Labs publish the jobs people held before. Mapped to ISCO, ${val.role_feeders_check.in_top10} of ${val.role_feeders_check.n} rank in the model's 10 closest occupations out of 427 (median rank ${val.role_feeders_check.median_rank}; chance about 2%). Misses are client-facing routes such as pre-sales and founders.` }] : []),
+      ...(val.karpathy_check ? [(() => { const k = val.karpathy_check; return { s: k.spearman_now.toFixed(2), v: "Strong agreement", h: "Does an independent AI rating of whole jobs agree?",
+        p: `Andrej Karpathy's US Job Market Visualizer asked an LLM to rate each of ${k.pages_in_source} US occupations from 0 to 10 for digital AI exposure, from BLS Handbook text about the whole occupation, not task by task. Matched to ${k.n} of our jobs through the same BLS crosswalks, its rank correlation with our AI share now is ${k.spearman_now.toFixed(2)}, and ${k.spearman_agi.toFixed(2)} with the share AI could do at the AGI limit. On the ${k.n_observed} of those jobs with usage data, his rating and ours agree about equally well with observed Claude use (${k.spearman_llm_vs_observed.toFixed(2)} and ${k.spearman_ours_vs_observed_same_jobs.toFixed(2)}). The ranks differ by 30 percentile points or more for ${k.gaps_30} jobs, listed below. Several of our jobs can share one US occupation, so the ${k.n} points are not all independent. His ratings are rough LLM estimates, and we do not show them per job.` }; })()] : []),
       { s: `${val.coverage.with_aei} / ${val.coverage.isco_occupations}`, v: "Coverage", h: "How many jobs have real usage data?", p: `All ${val.coverage.isco_occupations} occupations have ILO task scores. ${val.coverage.with_aei} also match a US occupation with Anthropic usage data; the rest show capability only. The task scores we use differ from the ILO's own published occupation means by at most ${val.coverage.a1_mean_max_abs_diff}.` },
     ];
+    if (val.karpathy_check && $("#kc")) { const k = val.karpathy_check, li = (a) => a.map((d) => `<li><a href="index.html#job=${d.isco}">${esc(d.title)}</a>: ${esc(d.reason)}.</li>`).join("");
+      $("#kc").innerHTML = `<h2>Where the independent AI rating disagrees</h2>
+        <p>The six largest gaps each way between our AI share now and <a href="${k.source}">Karpathy's LLM rating</a> (<a href="${k.repo}">repository</a>), by rank. The reason comes from our own task data.</p>
+        <h3>We rate the job lower</h3><ul class="small">${li(k.we_rate_lower)}</ul>
+        <h3>We rate the job higher</h3><ul class="small">${li(k.we_rate_higher)}</ul>
+        <p class="small muted">The higher cases show a weakness of scoring tasks one by one: a job's task list can include paperwork and planning that AI can do even when most of the working day is physical or with people, because every task counts equally.</p>`; }
     $("#checks").innerHTML = items.map((i) => `<li><div><div class="score">${esc(i.s)}</div><div class="verdict${i.warn ? " warn" : ""}">${esc(i.v)}</div></div><div><h3>${esc(i.h)}</h3><p>${esc(i.p)}</p></div></li>`).join("");
     // METR frontier chart (log scale)
     const pts = val.metr.frontier.map((f) => ({ m: f.model, d: new Date(f.release), h: f.h50_min }));

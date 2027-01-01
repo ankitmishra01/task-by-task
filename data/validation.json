@@ -704,6 +704,367 @@
    }
   ]
  },
+ "us_bls": {
+  "source": "BLS Employment Projections 2025-35, Table 1.2",
+  "url": "https://www.bls.gov/emp/tables/occupational-projections-and-characteristics.htm",
+  "period": "2025-35",
+  "jobs_year": 2025,
+  "pay_year": 2025,
+  "pay_source": "BLS Occupational Employment and Wage Statistics, May 2025 (as published in Table 1.2)",
+  "ep_rows": 831,
+  "ep_jobs_total": 170267200,
+  "ep_table_total": 170280800,
+  "counts": {
+   "close": 299,
+   "partial": 80,
+   "none": 48
+  },
+  "broad_fanout": 4,
+  "soc2010_without_2018": [],
+  "soc_not_projected": [
+   "11-1031"
+  ],
+  "crosswalk": "BLS ISCO-08 to 2010 SOC (2012, updated 2015), then BLS 2010 to 2018 SOC (Nov 2017)",
+  "ep_rows_used": 669,
+  "api_check": {
+   "checked_on": "2027-01-01",
+   "n_checked": 550,
+   "n_match": 550,
+   "n_used_rows_with_pay": 665,
+   "jobs_share_checked": 0.994
+  },
+  "ooh_spotcheck": {
+   "read_on": "2027-01-01",
+   "n": 11,
+   "n_match": 11,
+   "mismatches": []
+  },
+  "biggest_without": [
+   {
+    "isco": "1111",
+    "title": "Legislators",
+    "why": "BLS does not publish projections for the matching US occupation (Legislators)."
+   },
+   {
+    "isco": "1213",
+    "title": "Policy and planning managers",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "1322",
+    "title": "Mining managers",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "1349",
+    "title": "Professional services managers not elsewhere classified",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "1420",
+    "title": "Retail and wholesale trade managers",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "2354",
+    "title": "Other music teachers",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "2422",
+    "title": "Policy administration professionals",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "3114",
+    "title": "Electronics engineering technicians",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "3116",
+    "title": "Chemical engineering technicians",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "3155",
+    "title": "Air traffic safety electronics technicians",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "3413",
+    "title": "Religious associate professionals",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "3511",
+    "title": "Information and communications technology operations technicians",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "3522",
+    "title": "Telecommunications engineering technicians",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "4213",
+    "title": "Pawnbrokers and money-lenders",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "5165",
+    "title": "Driving instructors",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "5211",
+    "title": "Stall and market salespersons",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "5221",
+    "title": "Shop keepers",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "5243",
+    "title": "Door to door salespersons",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "6111",
+    "title": "Field crop and vegetable growers",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "6112",
+    "title": "Tree and shrub crop growers",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "6114",
+    "title": "Mixed crop growers",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "6121",
+    "title": "Livestock and dairy producers",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "6122",
+    "title": "Poultry producers",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "6123",
+    "title": "Apiarists and sericulturists",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "6129",
+    "title": "Animal producers not elsewhere classified",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "6130",
+    "title": "Mixed crop and animal producers",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "6221",
+    "title": "Aquaculture workers",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "6222",
+    "title": "Inland and coastal waters fishery workers",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "6223",
+    "title": "Deep-sea fishery workers",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "6224",
+    "title": "Hunters and trappers",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "6310",
+    "title": "Subsistence crop farmers",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "6320",
+    "title": "Subsistence livestock farmers",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "6330",
+    "title": "Subsistence mixed crop and livestock farmers",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "6340",
+    "title": "Subsistence fishers, hunters, trappers and gatherers",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "7133",
+    "title": "Building structure cleaners",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "7314",
+    "title": "Potters and related workers",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "7317",
+    "title": "Handicraft workers in wood, basketry and related materials",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "8155",
+    "title": "Fur and leather preparing machine operators",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "8159",
+    "title": "Textile, fur and leather products machine operators not elsewhere classified",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "8219",
+    "title": "Assemblers not elsewhere classified",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "8321",
+    "title": "Motorcycle drivers",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "9211",
+    "title": "Crop farm labourers",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "9212",
+    "title": "Livestock farm labourers",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "9213",
+    "title": "Mixed crop and livestock farm labourers",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "9216",
+    "title": "Fishery and aquaculture labourers",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "9510",
+    "title": "Street and related service workers",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "9520",
+    "title": "Street vendors (excluding food)",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   },
+   {
+    "isco": "9613",
+    "title": "Sweepers and related labourers",
+    "why": "The US occupations that map here also cover many other jobs, or are 'all other' groups."
+   }
+  ]
+ },
+ "karpathy_check": {
+  "what": "Rank agreement between our model and an independent LLM rating of whole US occupations from BLS Occupational Outlook Handbook text (Karpathy, 'US Job Market Visualizer', Digital AI Exposure 0-10). Not task-level; his scores are not shown per job.",
+  "source": "https://karpathy.ai/jobs/",
+  "repo": "https://github.com/karpathy/jobs",
+  "n": 309,
+  "pages_matched": 342,
+  "pages_in_source": 342,
+  "ooh_pages_unmatched": [
+   "protective-service/recreational-protective-service-workers.htm"
+  ],
+  "spearman_now": 0.882,
+  "spearman_agi": 0.813,
+  "spearman_llm_vs_observed": 0.771,
+  "spearman_ours_vs_observed_same_jobs": 0.784,
+  "n_observed": 304,
+  "big_gaps": 1,
+  "gaps_30": 11,
+  "distinct_pages": 326,
+  "we_rate_lower": [
+   {
+    "isco": "2659",
+    "title": "Creative and performing artists not elsewhere classified",
+    "reason": "the ILO scored its tasks low for generative AI (average 0.13 of 1; lowest: \u201cPerforming difficult and spectacular acrobatics, and gymnastic or juggling feats\u201d)"
+   },
+   {
+    "isco": "7321",
+    "title": "Pre-press technicians",
+    "reason": "the ILO scored its tasks low for generative AI (average 0.38 of 1; lowest: \u201cPreparing and exposing carbon tissue for laying on cylinders by transfer method, and developing images\u201d)"
+   },
+   {
+    "isco": "5241",
+    "title": "Fashion and other models",
+    "reason": "the ILO scored its tasks low for generative AI (average 0.25 of 1; lowest: \u201cPosing as subject for sculpture, painting and other types of visual art\u201d)"
+   },
+   {
+    "isco": "7111",
+    "title": "House builders",
+    "reason": "86% of its ILO tasks are hands-on, which the model holds at today's score"
+   },
+   {
+    "isco": "3118",
+    "title": "Draughtspersons",
+    "reason": "the ILO scored its tasks low for generative AI (average 0.35 of 1; lowest: \u201cCopying drawings and paintings onto stone or metal plates for printing\u201d)"
+   },
+   {
+    "isco": "5161",
+    "title": "Astrologers, fortune-tellers and related workers",
+    "reason": "33% of its ILO tasks are hands-on, which the model holds at today's score"
+   }
+  ],
+  "we_rate_higher": [
+   {
+    "isco": "4414",
+    "title": "Scribes and related workers",
+    "reason": "some of its tasks are information work the model expects AI to take on, such as \u201cWriting letters and completing forms on behalf of others\u201d (89% by end 2026)"
+   },
+   {
+    "isco": "3421",
+    "title": "Athletes and sports players",
+    "reason": "some of its tasks are information work the model expects AI to take on, such as \u201cMaintaining a high degree of expertise in a particular sport\u201d (58% by end 2026)"
+   },
+   {
+    "isco": "5153",
+    "title": "Building caretakers",
+    "reason": "some of its tasks are information work the model expects AI to take on, such as \u201cFilling out registration forms and providing tenants with copies of rules\u201d (85% by end 2026)"
+   },
+   {
+    "isco": "4412",
+    "title": "Mail carriers and sorting clerks",
+    "reason": "some of its tasks are information work the model expects AI to take on, such as \u201cProviding delivery confirmation records when requested by the client\u201d (84% by end 2026)"
+   },
+   {
+    "isco": "2653",
+    "title": "Dancers and choreographers",
+    "reason": "some of its tasks are information work the model expects AI to take on, such as \u201cCoordinating the production music with the music directors\u201d (71% by end 2026)"
+   },
+   {
+    "isco": "5132",
+    "title": "Bartenders",
+    "reason": "some of its tasks are information work the model expects AI to take on, such as \u201cTaking beverage orders from serving staff or directly from patrons\u201d (78% by end 2026)"
+   }
+  ]
+ },
  "coverage": {
   "isco_occupations": 427,
   "with_table_a1": 427,

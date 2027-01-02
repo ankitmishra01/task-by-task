@@ -16,13 +16,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=117b61de">
+<link rel="stylesheet" href="css/site.css?v=306cd6e5">
+
 </head>
 <body data-page="profile">
 <a class="skip" href="#main">Skip to content</a>
 <header class="rail">
   <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>Task by Task</a>
   <p class="rail-tag">How today's jobs fade, transform or hold as AI heads for AGI, and the route from yours to the new work.</p>
+  <button type="button" class="rail-toggle" aria-expanded="false" aria-controls="rail-nav">Menu</button>
+  <div class="rail-nav" id="rail-nav">
   <nav aria-label="Pages">
     <span class="rail-group" aria-hidden="true">Your path</span>
     <a href="index.html"><span class="rail-n" aria-hidden="true">1</span>Your job</a>
@@ -37,13 +40,17 @@
     <a href="validation.html">How we checked it</a>
     <a href="sources.html">Sources</a>
   </nav>
+  </div>
   <p class="rail-foot">Open data, MIT licence.<br><a href="https://github.com/ankitmishra01/task-by-task">Site and data on GitHub</a> · Built by <a href="https://www.ankitmishra.ca/">Ankit Mishra</a></p>
 </header>
 <main id="main">
 
+<div class="wrap">
 <nav class="journey" id="journey" aria-label="Your path"></nav>
+<header class="page-head"><p class="ph-sec">Your path, step 3 of 3</p>
 <h1>Your route from today's job to a new one</h1>
 <p class="lede">Pick the job you have and the role you want. You get how close the two are by the work involved, a realistic first step when the jump is big, a checklist of the role's work to mark what you have already done, and a 90-day plan built from what is left. Everything comes from the role's own postings and sources.</p>
+</header>
 
 <div class="pf-pick">
   <div class="ask pf-ask" role="search">
@@ -65,9 +72,10 @@
 <li><b>Take the adjacent step if the jump is big.</b> An internal transfer, a contract or a project inside your current job often comes before the title.</li>
 </ol>
 </section>
+</div>
 
 <footer class="site">Data as of <span data-meta="as_of"></span>. Sources: ILO, Anthropic Economic Index, METR, O*NET, ILOSTAT, BLS, WEF Future of Jobs 2027. <a href="sources.html">Full list</a>. This is an outlook built from public data, not a prediction about any one person's job.</footer>
 </main>
-<script src="js/route.js?v=b49551d9" defer></script><script src="js/app.js?v=4e646adb" defer></script>
+<script src="js/route.js?v=b49551d9" defer></script><script src="js/app.js?v=903fc44e" defer></script>
 </body>
 </html>

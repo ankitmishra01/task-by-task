@@ -83,9 +83,9 @@
     return { occ, val };
   }
 
-  /* ---------------- timeline chart ---------------- */
-  function timeline(o, meta) {
-    const W = 560, H = 250, L = 40, R = 16, T = 14, B = 30;
+  /* ---------------- timeline chart (drawn at the width it is shown, so text stays legible on phones) ---------------- */
+  function timeline(o, meta, width) {
+    const W = Math.max(300, Math.round(width || 560)), H = W < 520 ? 230 : 270, L = 44, R = 18, T = 20, B = 32;
     const yrs = [2024, ...meta.years];
     const x = (y) => L + ((y - 2024) / (2035 - 2024)) * (W - L - R);
     const y = (v) => T + (1 - v) * (H - T - B);
@@ -97,19 +97,20 @@
     [0, 0.25, 0.5, 0.75, 1].forEach((v) => { g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}"/>`; });
     let ax = [0, 0.5, 1].map((v) => `<text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v * 100}%</text>`).join("");
     ax += [2024, 2026, 2028, 2030, 2035].map((yr) => `<text x="${x(yr)}" y="${H - 8}" text-anchor="middle">${yr}</text>`).join("");
-    const obs = o.aei_observed != null ? `<circle cx="${x(2025.75)}" cy="${y(o.aei_observed)}" r="5" fill="#172033" stroke="#fff" stroke-width="2"/><text class="lab" x="${x(2025.75) + 9}" y="${y(o.aei_observed) + 4}">used today ${pct(o.aei_observed)}</text>` : "";
+    const ox = x(2025.75), oy = o.aei_observed != null ? y(o.aei_observed) : 0;
+    const obs = o.aei_observed != null ? `<circle cx="${ox}" cy="${oy}" r="5.5" fill="#172033" stroke="#fff" stroke-width="2"/><text class="lab halo" x="${ox + 10}" y="${oy + (o.aei_observed > 0.9 ? 16 : 4)}">used today ${pct(o.aei_observed)}</text>` : "";
     const dots = c.map((p) => `<circle cx="${x(p[0])}" cy="${y(p[1])}" r="4" fill="#2a4fd6" stroke="#fff" stroke-width="2"/>`).join("");
     const hits = yrs.map((yr, i) => `<rect data-i="${i}" x="${x(yr) - 18}" y="${T}" width="36" height="${H - T - B}" fill="transparent"/>`).join("");
     const last = c[c.length - 1];
     return {
-      svg: `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Share of ${esc(o.title)} tasks AI could do, 2024 to 2035, three scenarios">
+      svg: `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Share of ${esc(o.title)} tasks AI could do, 2024 to 2035, three speeds; values in the table">
         <g class="grid">${g}</g><g class="axis">${ax}</g>
-        <path d="${band}" fill="#e7ecfc"/>
-        <path d="${line(c)}" fill="none" stroke="#2a4fd6" stroke-width="2"/>
+        <path d="${band}" fill="#dfe6fb"/>
         <line class="base" x1="${L}" x2="${W - R}" y1="${y(0.5)}" y2="${y(0.5)}" stroke-dasharray="3 4"/>
-        <text class="lab" x="${W - R}" y="${y(0.5) - 6}" text-anchor="end">half the tasks</text>
+        <text class="lab halo" x="${W - R}" y="${y(0.5) + (c[c.length - 1][1] < 0.5 ? -7 : 16)}" text-anchor="end">half the tasks</text>
+        <path d="${line(c)}" fill="none" stroke="#2a4fd6" stroke-width="2.5"/>
         ${dots}${obs}
-        <text class="lab" x="${x(last[0]) - 4}" y="${y(last[1]) - 10}" text-anchor="end">2035: ${pct(last[1])}</text>
+        <text class="lab halo strong" x="${x(last[0]) - 4}" y="${y(last[1]) - 12}" text-anchor="end">2035: ${pct(last[1])}</text>
         <g class="hits">${hits}</g></svg>`,
       tipFor: (i) => {
         const yr = yrs[i];
@@ -137,12 +138,12 @@
     });
   }
 
-  /* ---------------- job result: verdict first, detail folded ---------------- */
+  /* ---------------- job result: the answer first, then the numbers, then detail ---------------- */
   function renderJob(o, meta, byCode, R) {
     const v = verdict(o), e = o.exposure, H = o.agi.human_left, HR = o.agi.human_left_robots;
     const why = {
       fade: `At the AGI limit only ${pct(H)} of this job's work stays with people, so the job title itself is at risk. The work still gets done, mostly by AI.`,
-      shift: `At the AGI limit ${pct(H)} of this job's work stays with people. The title survives with a smaller human core, built around the tasks that stay with you below.`,
+      shift: `At the AGI limit ${pct(H)} of this job's work stays with people. The title survives with a smaller human core, built around the tasks AI reaches last, below.`,
       hold: `At the AGI limit ${pct(H)} of this job's work stays with people, mostly ${o.phys_share >= o.human_share ? "hands-on work that waits on robots" : "work that rests on people and judgement"}.`,
     }[v.k];
     const robots = H - HR >= 0.05 ? ` If robots catch up, that falls to ${pct(HR)}.` : "";
@@ -157,46 +158,68 @@
     }).filter((f) => f.b !== o.agi.bucket).sort((a, b) => Math.abs(a.h - H) - Math.abs(b.h - H));
     const close = flips.length ? (() => { const f = flips[0], nv = VERDICT[f.b];
       return `<p class="v-close"><b>Close call.</b> This verdict rests on how one task is classed. If “${esc(f.t.t)}” counted as ${f.to === "information" ? "information work AI can take on" : "work led by people"} instead of ${f.t.kind === "human-led" ? "work led by people" : "information work"}, ${pct(f.h)} would stay human and the job would ${nv.word === "Fades" ? "fade" : nv.word === "Holds" ? "hold" : "transform"} instead.</p>`; })() : "";
+    const rng = (y) => `${pct(e.slower[y])}–${pct(e.faster[y])}`;
+    const kn = [
+      ["AI could do now", pct(e.central["2026"]), `of this job's task work at the end of 2026. Range ${rng("2026")} across three speeds of AI progress.`],
+      ["By 2030", pct(e.central["2030"]), `of the task work, central speed. Range ${rng("2030")}.`],
+      ["Used today", pct(o.aei_observed), o.aei_observed == null ? "No matching US occupation, so no usage data." : "of the job's task time is already covered by work-related Claude use (US, Aug and Nov 2025)."],
+      ["Stays human", pct(H), "of the work at the AGI limit, when AI can do every information task and robots still lag."],
+    ].map(([l, n, m], i) => `<div class="kn-i${i === 3 ? " kn-agi" : ""}"><dt>${l}</dt><dd><span class="kn-v">${n}</span><span class="kn-m">${m}</span></dd></div>`).join("");
     const yrs = ["2026", "2028", "2030", "2035"];
-    const rows = yrs.map((y) => [y, e.central[y], `range ${pct(e.slower[y])}–${pct(e.faster[y])}`]).concat([["At AGI", 1 - H, `· ${pct(H)} stays human`]]);
-    const strip = rows.map(([y, a, note], i) => `<li${i === rows.length - 1 ? ' class="agi"' : ""}><span class="sy">${y}</span><span class="sb" aria-hidden="true"><i style="width:${(a * 100).toFixed(1)}%"></i></span><span class="sv"><b>${pct(a)}</b> AI <span class="muted">${note}</span></span></li>`).join("");
+    const yrows = yrs.map((y) => `<tr><th scope="row">${y}</th><td class="n"><b>${pct(e.central[y])}</b></td><td class="n">${rng(y)}</td></tr>`).join("")
+      + `<tr class="yt-agi"><th scope="row">At the AGI limit</th><td class="n"><b>${pct(1 - H)}</b></td><td class="n">${pct(H)} stays human</td></tr>`;
     const goes = o.tasks.filter((t) => t.p["2030"] >= 0.5).sort((a, b) => b.p["2030"] - a.p["2030"]).slice(0, 4);
     const stays = o.tasks.filter((t) => !goes.includes(t)).sort((a, b) => a.p["2035"] - b.p["2035"]).slice(0, 4);
     const goesL = goes.length ? `<ul class="tl2">${goes.map((t) => `<li><span class="tt">${esc(t.t)}</span><span class="tp">AI ${pct(t.p["2030"])} by 2030</span></li>`).join("")}</ul>` : `<p class="small">No task of this job crosses half by 2030 in the central case.</p>`;
-    const staysL = stays.length ? `<ul class="tl2">${stays.map((t) => `<li><span class="tt">${esc(t.t)}</span><span class="tp">${KSHORT[t.kind]} · AI ${pct(t.p["2035"])} by 2035</span></li>`).join("")}</ul>` : `<p class="small">Every listed task crosses half by 2030. What stays is overseeing and signing off the work: the human core above.</p>`;
+    const staysL = stays.length ? `<ul class="tl2">${stays.map((t) => `<li class="k-${t.kind}"><span class="tt">${esc(t.t)}</span><span class="tp"><span class="kdot" aria-hidden="true"></span>${KSHORT[t.kind]} · AI ${pct(t.p["2035"])} by 2035</span></li>`).join("")}</ul>` : `<p class="small">Every listed task crosses half by 2030. What stays is overseeing and signing off the work: the human core above.</p>`;
     const scope = (o.scope || []).map((x) => `<li><a href="${routeHref(x.slug, o.isco)}"><b>${esc(x.name)}</b><span class="gb">${x.published ? "People have moved from this job into it" : `Close: ranks ${x.rank} of 427 by tasks`}${x.signal === "early" ? " · early signal" : ""}</span></a></li>`).join("");
     const mv = o.moves.filter((m) => byCode[m.isco] && (m.similarity >= 0.24 || (m.similarity >= 0.15 && m.isco.slice(0, 2) === o.isco.slice(0, 2)))).slice(0, 4);
     const moves = mv.map((m) => `<li><a href="#${m.isco}" data-go="${m.isco}"><b>${esc(m.title)}</b><span class="gb">${vtag(byCode[m.isco])} AI ${pct(m.e2030)} by 2030${m.wef_growing ? " · employers expect growth" : ""}</span></a></li>`).join("");
     const det = detail(o, meta);
     const usB = usBlock(o, meta);
     $("#result").innerHTML = `
-      <article class="verdict v-${v.k}">
-        <div class="v-head">
-          <p class="v-code">ISCO-08 ${o.isco} · ${esc(o.submajor)}</p>
-          <h2>${esc(o.title)}</h2>
-          <p class="v-word"><span aria-hidden="true">${v.icon}</span> ${v.word}</p>
-          <p class="v-why"><b>At the AGI limit:</b> ${why.replace(/^At the AGI limit /, "")}${robots}</p>
+      <article class="jcard v-${v.k}" aria-labelledby="jv-title">
+        <p class="jv-code">${esc(o.submajor)} <span class="muted">(ISCO-08 ${o.isco})</span></p>
+        <h1 class="jv-title" id="jv-title">${esc(o.title)}</h1>
+        <p class="jv-verdict"><span class="jv-word"><span aria-hidden="true">${v.icon}</span> ${v.word}</span><span class="jv-def">${v.def} at the AGI limit</span></p>
+        <p class="jv-why">${why}${robots}</p>
+        <dl class="kn">${kn}</dl>
+        <div class="jv-foot">
+          <p class="jv-2030"><b>Between now and 2030.</b> ${TYPE_TEXT[o.typology]}</p>
           ${close}
-          <p class="small muted"><b>Until 2030:</b> ${TYPE_TEXT[o.typology]}</p>
+          <p class="jv-lim">The AGI limit is this model's end point, not a date: AI does every information task, work led by people stays at least half human, and hands-on work waits for robots. <a href="agi.html">The AGI economy</a></p>
         </div>
-        <div class="v-strip"><p class="v-sh">How much of the work AI can do</p><ol class="strip">${strip}</ol>
-          <p class="small muted">Central case, with the slower to faster range. "At AGI" is the model's limit, not a date.</p></div>
       </article>
-      <section class="gs">
-        <div><h3>What goes to AI first</h3>${goesL}</div>
-        <div><h3>What stays with you</h3>${staysL}</div>
+      <section class="jsec yy" aria-labelledby="yy-h">
+        <h2 id="yy-h">Year by year</h2>
+        <p class="sub">${det.crossTxt}</p>
+        <div class="yy-grid">
+          <figure class="chart" id="tl"><figcaption class="legend"><span><i class="sw"></i>Central speed</span><span><i class="sw band"></i>Slower to faster</span>${o.aei_observed != null ? '<span><i class="sw dot"></i>Used today</span>' : ""}</figcaption></figure>
+          <table class="yt"><caption>Share of the task work AI could do, by year-end</caption><thead><tr><th scope="col">Year</th><th scope="col" class="n">Central</th><th scope="col" class="n">Slower to faster</th></tr></thead><tbody>${yrows}</tbody></table>
+        </div>
+      </section>
+      <section class="jsec tk" aria-labelledby="tk-h">
+        <h2 id="tk-h">Task by task</h2>
+        <p class="sub">The ${o.n_tasks} tasks the ILO lists for this job, each scored on its own.</p>
+        <div class="gs">
+          <div><h3>What AI takes first</h3><p class="gs-sub">Tasks AI could do at least half of by 2030.</p>${goesL}</div>
+          <div><h3>What AI reaches last</h3><p class="gs-sub">The tasks with the lowest AI share by 2035: the core that stays longest with people.</p>${staysL}</div>
+        </div>
+        <details class="more"><summary>All ${o.n_tasks} tasks, now and by 2030</summary>${det.tasks}</details>
+      </section>
+      <section class="jsec go" aria-labelledby="go-h">
+        <h2 id="go-h">Where you could go</h2>
+        <div class="go2">
+          <div><h3>New AI roles close to this job</h3>${scope ? `<ul class="golist">${scope}</ul>` : `<p class="small">No new AI role sits close to this job's tasks. <a href="roles.html">Browse all ${R.roles.length} new roles</a> for one worth a bigger step.</p>`}</div>
+          <div><h3>Nearby jobs with less AI exposure</h3>${moves ? `<ul class="golist">${moves}</ul>` : `<p class="small">None with clearly similar tasks and lower exposure. The better bet is the part of this job that stays with you, above.</p>`}</div>
+        </div>
+        <p class="next"><a class="btn" href="roles.html">Step 2: see the new jobs and how close you are</a> <a class="small" href="${routeHref(state.role, o.isco)}">or go straight to your route</a></p>
       </section>
       ${usB}
-      <section class="go">
-        <h3>Where you could go</h3>
-        <div class="go2">
-          <div><h4>New AI roles close to this job</h4>${scope ? `<ul class="golist">${scope}</ul>` : `<p class="small">No new AI role sits close to this job's tasks. <a href="roles.html">Browse all ${R.roles.length} new roles</a> for one worth a bigger step.</p>`}</div>
-          <div><h4>Nearby jobs with less AI exposure</h4>${moves ? `<ul class="golist">${moves}</ul>` : `<p class="small">None with clearly similar tasks and lower exposure. The better bet is the part of this job that stays with you, above.</p>`}</div>
-        </div>
-        <p class="next"><a class="btn" href="roles.html">Step 2: see the new jobs and how close you are</a> <a href="${routeHref(state.role, o.isco)}">or go straight to your route</a></p>
-      </section>
-      <details class="more"><summary>Full detail: year-by-year chart, every task, what employers expect</summary>${det.html}</details>`;
-    attachTip($("#tl"), det.ch);
+      <details class="more method"><summary>How this is worked out, and what employers expect</summary>${det.html}</details>`;
+    const tl = $("#tl"), ch = timeline(o, meta, tl.clientWidth);
+    tl.insertAdjacentHTML("afterbegin", ch.svg);
+    attachTip(tl, ch);
     $$("[data-go]", $("#result")).forEach((a) => a.addEventListener("click", (ev) => { ev.preventDefault(); $("#q").value = byCode[a.dataset.go].title; show(a.dataset.go, byCode, meta, true, R); }));
   }
 
@@ -207,11 +230,11 @@
   function usBlock(o, meta) {
     const u = o.us, M = meta.us_bls;
     const src = `Source: <a href="${M.url}">BLS Employment Projections ${M.period.replace("-", "–")}</a> (jobs ${M.jobs_year}; pay is the May ${M.pay_year} median from BLS wage statistics), matched to this job through the BLS ISCO-08 to SOC crosswalk. US figures only.`;
-    if (!u || !u.match) return `<section class="us" aria-labelledby="us-h"><h3 id="us-h">In the US (BLS)</h3>
+    if (!u || !u.match) return `<section class="jsec us" aria-labelledby="us-h"><h2 id="us-h">In the US</h2><p class="sub">Jobs, pay and outlook from the US Bureau of Labor Statistics (BLS) for the matching US occupation.</p>
       <p class="small"><b>No close US match.</b> ${esc(u ? u.why : "")}</p><p class="small muted">${src}</p></section>`;
     const many = u.occs.length > 1;
     const occs = u.occs.map((x) => `<li>${x.url ? `<a href="${x.url}">${esc(x.title)}</a>` : `${esc(x.title)} <span class="muted">(no Handbook profile)</span>`}<span class="muted"> · ${num(x.jobs)} jobs · ${money(x.pay)} · ${sgn(x.growth)}</span></li>`).join("");
-    return `<section class="us" aria-labelledby="us-h"><h3 id="us-h">In the US (BLS)</h3>
+    return `<section class="jsec us" aria-labelledby="us-h"><h2 id="us-h">In the US</h2><p class="sub">Jobs, pay and outlook from the US Bureau of Labor Statistics (BLS) for the matching US occupation.</p>
       <dl class="us-f">
         <div><dt>US jobs, ${M.jobs_year}</dt><dd>${num(u.jobs)}</dd></div>
         <div><dt>Median pay, May ${M.pay_year}</dt><dd>${money(u.pay)}<span class="small"> a year</span></dd></div>
@@ -224,42 +247,30 @@
   }
 
   function detail(o, meta) {
-    const e = o.exposure, c30 = e.central["2030"], c26 = e.central["2026"];
     const cross = o.cross50.central;
     const crossTxt = cross == null ? "AI does not reach half of this job's tasks by 2045 in any of the three speeds, mostly because so much of it is hands-on."
       : cross <= 2025 ? "AI could already do at least half of this job's tasks."
       : `AI could do half of this job's tasks by about ${cross} (central speed; ${o.cross50.faster ?? "after 2045"} if faster, ${o.cross50.slower ?? "after 2045"} if slower).`;
-    const ch = timeline(o, meta);
-    const tasks = o.tasks.map((t) => `<li class="k-${t.kind}"><div><span class="tt">${esc(t.t)}</span><span class="kind">${KIND[t.kind]}</span></div>
-      <div><div class="bar" aria-hidden="true"><i class="fut" style="width:${(t.p["2030"] * 100).toFixed(0)}%"></i><i class="now" style="width:${(t.p["2026"] * 100).toFixed(0)}%"></i></div>
-      <div class="barv">${pct(t.p["2026"])} now · ${pct(t.p["2030"])} by 2030</div></div></li>`).join("");
+    const tasks = o.tasks.map((t) => `<li class="k-${t.kind}"><div><span class="tt">${esc(t.t)}</span><span class="kind"><span class="kdot" aria-hidden="true"></span>${KIND[t.kind]}</span></div>
+      <div><div class="bar" aria-hidden="true"><i class="fut" style="width:${(t.p["2030"] * 100).toFixed(0)}%"></i><i class="now" style="left:${(t.p["2026"] * 100).toFixed(0)}%"></i></div>
+      <div class="barv">${pct(t.p["2026"])} now · <b>${pct(t.p["2030"])}</b> by 2030</div></div></li>`).join("");
     const wef = o.wef.length ? `<div class="chips">${o.wef.map((w) => `<span class="chip ${w.direction}">${esc(w.role)}: employers expect it to ${w.direction === "growing" ? "grow" : "shrink"}</span>`).join("")}</div>`
-      : `<p class="muted small">Not among the roles WEF employers singled out as growing or shrinking fastest.</p>`;
-    return { ch, html: `
-      <p class="muted">${crossTxt}</p>
-      <div class="grid2">
-        <div class="card chart" id="tl">
-          <div class="kpis">
-            <div class="kpi"><div class="v">${pct(c26)}</div><div class="l">AI could do today (end 2026)</div></div>
-            <div class="kpi"><div class="v">${pct(o.aei_observed)}</div><div class="l">of task time already covered by work-related AI use${o.aei_observed == null ? " (no US match)" : ""}</div></div>
-            <div class="kpi"><div class="v">${pct(c30)}</div><div class="l">AI could do by 2030</div></div>
-          </div>
-          ${ch.svg}
-          <div class="legend"><span><i class="sw"></i>Central speed</span><span><i class="sw band"></i>Slower to faster</span>${o.aei_observed != null ? '<span><i class="sw dot"></i>Used today</span>' : ""}</div>
-        </div>
-        <div>
-          <h3>What employers expect</h3>${wef}
-          <h3>After AGI, in detail</h3><p class="small">People still do about <b>${pct(o.agi.human_left)}</b> of this job while robots lag, and <b>${pct(o.agi.human_left_robots)}</b> once robots catch up. <a href="agi.html">The AGI economy</a>.</p>
-        </div>
-      </div>
-      <h3>Task by task</h3>
-      <p class="small muted">Dark bar: share AI could do now. Coloured bar: by 2030 (central). Sorted by how soon AI can do the task.</p>
+      : `<p class="small">Not among the roles WEF employers singled out as growing or shrinking fastest.</p>`;
+    return { crossTxt,
+      tasks: `<p class="legend tk-key"><span><i class="sw k-information"></i>Coloured bar: share AI could do by 2030 (central)</span><span><i class="sw tick"></i>Dark mark: share now</span></p>
       <ul class="tasks">${tasks}</ul>
-      <p class="small muted">${o.n_tasks} ILO tasks · ${pct(o.human_share)} human-led · ${pct(o.phys_share)} hands-on${o.n_soc ? ` · usage from ${o.n_soc} matched US occupation${o.n_soc > 1 ? "s" : ""}` : ""}. <a href="method.html">How this is worked out</a>.</p>` };
+      <p class="small muted">Sorted by how soon AI can do the task. ${pct(o.human_share)} of the tasks are led by people (AI assists, capped at half) and ${pct(o.phys_share)} are hands-on (held at today's level).</p>`,
+      html: `
+      <div class="grid2">
+        <div><h3>What employers expect</h3>${wef}</div>
+        <div><h3>After AGI, in detail</h3><p class="small">People still do about <b>${pct(o.agi.human_left)}</b> of this job while robots lag, and <b>${pct(o.agi.human_left_robots)}</b> once robots catch up. <a href="agi.html">The AGI economy</a>.</p></div>
+      </div>
+      <p class="small">${o.n_tasks} ILO tasks · ${pct(o.human_share)} human-led · ${pct(o.phys_share)} hands-on${o.n_soc ? ` · usage from ${o.n_soc} matched US occupation${o.n_soc > 1 ? "s" : ""}` : ""}. Each task's ILO score (generative AI models at the end of 2024) is moved forward with measured AI progress; the job's share is the average over its tasks. <a href="method.html">How this is worked out</a>.</p>` };
   }
 
   function show(code, byCode, meta, scroll, R) {
     const o = byCode[code]; if (!o) return;
+    document.documentElement.classList.add("has-job");
     renderJob(o, meta, byCode, R);
     $("#overview").hidden = true;
     const typed = $("#q").value.trim();
@@ -286,6 +297,7 @@
     const fromHash = () => { const h = location.hash.slice(1).replace(/^job=/, ""); return byCode[h] ? h : null; };
     const start = fromHash() || state.job;
     if (start) { $("#q").value = (!fromHash() && state.typed) || byCode[start].title; go(start, false); }
+    else document.documentElement.classList.remove("has-job"); // a deep link to an unknown code falls back to the home view
     window.addEventListener("hashchange", () => { const c = fromHash(); if (c && c !== state.job) { $("#q").value = byCode[c].title; go(c, true); } });
   }
 
@@ -296,13 +308,18 @@
     $("thead", el).innerHTML = head;
     const draw = (data) => {
       const sorted = data.slice().sort((a, b) => { const x = a[key], y = b[key]; if (x == null) return 1; if (y == null) return -1; return (x > y ? 1 : x < y ? -1 : 0) * dir; });
-      $("tbody", el).innerHTML = sorted.map((r) => `<tr>${cols.map((c) => `<td class="${c.n ? "n" : ""}">${c.f ? c.f(r) : esc(r[c.k])}</td>`).join("")}</tr>`).join("");
+      $("tbody", el).innerHTML = sorted.map((r) => `<tr>${cols.map((c) => `<td class="${c.n ? "n" : ""}" data-l="${esc(c.label)}">${c.f ? c.f(r) : esc(r[c.k])}</td>`).join("")}</tr>`).join("");
       $$("th", el).forEach((th, i) => th.setAttribute("aria-sort", cols[i].k === key ? (dir > 0 ? "ascending" : "descending") : "none"));
     };
     let current = rows;
     $$("th button", el).forEach((b) => b.addEventListener("click", () => { if (key === b.dataset.k) dir = -dir; else { key = b.dataset.k; dir = -1; } draw(current); }));
     draw(rows);
     return (data) => { current = data; draw(data); };
+  }
+  // phones show each table row as a small card: every cell carries its column heading
+  function labelCells(root = document) {
+    $$("table.data", root).forEach((t) => { const hs = $$("thead th", t).map((th) => th.textContent.trim());
+      $$("tbody tr", t).forEach((tr) => [...tr.children].forEach((td, i) => { if (!td.dataset.l) td.dataset.l = hs[i] || ""; })); });
   }
   const bar = (v) => v == null ? "–" : `${pct(v)}<span class="mini" aria-hidden="true"><i style="width:${(v * 100).toFixed(0)}%"></i></span>`;
 
@@ -316,7 +333,7 @@
     const med = (a) => { const s = a.filter((x) => x != null).sort((x, y) => x - y), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
     const N = O.length;
     $("#j-sum").innerHTML = Object.values(VERDICT).map((v) => { const n = rows.filter((r) => r.v === v.word).length;
-      return `<button type="button" class="jsum-b v-${v.k}" data-v="${v.word}" aria-pressed="false"><span class="jsum-w"><span aria-hidden="true">${v.icon}</span> ${v.word}</span><b>${n}</b> jobs<span class="small">${v.def}</span></button>`; }).join("");
+      return `<button type="button" class="jsum-b v-${v.k}" data-v="${v.word}" aria-pressed="false"><span class="jsum-w"><span aria-hidden="true">${v.icon}</span> ${v.word}</span><span class="jsum-n"><b>${n}</b> jobs</span><span class="small">${v.def}</span></button>`; }).join("");
     const withUse = rows.filter((r) => r.used != null);
     $("#j-insight").innerHTML = `Capability runs well ahead of use. Across the ${withUse.length} jobs with a US match, the median job's AI share is ${pct(med(withUse.map((r) => r.now)))} now and ${pct(med(withUse.map((r) => r.y30)))} by 2030, but only ${pct(med(withUse.map((r) => r.used)))} of its task time shows up in work-related Claude use so far.`;
     const by = (f) => rows.filter(f).length, fades = rows.filter((r) => r.v === "Fades"), fadeFields = Object.entries(fades.reduce((a, r) => (a[r.major] = (a[r.major] || 0) + 1, a), {})).sort((a, b) => b[1] - a[1]).slice(0, 2);
@@ -496,6 +513,8 @@
       <td class="small">${g.list.split(";").map((l) => l === "fastest_pct" ? "fastest growth (%)" : "largest growth (jobs)").join(", ")}</td>
       <td>${g.occupations.map((o) => `<a href="./#${o.isco}">${esc(o.title)}</a> <span class="muted small">(AI ${pct(o.e2030)} by 2030)</span>`).join("<br>")}</td></tr>`).join("");
     $("#newtasks").innerHTML = em.evidence.new_tasks.map((t) => `<li><div><span class="tt">${esc(t.text)}</span><span class="kind"><a href="${esc(t.url)}">${esc(t.source)}</a></span></div><div></div></li>`).join("");
+    const fold = (id, n, what) => { const d = $(id).closest("details"); if (d) $("summary", d).textContent = `Show all ${n} ${what}`; };
+    fold("#t-grow", em.wef_growing.length, "roles and their closest occupations"); fold("#t-onet", em.onet_new_tasks.length, "new tasks");
     $("#t-onet tbody").innerHTML = em.onet_new_tasks.map((t) => `<tr><td>${t.isco ? `<a href="./#${t.isco}">${esc(t.occupation)}</a>` : esc(t.occupation)}</td><td>${esc(t.task)}</td><td class="n">${esc(t.date)}</td></tr>`).join("");
     $("#facts").innerHTML = em.evidence.facts.map((f) => `<div class="fact"><div class="fig">${esc(f.figure)}</div><p>${esc(f.text)}</p><div class="src"><a href="${esc(f.url)}">${esc(f.source)}</a></div></div>`).join("");
     const h = em.evidence.hybrid_roles; $("#hybrid").innerHTML = `${esc(h.text)}. <a href="${esc(h.url)}">${esc(h.source)}</a>`;
@@ -521,7 +540,7 @@
     const { occ, val } = await fillCommon();
     const em = await get("emerging.json"), a = em.evidence.agi, st = val.agi_stage, RJ = await get("roles.json");
     $("#fth").innerHTML = fth(occ);
-    workMoving(RJ, em);
+    workMoving(RJ, em); labelCells();
     // what keeps each job human at the limit, from its own tasks
     const jobs = occ.occupations.map((o) => {
       let hands = 0, people = 0;
@@ -642,7 +661,7 @@
       const r = R.roles.find((x) => x.slug === slug);
       $$(".rcard").forEach((c) => c.setAttribute("aria-current", String(c.dataset.slug === slug)));
       if (!r) { $("#roles").innerHTML = `<p class="rhint">Choose a role above to see the work, the evidence for demand, and the routes in.</p>`; return; }
-      $("#roles").innerHTML = render(r); setState("role", r.slug); drawJourney();
+      $("#roles").innerHTML = render(r); labelCells($("#roles")); setState("role", r.slug); drawJourney();
       if (scroll) { const el = $("#role-open"); el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); el.focus({ preventScroll: true }); }
     };
     const fromHash = () => location.hash.slice(1).replace(/^role=/, "");
@@ -701,6 +720,10 @@
     s += `<text class="lab" x="${x(pts[0].d) + 8}" y="${y(pts[0].h) - 12}">${esc(pts[0].m)}: ${fmtV(pts[0].h, "h")}</text></svg>`;
     $("#metr-chart").innerHTML = s + `<p class="small muted">Dashed line: fitted trend, one doubling every ${tr.doubling_months.toFixed(1)} months (bootstrap 10th–90th percentile ${tr.doubling_months_p10.toFixed(1)}–${tr.doubling_months_p90.toFixed(1)}). Log scale.</p>`;
   }
+
+  /* phones: the rail folds into a menu button */
+  const tog = $(".rail-toggle");
+  if (tog) tog.addEventListener("click", () => { const open = tog.getAttribute("aria-expanded") !== "true"; tog.setAttribute("aria-expanded", String(open)); document.documentElement.classList.toggle("nav-open", open); });
 
   const run = { index: home, jobs, roles, profile, agi, countries, method, validation }[page] || fillCommon;
   run().catch((err) => { console.error(err); const m = $("main"); m && m.insertAdjacentHTML("afterbegin", `<p class="note">The data did not load (${esc(err.message)}). Refresh the page; if it keeps failing, the data files may be missing.</p>`); });
